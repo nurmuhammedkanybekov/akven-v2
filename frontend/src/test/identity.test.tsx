@@ -9,7 +9,6 @@ import { stepAt } from "../components/PriceLadder";
 import { bySize } from "../shop/useVariantChoice";
 import { colourDistance, MATCH_DISTANCE, TROUSERS } from "../shop/fitting/FittingRoom";
 import { mixText } from "../shop/wholesale/CaseBuilder";
-import { Seal } from "../brand/Seal";
 import { I18nProvider } from "../i18n/I18n";
 import { CUTS, FIT, FittingRoom, SHOE_LIST } from "../shop/fitting/FittingRoom";
 import { HeightIcon, isCut } from "../shop/fitting/HeightIcon";
@@ -110,10 +109,6 @@ describe("the family's own touches", () => {
     expect(screen.getAllByText(/— (Venera|Akylbek|the family)/)).toHaveLength(5);
   });
 
-  it("stamps the seal with the shop's name and year", () => {
-    const { container } = wrap(<Seal />);
-    expect(container.querySelector("textPath")?.textContent).toContain("SINCE 2018");
-  });
 
   it("writes the logo's heart with a pen only when asked", () => {
     const { container, rerender } = render(<Logo />);

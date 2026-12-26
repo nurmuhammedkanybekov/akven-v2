@@ -180,7 +180,7 @@ flowchart LR
 |---|---|
 | Client | React 18, TypeScript, Vite. One installable PWA for customers and the team, with role-based routes. About 2,000 texts per language (English, Russian, Kyrgyz) with typed keys |
 | API | Spring Boot 3.5, Java 17, 115 endpoints in 21 feature packages. JWT with four roles, method-level security, one error format (RFC 7807), OpenAPI at `/swagger-ui/index.html` in demo mode |
-| Data | PostgreSQL 16. 26 schema migrations and 19 demo-data migrations (Flyway). Check constraints enforce the rules that must never break |
+| Data | PostgreSQL 16. 26 schema migrations and 20 demo-data migrations (Flyway). Check constraints enforce the rules that must never break |
 | Assistant | A `Negotiator` interface with a rule-based implementation and a language-model implementation over any OpenAI-compatible API (Gemini by default), with fallback to the rules |
 | Delivery | Docker Compose (database, backend, nginx). CI on GitHub Actions and on the ELTE GitLab |
 

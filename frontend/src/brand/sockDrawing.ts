@@ -73,6 +73,7 @@ function range(from: number, to: number, step: number): number[] {
 
 const HEART = "M0 7C-9 1-9-6-4-6C-2-6 0-4 0-2C0-4 2-6 4-6C9-6 9 1 0 7Z";
 const STAR = "M0-7L2-2.2L7.2-2.2L3-1L4.6 6L0 2.6L-4.6 6L-3-1L-7.2-2.2L-2-2.2Z";
+const RAM_HORNS = ["..####...####..", ".#....#.#....#.", ".#.##.#.#.##.#.", ".#..#.#.#.#..#.", ".####.#.#.####.", "......###......", ".......#.......", "......###......", ".....#####....."];
 const PIXEL_HEART = ["01100110", "11111111", "11111111", "01111110", "00111100", "00011000"];
 
 /** A repeatable pseudo-random sequence, so the same sock is drawn the same way every time. */
@@ -244,12 +245,12 @@ function pattern(spec: SockSpec, top: number, sid: string): string {
         (spec.cut === "no-show" ? "" : `<circle cx="74" cy="${base - 66}" r="9" fill="${a(second)}" fill-opacity=".85"/>`);
     }
     case "shyrdak": {
-      // The ram's-horn curl of Kyrgyz shyrdak felt carpets, in a band with a contrast border.
-      const horn = (x: number, y: number) =>
-        `<path transform="translate(${x} ${y}) scale(1.45)" d="M-13 7C-13-5-2-9 0 1C2-9 13-5 13 7M-13 7C-19 7-19-1-13-1M13 7C19 7 19-1 13-1M0 1V11" fill="none" stroke="${a(second)}" stroke-width="2.6" stroke-linecap="round"/>`;
+      // The ram's horns of Kyrgyz shyrdak felt, charted stitch by stitch the way a knitter would, in a band with a contrast border.
+      const horn = (x: number, y: number) => RAM_HORNS.flatMap((row, r) => [...row].map((c, i) =>
+        c === "#" ? `<rect x="${(x + (i - 7.5) * 2.6).toFixed(1)}" y="${(y + (r - 4.5) * 3.7).toFixed(1)}" width="2.8" height="3.9" fill="${a(second)}"/>` : "")).join("");
       const band = (y: number) => `<rect x="-10" y="${y}" width="250" height="48" fill="${a(accent)}"/>` +
         `<path d="M-10 ${y + 3}H240M-10 ${y + 45}H240" stroke="${a(second)}" stroke-width="2" stroke-dasharray="6 3"/>` +
-        range(8, 240, 46).map((x) => horn(x, y + 20)).join("");
+        range(4, 240, 46).map((x) => horn(x, y + 24)).join("");
       const ys = spec.cut === "no-show" ? [A + 36] : [legTop + 2, ...(A - legTop > 150 ? [A - 56] : [])];
       return ys.map(band).join("");
     }

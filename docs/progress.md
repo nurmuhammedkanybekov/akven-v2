@@ -14,7 +14,7 @@ Where the project stands against the supervisor's milestones. Last updated 27 No
 
 - 285 backend tests (11 on real PostgreSQL), 96% line coverage; 217 frontend tests; a 29-step browser journey in three
   languages, plus a customer journey in WebKit and Firefox.
-- 115 API endpoints, 26 database tables, 26 schema migrations and 19 demo-data migrations.
+- 115 API endpoints, 26 database tables, 26 schema migrations and 20 demo-data migrations.
 - The shop and the administration in English, Russian and Kyrgyz.
 - A recorded evaluation of both negotiators with 16 simulated customers
   ([`evaluation/live-2026-10-11.json`](evaluation/live-2026-10-11.json)): no final price went below the owners' limit.
@@ -26,4 +26,4 @@ Where each requirement is implemented and which test covers it: [`traceability.m
 - Card payment is simulated and moves no money. Customers can reserve and pay at the stall or to the courier.
 - Only the bag works offline; product pages need a connection.
 - The assistant chooses product facts by keywords; vector search is prepared in the database but not used yet.
-- The product pictures are drawings until real photographs are taken.
+- The product pictures are 3D renders of the catalogue's own data until real photographs are taken.

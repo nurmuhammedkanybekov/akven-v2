@@ -192,7 +192,7 @@ def pair(x,out,views=(1,2),res=(800,1000),samples=20):
     objs0=list(objs)
     for v in views:
         if v!=views[0]: return pair(x,out,(v,),res,samples)
-        frame(cam,objs,res,.24,None if v==1 else (.40,.66,.24 if x["cut"]!="no-show" else .35)); shoot(f"{key(x)}@{v}",s,cam,objs0,out,samples)
+        frame(cam,objs,res,.24,None if v==1 else ((.56,.55,.64) if x["cut"]!="no-show" else (.45,.64,.36))); shoot(f"{key(x)}@{v}",s,cam,objs0,out,samples)
         if len(views)>1: return pair(x,out,views[1:],res,samples)
 if __name__=="__main__":
     jobs,out=json.load(open(sys.argv[1])),sys.argv[2]; part,parts=(int(v) for v in sys.argv[3].split("/")); os.makedirs(out,exist_ok=True)

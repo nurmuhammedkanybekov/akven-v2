@@ -180,13 +180,6 @@ body::before {
 
 /* ---------- hero: the note in the family's hand, and the turning stamp ---------- */
 
-.av-seal { display: block; position: relative; aspect-ratio: 1; }
-.av-seal > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.av-seal__ring { fill: #f7f1e3; stroke: #b08a4a; stroke-width: 1.5; }
-.av-seal__inner { fill: none; stroke: #b08a4a; stroke-width: 1; stroke-dasharray: 2 4; }
-.av-seal__text { font: 600 15px/1 var(--font-sans); letter-spacing: 0.18em; fill: #6b4f1e; }
-.av-seal__heart { fill: #b8913f; }
-.av-seal__turn { transform-origin: 50% 50%; }
 @keyframes av-seal-turn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .av-seal__turn { animation: none; } }
 

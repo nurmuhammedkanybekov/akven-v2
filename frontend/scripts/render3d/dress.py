@@ -57,6 +57,8 @@ def dress(npz, socks, gain=1.13):
     # the shadow: warm instead of black, lighter, and gone before it reaches the edge of the picture
     h, w = hit.shape; yy, xx = np.mgrid[0:h, 0:w]
     fade = np.clip(np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy)) / (.09 * w), 0, 1)[..., None]
+    soft = nd.gaussian_filter(np.where(hit, 0, a[..., 0]), 5) / np.maximum(nd.gaussian_filter((~hit).astype(np.float32), 5), 1e-3)   # grain in a shadow only costs bytes
+    a = np.where(hit[..., None], a, soft[..., None])
     c = np.where(hit[..., None], c, np.array([.23, .17, .11])); a = np.where(hit[..., None], a, np.maximum(a * .62 * fade, 0))
     im = Image.fromarray((np.dstack([c, a]) * 255 + .5).astype(np.uint8), "RGBA")
     return im if im.width <= WIDTH else im.resize((WIDTH, WIDTH * im.height // im.width), Image.LANCZOS)
@@ -88,7 +90,7 @@ def picture(args):
         views = [(v, f"{tpl}/{key(j['socks'][0])}@{v}.npz", s * 2) for v in (1, 2)]
     n = 0
     for v, path, socks in views:
-        if os.path.exists(path): dress(template(path), socks).save(f"{out}/{j['name']}-{v}.webp", quality=78, alpha_quality=100, method=5); n += 1
+        if os.path.exists(path): dress(template(path), socks).save(f"{out}/{j['name']}-{v}.webp", quality=72, alpha_quality=100, method=5); n += 1
     return n
 
 

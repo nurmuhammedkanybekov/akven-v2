@@ -75,8 +75,6 @@ shop, and after a few rounds of heavy sans headings had made the site feel gener
 ## Ornaments
 
 - **Oimo band**, a chain of rhombuses: the top edge of the footer.
-- **The stamp**: a round seal with AK&VEN · DORDOI · 70-E · SINCE 2018 round the edge and the heart in the middle,
-  turning slowly in the corner of the hero, like the stamp on a paper bag from the stall (`src/brand/Seal.tsx`).
 - **Kraft tags, a cork board with pinned notes, a tailor's tape, a curtain**: the props of a market stall, drawn in CSS.
 - **Paper grain**: a faint noise over the page, like the card of a price tag (off in print and high contrast).
 - **The yarn thread**: a gold strand along the top of the window that unwinds as you scroll, its ball rolling at the
@@ -85,48 +83,45 @@ shop, and after a few rounds of heavy sans headings had made the site feel gener
 
 The footer band is in `frontend/src/brand/Ornaments.tsx` and takes its colour from the surrounding text.
 
-## The drawn sock
+## The product pictures
 
-Until real photos exist, drawn socks stand in for product photography. One drawing (`src/brand/sockDrawing.ts`)
-serves both the shop (`SockArt.tsx`) and the product images (`npm run art`), so a sock looks the same in the hero, on a
-card and on its page. It has knit texture, a ribbed cuff, a contrast heel and toe and soft shading, five heights
-(no-show to knee-high, all drawn on the same leg so they line up), forty-one patterns (rib, pinstripe, stripes,
-argyle, checks, gingham, houndstooth, zigzag, fair isle, cable knit, camo, leopard, tie-dye, ombre, colour block,
-cherries, lemons, daisies, stars, moons, a night skyline, the Ala-Too mountains, the oimo and shyrdak ornaments, cat,
-bunny, bear and dino faces, paws, football, rainbow, pixel hearts, ...) and extras: five toes, a grip sole, a lace frill,
-brushed yarn, a pom-pom heel. The demo catalogue's second collection (`scripts/collection-2.mjs`) is one list that
-drives both its images (`npm run art`) and its database seed (`npm run seed`). Every product has two images: the sock, and the pair (or the open gift box). The second
-image shows when a card is hovered. Image URLs are data in the database, so photographs replace the drawings one by
-one.
+Until real photographs exist, 3D renders stand in for them. Every sock is modelled from its own data and lit like a
+product on a table (`frontend/scripts/render3d`, with its own README). The pattern is wrapped around the model one
+stitch at a time, from the same drawing (`src/brand/sockDrawing.ts`) that the fitting room uses to put a sock on the
+leg: five cuts, forty-one patterns, and extras such as toes, a grip sole, brushed yarn, ears and pompoms. Every product
+has two pictures: the pair (or the open gift box) and a close-up, which shows when a card is hovered. Picture addresses
+are data in the database, so photographs replace the renders one by one.
 
 ## The home page
 
-Products first, then who is behind them and where, then the shop's own tools.
+Products first, then who is behind them and where. The page is quiet on purpose: plain paper, large pictures, no
+ornaments (`src/styles/front.css`). The stall's props live on the story, visit and gift pages.
 
 | Section | What it shows |
 |---|---|
-| The hero | Words on the left (a handwritten "from container 70-E, Dordoi"; "Korean socks *for the whole family.*"; who chooses them and since when; two ways in; three promises). The stamp turns in the corner of the still life. On the right a still life on warm beige in afternoon light: an open navy AK&VEN box of folded pairs on tissue, its lid with the gold logo, loose pairs in cream, navy, white and charcoal, a kraft tag. It is drawn from the shop's own sock drawings, not a photograph, and is the one place to put the family's own product photograph when it exists. The pairs settle into place on arrival and shift a little with the pointer, by depth |
-| Trust | Five plain facts: Korean-made socks, a family business since 2018, container 70-E with whether it is open now, delivery to four countries, wholesale |
-| Who are they for? | Four editorial cards (for him, for her, for kids, gift sets): each a still life of that shelf's socks on its own soft backdrop; the picture grows slowly on hover and the arrow moves on |
-| The fitting room | Who is trying on, which shoes, how high, which size: the shop's own socks of that height are drawn on a leg (from each product's drawing, in the colour chosen), under rolled-up trousers and beside a tailor's tape, with the shoe over the foot so you see what shows and what stays hidden. Each height is rated for the shoes ("best", "works", "better not") with the reason; the shoe size gives the sock size from the chart. The same fitting room opens from every sock's product page ("Try it on") and is on the size guide |
+| The first screen | The headline, two sentences, one button, and a render of socks from the catalogue lying directly on the page. The next gift holiday appears as one line when it is near |
+| Who are they for? | Four pictures: men, women, kids, gift sets, with nothing on them |
 | Bestsellers | Ranked by pairs in paid orders (`/api/catalog/bestsellers`). Until four socks have really sold, the section is called "New on the shelf" and shows the newest, so nothing is called a bestseller that is not one |
 | Two names | "AK&VEN stands for Akylbek and Venera.": AK and VEN slide in from either side, then the gold heart between them is written with the pen; Akylbek, together and Venera underneath |
 | Container 70-E, passage 8 | The stall as a scene that plays on scroll: containers on two floors at night; 70-E's sign lights up in gold, the view moves in, the doors open on a rail of socks, and the way to the story and to the stall appears. The section is pinned while it plays; only transforms and opacity change, once per frame. With reduced motion it is the finished scene |
 | Notes from the stall | Five notes pinned to a cork board in the family's handwriting, signed Venera, Akylbek or the family: what they tell people at the counter. They swing onto their pins as the board arrives |
 | The family planner | Add each person, their shoe size and pairs (or start from the family saved in the account) |
 | Gift box | The builder, introduced: a box that changes colour and ribbon and opens and closes |
+| The more pairs | The discount steps as plain numbers |
+| What families say | Three approved reviews; in demo mode a line says they are examples |
+| The family and the stall | Two sentences about the family; the container, whether it is open now, and the way there |
 | Shops and companies | Wholesale by the case, and gift boxes for teams |
 
 **Gift sets** (`/gifts`) gathers the ready-made boxes, the gift box builder, the holiday calendar and the collection
-box (tap socks in and watch the price step). **Our story** (`/story`) has the two names, the Dordoi scene and the
+box (tap socks in and watch the price step). **The fitting room** (`/fitting`) draws the shop's own socks on a leg with the
+chosen shoes, rates each height for them and gives the sock size. **Our story** (`/story`) has the two names, the Dordoi scene and the
 family's facts. The fitting room is also on the size guide and on every product page, the way to the stall on the visit page.
 
 ## Motion
 
 Sections slide in as they scroll into view, and their handwritten labels are written left to right; the logo's heart
-writes itself; the stamp turns; the yarn unwinds with the scroll; in the fitting room the sock is pulled up the leg and
-the shoe steps in; the stall notes swing onto their pins; a drawn sock on a card sways from its cuff; the hero's pairs
-settle onto the table; AK and VEN meet and the heart is written between them; buttons fill with colour from the point
+writes itself; the yarn unwinds with the scroll; in the fitting room the sock is pulled up the leg and
+the shoe steps in; the stall notes swing onto their pins; AK and VEN meet and the heart is written between them; buttons fill with colour from the point
 where the pointer came in, with a sheen of gold light on the main ones; icons lift on a soft disc; section headings
 rise out of a mask; quick view rises in part by part and the button turns green with "added"; in the bag the pairs fill
 in as little gold socks and removed lines fold away; on the story page a sock walks the route of a pair as you scroll;
@@ -139,7 +134,7 @@ never fades text, so it keeps full contrast at every moment, and all of it stops
 | Command | Produces |
 |---|---|
 | `npm run logo` | `public/brand/*.svg` and `src/brand/logo.generated.ts` from `src/brand/mark.ts`, Cinzel and Onest outlines and the pen-drawn heart (`scripts/calligraphy.mjs`) |
-| `npm run art` | placeholder product illustrations in `public/media/products/` (until real photography exists), and `specs.json`, the drawing behind each sock, which the fitting room uses to put it on the leg |
+| `npm run art` | `public/media/products/specs.json`, the drawing behind each sock, which the fitting room uses to put it on the leg; with `--jobs`, the list for the 3D renderer |
 | `npm run seed` | the demo seed of the second collection, `backend/.../db/seed/V25__seed_collection_2.sql`, from the same list as its images |
 | `npm run icons` | PWA and favicon PNGs in `public/icons/` |
 | `npm run screenshots` | the style guide at phone, tablet and laptop widths, light and dark, into `docs/design/` |
@@ -147,4 +142,4 @@ never fades text, so it keeps full contrast at every moment, and all of it stops
 ## Open questions
 
 - Currency: prices are stored in US dollars and shown in dollars, som or roubles at the owners' exchange rates.
-- Real product photography and the photo of the certificate replace the drawn placeholders when available.
+- Real product photography and the photo of the certificate replace the 3D renders when available.

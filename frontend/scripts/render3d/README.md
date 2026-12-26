@@ -1,0 +1,26 @@
+# The product pictures
+
+The demo catalogue has no photographs yet, so its pictures are 3D renders: every sock is modelled from its own data
+(cut, colours, pattern), knitted stitch by stitch and lit like a product on a table. They are renders, not photographs,
+and a real photograph replaces any of them in the admin (Products, Pictures).
+
+| Step | File | What it does |
+|---|---|---|
+| 1 | `../generate-product-art.mjs --jobs jobs.json` | Lists every picture: which sock, and its cloth (colours and pattern) as a flat drawing from `src/brand/sockDrawing.ts` |
+| 2 | `render.py` | Models each kind of sock once (25 kinds: five cuts; plain, ribbed or cable knit; brushed yarn; toes, ears, pompoms) and renders it in white yarn with Blender's Cycles, plus a map of which point of the cloth each pixel shows. Two views: the pair, and a close-up |
+| 3 | `scenes.py`, `scenes.json` | The gift boxes with their own socks in them, and the home page's pictures |
+| 4 | `dress.py` | Wraps each product's cloth around the rendered sock, one colour per stitch, and writes WebP files with a transparent ground |
+
+Because the light is rendered once per kind and only the cloth changes, 1,332 pictures need about 100 renders.
+
+```bash
+python3.13 -m venv venv && ./venv/bin/pip install bpy==5.2.6 numpy scipy pillow resvg-py   # Blender as a Python package
+cd frontend && node scripts/generate-product-art.mjs --jobs /tmp/jobs.json
+python scripts/render3d/render.py /tmp/jobs.json /tmp/templates 0/1
+python scripts/render3d/scenes.py /tmp/jobs.json /tmp/templates 0/1
+python scripts/render3d/dress.py /tmp/jobs.json /tmp/templates public/media/products
+python scripts/render3d/dress.py --scenes /tmp/jobs.json /tmp/templates public/media/scenes
+```
+
+It takes about half an hour on four cores. `0/1` is the part to render: `0/2` and `1/2` in two terminals share the work.
+Finished templates are skipped, so an interrupted run continues. A new product only needs steps 1 and 4.
