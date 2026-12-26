@@ -11,7 +11,6 @@ import { Chip } from "../components/Chip";
 import { CloseIcon, FilterIcon } from "../components/icons";
 import { ProductCard } from "../components/ProductCard";
 import { RecentlyViewed } from "../shop/RecentlyViewed";
-import { SOCK_COLOURS as C, SockArt, type SockSpec } from "../brand/SockArt";
 import { useAsync } from "../hooks/useAsync";
 import { useT } from "../i18n/I18n";
 import type { MessageKey } from "../i18n/en";
@@ -26,46 +25,10 @@ const MAX_PAGES = 8;
 
 type Shelf = Category | "ALL";
 
-/** Each shelf's fabric and the socks on its washing line. */
-const FABRIC: Record<Shelf, string> = { ALL: "knit", MEN: "knit", WOMEN: "rib", KIDS: "dots", BUNDLES: "paper" };
-const BANNER: Record<Shelf, SockSpec[]> = {
-  ALL: [
-    { cut: "crew", main: C.navy, accent: C.gold, pattern: "argyle", second: C.cream },
-    { cut: "mid-long", main: C.cream, accent: C.navy, pattern: "oimo", second: C.gold },
-    { cut: "mid-long", main: C.pink, accent: C.red, pattern: "hearts" },
-  ],
-  MEN: [
-    { cut: "crew", main: C.navy, accent: C.navy, pattern: "rib", heel: false },
-    { cut: "mid-long", main: C.navy, accent: C.gold, pattern: "argyle", second: C.cream },
-    { cut: "mid-long", main: C.black, accent: C.mustard, pattern: "compression" },
-  ],
-  WOMEN: [
-    { cut: "crew", main: C.white, accent: C.rose, lace: true, second: "#ffffff" },
-    { cut: "mid-long", main: C.cream, accent: C.navy, pattern: "oimo", second: C.gold },
-    { cut: "mid-long", main: C.pink, accent: C.red, pattern: "hearts" },
-  ],
-  KIDS: [
-    { cut: "crew", main: C.beige, accent: C.brown, pattern: "bear", second: C.cream },
-    { cut: "mid-long", main: C.mint, accent: C.forest, pattern: "dino", second: C.white },
-    { cut: "mid-long", main: C.navy, accent: C.white, pattern: "stripes", heel: false },
-  ],
-  BUNDLES: [
-    { cut: "crew", main: C.red, accent: C.white, pattern: "snow" },
-    { cut: "mid-long", main: C.cream, accent: C.brick, pattern: "oimo", second: C.gold },
-    { cut: "crew", main: C.black, accent: C.gold, pattern: "sparkle", second: "#ffffff" },
-  ],
+/** A picture for each of the owners' sections, so it reads at a glance. A section they add later shows its name only. */
+const SECTION_PICTURE: Record<string, string> = {
+  classic: "argyle-crew", casual: "bands-crew", sport: "cycling-crew", thermal: "fair-isle-crew-women", home: "pompom-home", heritage: "shyrdak-crew",
 };
-
-/** A drawn sock for each of the owners' sections, so an occasion reads at a glance; others get a plain crew. */
-const OCCASION: Record<string, SockSpec> = {
-  classic: { cut: "crew", main: C.navy, accent: C.navy, pattern: "rib", heel: false },
-  casual: { cut: "crew", main: C.sky, accent: C.mustard, pattern: "multistripe", second: C.coral },
-  sport: { cut: "crew", main: C.white, accent: C.navy, pattern: "stripes" },
-  thermal: { cut: "crew", main: C.oat, accent: C.beige, fluffy: true },
-  home: { cut: "crew", main: C.lilac, accent: C.white, fluffy: true, grip: true },
-  heritage: { cut: "crew", main: C.cream, accent: C.brick, pattern: "oimo", second: C.gold },
-};
-const PLAIN: SockSpec = { cut: "crew", main: C.charcoal, accent: C.grey, pattern: "rib" };
 
 /** Every page up to `upTo`, joined into one list ("Show 12 more" adds the next). */
 async function loadUpTo(query: CatalogQuery, upTo: number, signal: AbortSignal): Promise<PageResponse<ProductSummary>> {
@@ -134,7 +97,7 @@ export function CatalogPage({ category }: { category?: Category }) {
 
   return (
     <>
-    <section className={`av-shelfhead av-fabric--${FABRIC[key]}`} aria-labelledby="shop-title">
+    <section className={`av-shelfhead av-shelfhead--${key.toLowerCase()}`} aria-labelledby="shop-title">
       <div className="av-container av-shelfhead__inner">
         <div className="av-shelfhead__copy">
           <span className="av-eyebrow">{t("shop.eyebrow")}</span>
@@ -147,12 +110,9 @@ export function CatalogPage({ category }: { category?: Category }) {
             </p>
           )}
           <div className="av-row">
-            {total !== undefined && <span className="av-kraft" aria-live="polite">{t(total === 1 ? "shop.count1" : "shop.count", { n: total })}</span>}
+            {total !== undefined && <span className="av-shelfhead__count" aria-live="polite">{t(total === 1 ? "shop.count1" : "shop.count", { n: total })}</span>}
             <Link className="av-shelfhead__finder" to="/finder">{t("fd.cta")} →</Link>
           </div>
-        </div>
-        <div className="av-shelfhead__line av-swing-on" aria-hidden="true">
-          <Clothesline socks={BANNER[key]} at={[0.08, 0.38, 0.68]} width={0.3} sag={0.05} />
         </div>
       </div>
     </section>
@@ -173,12 +133,12 @@ export function CatalogPage({ category }: { category?: Category }) {
       <div id="shop-filters" className={`av-filterpanel${filtersOpen ? " is-open" : ""}`}>
       {facets.data && facets.data.section.length > 0 && (
         <div className="av-occasions" role="group" aria-label={t("shop.sections")} tabIndex={0}>
-          {facets.data.section.map((o, i) => {
+          {facets.data.section.map((o) => {
             const on = section === o.slug;
             return (
-              <button key={o.slug} type="button" className="av-occasion av-swing-on" aria-pressed={on} disabled={o.count === 0 && !on}
-                onClick={() => toggle("section", o.slug, section)} style={{ "--i": i } as React.CSSProperties}>
-                <span className="av-occasion__pic" aria-hidden="true"><span className="av-cl__swing"><SockArt {...(OCCASION[o.slug] ?? PLAIN)} /></span></span>
+              <button key={o.slug} type="button" className="av-occasion" aria-pressed={on} disabled={o.count === 0 && !on}
+                onClick={() => toggle("section", o.slug, section)}>
+                {SECTION_PICTURE[o.slug] && <img className="av-occasion__pic" src={`/media/products/${SECTION_PICTURE[o.slug]}-1.webp`} alt="" width={64} height={80} loading="lazy" decoding="async" />}
                 <span className="av-occasion__name">{o.name}</span>
                 <span className="av-occasion__count">{o.count}</span>
               </button>

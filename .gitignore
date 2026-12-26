@@ -32,3 +32,4 @@ frontend/browser-failures/
 
 # The thesis is kept outside this repository
 docs/thesis/
+__pycache__/
