@@ -13,15 +13,6 @@
 
 /* Sections slide up as they arrive, and the items in their grids follow one after another. */
 .reveal [data-reveal] { transition-timing-function: var(--ease-out); }
-.reveal [data-reveal] :is(.av-cats, .av-grid-products, .av-facts2__figures, .av-facts2__steps, .av-biz, .av-builder__picks, .av-story2__facts) > * {
-  transform: translateY(26px); transition: transform 0.5s var(--ease-out);
-}
-.reveal [data-reveal].is-in :is(.av-cats, .av-grid-products, .av-facts2__figures, .av-facts2__steps, .av-biz, .av-builder__picks, .av-story2__facts) > * { transform: none; }
-.reveal [data-reveal].is-in :is(.av-cats, .av-grid-products, .av-facts2__figures, .av-facts2__steps, .av-biz, .av-builder__picks, .av-story2__facts) > :nth-child(2) { transition-delay: 70ms; }
-.reveal [data-reveal].is-in :is(.av-cats, .av-grid-products, .av-facts2__figures, .av-facts2__steps, .av-biz, .av-builder__picks, .av-story2__facts) > :nth-child(3) { transition-delay: 140ms; }
-.reveal [data-reveal].is-in :is(.av-cats, .av-grid-products, .av-facts2__figures, .av-facts2__steps, .av-biz, .av-builder__picks, .av-story2__facts) > :nth-child(4) { transition-delay: 210ms; }
-.reveal [data-reveal].is-in :is(.av-cats, .av-grid-products, .av-facts2__figures, .av-facts2__steps, .av-biz, .av-builder__picks, .av-story2__facts) > :nth-child(5) { transition-delay: 280ms; }
-.reveal [data-reveal].is-in :is(.av-cats, .av-grid-products, .av-facts2__figures, .av-facts2__steps, .av-biz, .av-builder__picks, .av-story2__facts) > :nth-child(n + 6) { transition-delay: 340ms; }
 
 /* Product cards lift a little, their picture grows slowly, and the shadow settles under them. */
 .av-card { transition: transform var(--dur-slow) var(--ease-out); }
@@ -39,7 +30,7 @@
   .av-btn--primary:hover, .av-btn--accent:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -12px rgba(15, 25, 48, 0.55); }
 }
 .av-btn:active { transform: translateY(0) scale(0.97); box-shadow: none; transition-duration: 0.08s; }
-.av-cat__go, .av-biz__go span, .av-path__go span { transition: transform 0.4s var(--ease-spring); }
+.av-cat__go, .av-path__go span { transition: transform 0.4s var(--ease-spring); }
 
 /* The bag and saved counters pop when the number changes (the badge is re-created with its number as key). */
 .av-icon-btn__count { animation: av-count-pop 0.5s var(--ease-spring) both; }

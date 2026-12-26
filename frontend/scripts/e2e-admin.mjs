@@ -418,7 +418,7 @@ try {
   await step("the home page opens on the socks; the shelves, the Dordoi scene, the gift sets with the collection box and calendar work; the fitting room and the stall notes have their own pages", async () => {
     await page.goto(`${BASE}/`);
     await page.getByRole("heading", { name: /Korean socks\s*for the whole family/ }).waitFor();
-    await page.locator(".av-still__box").waitFor();
+    await page.locator(".av-front__pic").waitFor();
     await page.getByRole("link", { name: /For her/ }).waitFor();
     await page.getByRole("heading", { name: /Bestsellers|New on the shelf/ }).waitFor();
     await page.getByRole("group", { name: "Show socks for" }).getByRole("button", { name: "Women" }).click();
@@ -442,13 +442,13 @@ try {
     await page.getByRole("heading", { name: "Notes from the stall" }).waitFor();
     await page.goto(`${BASE}/`);
     await page.getByRole("heading", { name: "AK&VEN stands for Akylbek and Venera." }).waitFor();
-    await page.locator(".av-dordoi").scrollIntoViewIfNeeded();
-    await page.evaluate(() => { const el = document.querySelector(".av-dordoi"); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY + el.offsetHeight - window.innerHeight); });
-    await page.locator(".av-dordoi.is-done").waitFor();
     await page.getByRole("main").getByRole("link", { name: "How to find us" }).waitFor();
     await a11y("the home page after using it");
     await page.goto(`${BASE}/story`);
     await page.getByRole("heading", { name: "Container 70-E, passage 8." }).waitFor();
+    await page.locator(".av-dordoi").scrollIntoViewIfNeeded();
+    await page.evaluate(() => { const el = document.querySelector(".av-dordoi"); window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY + el.offsetHeight - window.innerHeight); });
+    await page.locator(".av-dordoi.is-done").waitFor();
     await page.getByRole("heading", { name: "Look closer at the knit" }).waitFor();
     await page.goto(`${BASE}/gifts`);
     await page.getByRole("button", { name: "Empty the box" }).click();

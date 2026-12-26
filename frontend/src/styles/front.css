@@ -1,0 +1,88 @@
+/* The home page and the product cards: quiet paper, large pictures, one typeface size per role. No ornaments here;
+   the socks are the decoration. */
+.av-home { --stage: #e9e2d6; background: var(--paper); }
+:root[data-theme="dark"] .av-home { --stage: #2a2f3c; }
+.av-front-block { padding-block: clamp(3rem, 6vw, 5.5rem) 0; }
+.av-home > :last-child { padding-bottom: clamp(3rem, 6vw, 5.5rem); }
+.av-home h2 { margin: 0; font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.75rem); font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
+.av-front__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); }
+.av-front__note { margin: var(--space-2) 0 0; font-size: var(--text-small); color: var(--ink-3); }
+
+/* the first screen */
+.av-front { background: var(--stage); overflow: hidden; }
+.av-front__grid { display: grid; align-items: center; gap: var(--space-5); padding-block: clamp(2rem, 4vw, 3rem) 0; }
+.av-front__copy { display: grid; gap: var(--space-4); justify-items: start; position: relative; z-index: 1; }
+.av-front__copy > * { margin: 0; }
+.av-front h1 { font-size: clamp(2.7rem, 1.5rem + 4vw, 5rem); font-weight: 600; line-height: 0.98; letter-spacing: -0.02em; text-wrap: balance; }
+.av-front__lead { max-width: 30rem; font-size: 1.0625rem; line-height: 1.6; color: var(--ink-2); }
+.av-front .av-row { gap: var(--space-4) var(--space-5); align-items: center; margin-top: var(--space-2); }
+.av-front__season { font-weight: 600; font-size: 0.9375rem; color: var(--text); text-underline-offset: 4px; }
+.av-front__pic { display: block; width: 100%; height: auto; }
+@media (min-width: 900px) {
+  .av-front__grid { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); gap: 0; padding-block: 0; min-height: min(44rem, calc(100svh - 114px)); }
+  .av-front__pic { width: 106%; max-width: none; margin-block: 1%; }
+}
+
+/* the shelves */
+.av-shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); margin-top: var(--space-5); }
+@media (min-width: 900px) { .av-shelves { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.av-shelfcard { display: grid; color: inherit; text-decoration: none; }
+.av-shelfcard__pic { display: block; aspect-ratio: 4 / 5; border-radius: var(--radius-sm); overflow: hidden; background: #e9e2d6; }
+.av-shelfcard--him .av-shelfcard__pic { background: #d9dde3; }
+.av-shelfcard--her .av-shelfcard__pic { background: #eadcd6; }
+.av-shelfcard--kids .av-shelfcard__pic { background: #dfe5d8; }
+.av-shelfcard__pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) var(--ease-out); }
+.av-shelfcard__name { margin-top: var(--space-3); font-weight: 650; font-size: 1.0625rem; }
+.av-shelfcard__go { font-size: var(--text-small); color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) { .av-shelfcard:hover .av-shelfcard__pic img { transform: scale(1.03); } }
+
+/* product pictures: one plain ground, square corners like a catalogue */
+img[data-stage] { background: #ece7dd; }
+.av-card__media { border-radius: var(--radius-sm); background: #ece7dd; }
+:root[data-theme="dark"] :is(.av-card__media, img[data-stage], .av-shelfcard__pic) { background: #d8d2c6; }
+.av-home .av-sand { background: none; }
+
+/* the price for more pairs */
+.av-steps { margin-top: clamp(3rem, 6vw, 5.5rem); background: var(--black-deep); color: var(--on-black); }
+.av-steps__grid { display: grid; gap: var(--space-6); align-items: center; padding-block: clamp(2.5rem, 5vw, 4rem); }
+.av-steps h2 { color: inherit; }
+.av-steps p { margin: var(--space-3) 0 0; max-width: 42ch; color: var(--on-black-2); }
+.av-steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+.av-steps li { display: grid; gap: 4px; padding-top: var(--space-3); border-top: 1px solid rgb(255 255 255 / 0.22); font-size: var(--text-small); color: var(--on-black-2); }
+.av-steps li strong { font-size: clamp(1.7rem, 1.3rem + 1vw, 2.3rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: var(--on-black); }
+@media (min-width: 900px) { .av-steps__grid { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-8); } .av-steps ol { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* what customers say */
+.av-voices { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; gap: var(--space-5); }
+@media (min-width: 800px) { .av-voices { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-7); } }
+.av-voices li { display: grid; gap: var(--space-3); align-content: start; padding-top: var(--space-4); border-top: 1px solid var(--line-strong); }
+.av-voices blockquote { margin: 0; font-size: 1.0625rem; line-height: 1.55; }
+.av-voices p { margin: 0; color: var(--ink-2); }
+
+/* the family and the stall */
+.av-fam__grid { display: grid; gap: var(--space-6); }
+.av-fam__copy, .av-fam__stall { display: grid; gap: var(--space-4); justify-items: start; align-content: start; }
+.av-fam p { margin: 0; line-height: 1.65; color: var(--ink-2); max-width: 46ch; }
+.av-fam p.av-eyebrow { color: var(--accent-ink); }
+.av-fam__more { font-weight: 600; color: var(--text); text-underline-offset: 4px; }
+.av-fam__stall { padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+.av-fam__stall h3 { margin: 0; font-size: 1.6rem; }
+@media (min-width: 900px) { .av-fam__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-8); align-items: center; } }
+
+/* shops and companies */
+.av-trade { display: grid; gap: var(--space-4); }
+@media (min-width: 800px) { .av-trade { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.av-trade__card { display: grid; gap: var(--space-2); align-content: start; padding: clamp(1.5rem, 3vw, 2.25rem); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); color: var(--ink-2); text-decoration: none; transition: border-color var(--dur) var(--ease); }
+.av-trade__card:hover { border-color: var(--text); }
+.av-trade__card strong { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; line-height: 1.15; color: var(--text); }
+.av-trade__go { margin-top: var(--space-2); font-weight: 600; color: var(--text); }
+.av-fam .av-open { padding: 0; background: none; color: var(--ink-2); font-size: var(--text-small); flex-wrap: wrap; }
+.av-fam .av-open strong { color: var(--text); }
+.av-fam .av-open--open i { color: var(--success); }
+.av-fam .av-open--closed i { color: var(--danger); }
+
+/* the footer: the same facts, without the sewn paper notes */
+.av-footer__promises li, .av-footer__promises li:hover { padding: var(--space-3) 0 0; transform: none; clip-path: none; outline: 0; background: none; box-shadow: none; border: 0; border-top: 1px solid rgb(255 255 255 / 0.18); border-radius: 0; }
+.av-footer__promises li::before, .av-footer__promises li::after { display: none; }
+.av-footer__promises strong { color: var(--on-black); font-family: var(--font-sans); font-size: 0.9375rem; }
+.av-footer__promises small { color: var(--on-black-2); }

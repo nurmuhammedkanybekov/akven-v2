@@ -164,7 +164,7 @@
 @media (prefers-reduced-motion: reduce) {
   .av-hero5__copy > *, .av-hero5__lights i, .av-yard__door, .av-yard__emboss, .av-yard__sign, .av-yard .av-hang, .av-hang__sway, .av-hang:hover .av-hang__sway, .av-box__door, .av-crate__sock, .av-line__track, .av-line__sway, .av-line__sock:hover .av-line__sway, .av-shelf > *, .av-fit__sock,
   .av-family__row, .av-calc__stamp.is-on, .av-route__pulse { animation: none !important; }
-  .av-line__sock, .av-hang, .av-meter > i, .av-say, .av-cat__socks svg, .av-biz__art svg { transition: none !important; }
+  .av-line__sock, .av-hang, .av-meter > i, .av-say, .av-cat__socks svg { transition: none !important; }
 }
 
 
@@ -373,21 +373,6 @@
 .av-facts2__steps p { margin: 4px 0 0; color: #2c3a2a; }
 
 /* ---------- shops and companies ---------- */
-.av-biz { display: grid; gap: var(--space-4); }
-@media (min-width: 860px) { .av-biz { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.av-biz__card { position: relative; display: flex; flex-direction: column; gap: var(--space-2); min-height: 22rem; padding: var(--space-6); border-radius: var(--radius-lg); overflow: hidden; text-decoration: none; }
-.av-biz__card--shops { background: var(--black); color: var(--on-black); }
-.av-biz__card--gifts { background: #f5cfc8; color: #121a2c; }
-.av-biz__card strong { font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.6rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-.av-biz__card > span:not(.av-biz__art) { max-width: 34ch; }
-.av-biz__card--shops > span:not(.av-biz__art):not(.av-biz__go) { color: var(--on-black-2); }
-.av-biz__go { margin-top: var(--space-2); font-weight: 700; }
-.av-biz__go span { display: inline-block; transition: transform var(--dur) var(--ease); }
-.av-biz__card:hover .av-biz__go span { transform: translateX(6px); }
-.av-biz__art { align-self: flex-end; display: flex; height: 8.5rem; margin-bottom: auto; padding-bottom: var(--space-5); padding-left: 1.6rem; }
-.av-biz__art svg { height: 100%; width: auto; margin-left: -1.6rem; transition: transform 0.5s var(--ease); filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.14)); }
-.av-biz__card:hover .av-biz__art svg { transform: translateY(-6px); }
-@media (max-width: 559px) { .av-biz__art { height: 6.5rem; } .av-biz__card { min-height: 0; } }
 
 /* ---------- the family's story ---------- */
 .av-story2 { display: grid; gap: var(--space-7); align-items: center; }

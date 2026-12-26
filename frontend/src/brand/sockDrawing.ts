@@ -393,6 +393,24 @@ export function sockMarkup(raw: SockSpec, id: string): string {
     `<g clip-path="url(#c-${sid})">${inside.join("")}</g>` + over.join("");
 }
 
+/**
+ * Only the colours of the sock, without its outline, knit texture or light: the cloth that scripts/render3d wraps
+ * around the modelled sock. It fills the whole drawing space, so the edges of the model always find a colour.
+ */
+export function sockCloth(raw: SockSpec, id: string): string {
+  const main = colour(raw.main, "#1f2a44");
+  const spec: SockSpec = { ...raw, main, accent: colour(raw.accent, main), second: colour(raw.second, "#f4efe4") };
+  const top = TOP[spec.cut];
+  const b = sockBounds(spec.cut);
+  const accent = a(spec.accent), second = a(spec.second!);
+  const heel = spec.heel === false ? "" :
+    `<ellipse cx="6" cy="${A + 80}" rx="38" ry="40" fill="${accent}"/><ellipse cx="238" cy="${A + 66}" rx="42" ry="60" fill="${accent}"/>`;
+  const grip = !spec.grip ? "" : range(36, 206, 13).map((x, i) => `<circle cx="${x}" cy="${A + 92 - (i % 2) * 5}" r="3.6" fill="${i % 2 ? second : accent}"/>`).join("");
+  const cuff = spec.lace ? `<rect x="-30" y="${top - 30}" width="290" height="36" fill="${second}"/>` : "";
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b.x} ${b.y} ${b.w} ${b.h}" width="${b.w * 6}" height="${b.h * 6}">` +
+    `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="${a(main)}"/>${pattern(spec, top, id)}${heel}${grip}${cuff}</svg>`;
+}
+
 /** A whole standalone SVG of one sock, sized to its bounds. */
 export function sockSvg(spec: SockSpec, id: string, attrs = ""): string {
   const b = sockBounds(spec.cut);

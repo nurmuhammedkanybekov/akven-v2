@@ -6,14 +6,11 @@
 /* ---------- type ---------- */
 
 /* Headings that were set heavy in the sans now take the serif's own weight. */
-.av-hero6__title, .av-dordoi__intro h2, .av-hero5__title { letter-spacing: -0.015em; }
-.av-hero6__title span { font-weight: 500; font-style: italic; letter-spacing: -0.01em; color: var(--accent-ink); }
-.av-drawer__links a, .av-footer__line, .av-promo strong, .av-whole2__cards strong, .av-sizes__tips strong, .av-cat__name, .av-biz__card strong {
+.av-dordoi__intro h2, .av-hero5__title { letter-spacing: -0.015em; }
+.av-drawer__links a, .av-footer__line, .av-promo strong, .av-whole2__cards strong, .av-sizes__tips strong, .av-cat__name {
   font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em;
 }
 .av-footer__line { font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.7rem); line-height: 1.05; }
-.av-biz__card strong { font-size: clamp(2rem, 1.4rem + 1.8vw, 2.9rem); }
-.av-cat2__name { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; letter-spacing: -0.005em; }
 
 /* The family's handwriting: notes, tags, signatures. */
 .av-hand { font-family: var(--font-hand); font-weight: 600; font-size: 1.45em; line-height: 1.05; letter-spacing: 0; color: var(--accent-ink); }
@@ -183,11 +180,6 @@ body::before {
 
 /* ---------- hero: the note in the family's hand, and the turning stamp ---------- */
 
-.av-hero6__eyebrow.av-hand { display: inline-flex; align-items: end; gap: 4px; font-size: 1.65rem; letter-spacing: 0; text-transform: none; transform: rotate(-2deg); transform-origin: left bottom; }
-.av-hero6__eyebrow svg { width: 46px; height: 20px; margin-bottom: -6px; transform: rotate(16deg); }
-.av-hero6__title { font-size: clamp(2.8rem, 1.4rem + 4.2vw, 5.4rem); line-height: 0.98; }
-.av-hero6__title span { display: inline-block; }
-
 .av-seal { display: block; position: relative; aspect-ratio: 1; }
 .av-seal > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .av-seal__ring { fill: #f7f1e3; stroke: #b08a4a; stroke-width: 1.5; }
@@ -196,7 +188,6 @@ body::before {
 .av-seal__heart { fill: #b8913f; }
 .av-seal__turn { transform-origin: 50% 50%; }
 @keyframes av-seal-turn { to { transform: rotate(360deg); } }
-.av-still__seal { position: absolute; z-index: 6; left: 3%; top: auto; bottom: 4%; width: clamp(96px, 17%, 150px); height: auto; rotate: -10deg; filter: drop-shadow(0 6px 10px rgb(60 42 20 / 0.18)); }
 @media (prefers-reduced-motion: reduce) { .av-seal__turn { animation: none; } }
 
 /* ---------- notes from the stall ---------- */
@@ -643,20 +634,6 @@ body::before {
 @media (prefers-reduced-motion: reduce) { .av-stickybuy { transition: none; } }
 
 /* ---------- the collection price, said once ---------- */
-.av-ladderstrip { padding-block: clamp(2.5rem, 6vw, 4.5rem); background: var(--black-deep); color: var(--on-black); position: relative; overflow: hidden; }
-.av-ladderstrip::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 120% at 85% 50%, rgb(212 179 115 / 0.16), transparent 70%); pointer-events: none; }
-.av-ladderstrip__inner { position: relative; display: grid; gap: var(--space-5); align-items: center; }
-@media (min-width: 960px) { .av-ladderstrip__inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; gap: var(--space-7); } }
-.av-ladderstrip__copy { display: grid; gap: var(--space-2); }
-.av-ladderstrip__copy :is(.av-hand, .av-eyebrow) { color: var(--accent); }
-.av-ladderstrip__copy .av-hand { font-size: 1.5rem; }
-.av-ladderstrip h2 { color: var(--on-black); font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.8rem); }
-.av-ladderstrip p { margin: 0; color: var(--on-black-2); max-width: 44ch; }
-.av-ladderstrip__steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-4); }
-.av-ladderstrip__steps li { display: grid; justify-items: start; gap: 6px; color: var(--on-black-2); font-size: var(--text-small); }
-.av-ladderstrip__steps .av-kraft { font-size: 1.6rem; padding-block: 0.3em; }
-.reveal .av-ladderstrip .av-ladderstrip__steps li { transform: translateY(16px) rotate(-3deg); transition: transform 0.7s var(--ease-spring); transition-delay: calc(0.15s + var(--i) * 0.1s); }
-.reveal .av-ladderstrip.is-in .av-ladderstrip__steps li { transform: none; }
 /* The page slides in, and leaves no transform behind (one would trap anything fixed or sticky inside the page). */
 #main > :first-child { animation-fill-mode: backwards; }
 
@@ -822,13 +799,6 @@ body::before {
 .av-fabric--paper { background-color: #e9dcc4; background-image:
   repeating-linear-gradient(45deg, rgb(160 120 60 / 0.09) 0 2px, transparent 2px 22px), repeating-linear-gradient(-45deg, rgb(160 120 60 / 0.09) 0 2px, transparent 2px 22px); }
 /* Category cards on their fabrics: no blended light, no blur; a soft inner shade gives the depth. */
-.av-cat2__pic { box-shadow: inset 0 -60px 80px -40px rgb(60 40 20 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.4); }
-.av-cat2__pic::before { display: none; }
-.av-cat2__pic .av-cl { inset: 9% 0 0 0; }
-.av-cat2__box { transition: transform 0.6s var(--ease-spring); }
-.av-cat2__tag { position: absolute; left: 7%; bottom: 7%; font-size: clamp(0.95rem, 1.4vw, 1.2rem); transform: rotate(-3deg); transform-origin: 0 50%; transition: transform 0.5s var(--ease-spring); }
-.av-cat2:hover .av-cat2__tag { transform: rotate(1deg); }
-.av-cat2--gifts .av-cat2__tag { bottom: auto; top: 8%; }
 
 /* ---------- contacts as paper tags: a punched hole, a stitched edge, each in its channel's tint ---------- */
 .av-contact-cards:not(.av-contact-cards--compact) > li { filter: drop-shadow(0 10px 14px rgb(40 28 14 / 0.14)); }
@@ -1002,15 +972,6 @@ body::before {
 .av-seen__name { font-family: var(--font-hand); font-size: 1.05rem; line-height: 1.1; padding-inline: 2px; }
 
 /* ---------- the trust line as a woven ribbon, the family list as a pegged sheet ---------- */
-.av-trust { position: relative; border: 0; background: #1f2a44; color: #f4ecdc;
-  background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.03) 0 2px, transparent 2px 5px); }
-.av-trust::before, .av-trust::after { content: ""; position: absolute; left: 0; right: 0; height: 0; border-top: 1.5px dashed rgb(201 162 75 / 0.6); }
-.av-trust::before { top: 7px; } .av-trust::after { bottom: 7px; }
-.av-trust__list { padding-block: var(--space-5); }
-.av-trust__list li > svg { color: #c9a24b; }
-.av-trust__list li > span, .av-trust .av-open, .av-trust .av-open strong { color: #c9c3b6; }
-.av-trust__list strong { color: #f4ecdc; }
-.av-trust a { color: #e6c983; }
 
 .av-family__sheet { position: relative; background-color: #fffdf8; background-image: repeating-linear-gradient(transparent 0 31px, rgb(31 42 68 / 0.035) 31px 32px);
   border: 0; border-radius: 6px; box-shadow: 0 30px 60px -30px rgb(40 28 14 / 0.35); transform: rotate(-0.5deg); }
@@ -1109,11 +1070,7 @@ body::before {
 /* ---- Home, shorter: teasers for the rooms that have pages of their own ---- */
 /* The fitting room's teaser: the choices on the left, the same leg as the full room on the right. */
 /* Desktop: the title and the choices on the left, the leg on the right across both rows. */
-@media (min-width: 900px) {
-}
 /* Phone: title, then a compact leg, then the choices, so what a tap changes is in view. */
-@media (max-width: 899px) {
-}
 
 /* Gift box and family set, side by side: two cards, each wholly a link to where it is built. */
 /* The family's line: the same sock in three sizes, pegged a little lower each time. */
@@ -1126,14 +1083,9 @@ body::before {
   /* New on the shelf: four socks on a phone, the rest is one tap away ("See all socks"). */
   .av-shelf > :nth-child(n + 5) { display: none; }
   /* The five plain facts in two columns. */
-  .av-trust__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3) var(--space-4); padding-block: var(--space-4); }
-  .av-trust__list li { gap: var(--space-2); }
-  .av-trust__list li > svg { width: 18px; height: 18px; }
   /* Notes from the stall: a row to swipe through instead of five notes stacked. */
   .av-notes__board { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-block: 1.6rem; }
   .av-note { scroll-snap-align: center; }
-}
-@media (max-width: 639px) {
 }
 /* The fitting room's own page: a short header beside its lead, so the leg is on the first screen. */
 .av-fitroom--page { padding-top: var(--space-6); }
@@ -1353,10 +1305,7 @@ img[data-stage] { background-color: #f0ebe2; background-image: radial-gradient(e
 .av-eyebrow::before { content: ""; display: inline-block; width: 1.75em; height: 1px; margin-right: 0.75em; vertical-align: 0.3em;
   background: currentColor; opacity: 0.7; }
 /* The dark bands are felt, with a ram's-horn rosette pressed into their corner. */
-.av-trust, .av-ladderstrip, .av-footer { background-image: var(--tex-felt); background-size: 200px 200px; }
-.av-ladderstrip::before { content: ""; position: absolute; inset: auto; right: -40px; top: 50%; width: 260px; aspect-ratio: 1; transform: translateY(-50%) rotate(12deg);
-  background: var(--tex-rosette) center / contain no-repeat; opacity: 0.12; pointer-events: none; }
-.av-ladderstrip > * { position: relative; }
+.av-footer { background-image: var(--tex-felt); background-size: 200px 200px; }
 /* A button pressed shows its seam, like a sewn edge. */
 .av-btn--primary:hover { outline: 1.5px dashed rgb(20 17 13 / 0.35); outline-offset: -6px; }
 .av-btn--secondary:hover { outline: 1.5px dashed color-mix(in srgb, var(--accent) 70%, transparent); outline-offset: -6px; }
@@ -1368,12 +1317,7 @@ img[data-stage] { background-color: #f0ebe2; background-image: radial-gradient(e
   box-shadow: inset 0 0 0 2px #b8323a, inset 0 0 0 3.5px #fbf1e3, 0 6px 12px -6px rgb(120 20 20 / 0.7); transform: rotate(-6deg); pointer-events: none; }
 
 /* Cards that carry a whole block are sewn: a stitched edge inside, felt or hanji under the words. */
-.av-biz__card { position: relative; }
-.av-biz__card::after { content: ""; position: absolute; inset: 10px; border-radius: calc(var(--radius-lg) - 6px); border: 1.5px dashed rgb(160 130 80 / 0.38); pointer-events: none; }
-.av-biz__card:first-child::after { border-color: rgb(239 226 196 / 0.4); }
-.av-biz__card:first-child { background-image: var(--tex-felt); background-size: 200px 200px; }
 /* the company card: a corner of bojagi patchwork */
-.av-biz__card:last-child { background-image: linear-gradient(135deg, transparent 72%, rgb(255 255 255 / 0.35) 72% 80%, rgb(184 50 58 / 0.18) 80% 88%, rgb(47 79 138 / 0.16) 88%); }
 
 /* ---------- smooth cards ----------
    A hover used to repaint each card's picture on every frame: the picture swayed and scaled, the second one wiped in
@@ -1391,44 +1335,16 @@ img[data-stage] { background-color: #f0ebe2; background-image: radial-gradient(e
 /* ---------- the still life, with the stall's two crafts ---------- */
 
 /* A strip of red shyrdak felt across the table, under the box: cream ram's horns sewn along it, a stitched edge. */
-.av-still__runner {
-  position: absolute; left: -12%; top: 47%; width: 124%; height: 17%; z-index: 1;
-  background: url("/media/tex/felt-1.png") 0 0 / 200px 200px, linear-gradient(180deg, #9a3030, #852626);
-  box-shadow: 0 18px 26px -16px rgb(60 20 10 / 0.55), inset 0 0 0 5px #852626, inset 0 0 0 7px rgb(239 226 196 / 0.75);
-  transform: translate(calc(var(--mx) * var(--z) * -18px), calc(var(--my) * var(--z) * -14px)) rotate(-11deg);
-  transition: transform 1s var(--ease-out); animation: av-settle 1s var(--ease-out) 0.05s both;
-}
-.av-still__runner::after { content: ""; position: absolute; inset: 11px; border-block: 1.5px dashed rgb(239 226 196 / 0.6); pointer-events: none; }
-.av-still__runner svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.av-still__runner path { fill: none; stroke: #efe2c4; stroke-width: 10; stroke-linecap: round; }
 /* The tissue in the box: a quiet bojagi patchwork with sewn seams. */
-.av-still__tissue--bojagi {
-  background:
-    linear-gradient(90deg, transparent 33%, rgb(255 255 255 / 0.9) 33% calc(33% + 1.5px), transparent 0) 0 0 / 100% 100%,
-    linear-gradient(0deg, transparent 58%, rgb(255 255 255 / 0.9) 58% calc(58% + 1.5px), transparent 0) 0 0 / 100% 100%,
-    linear-gradient(90deg, transparent 71%, rgb(255 255 255 / 0.9) 71% calc(71% + 1.5px), transparent 0) 0 0 / 100% 58%,
-    conic-gradient(from 90deg at 33% 58%, #e9d9cf 0 25%, #dfe6da 0 50%, #f0e6d2 0 75%, #e4e2ee 0) 0 0 / 100% 100%;
-}
-.av-still__tissue--bojagi::before { opacity: 0.6; }
 /* A red seal pressed on the tag, as a Korean dojang. */
-.av-still__dojang {
-  position: absolute; right: -9%; top: -38%; display: grid; place-items: center; width: 2.6em; aspect-ratio: 1; border-radius: 4px;
-  background: #b8323a; color: #fbf1e3; font-size: 1.05em; font-weight: 700; letter-spacing: 0.02em; transform: rotate(14deg);
-  box-shadow: inset 0 0 0 2px #b8323a, inset 0 0 0 3px #fbf1e3, 0 6px 10px -6px rgb(120 20 20 / 0.7);
-  animation: av-stamp-small 0.5s 1.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
-}
 @keyframes av-stamp-small { from { opacity: 0; transform: rotate(14deg) scale(1.7); } to { opacity: 1; transform: rotate(14deg) scale(1); } }
 /* The afternoon light no longer blends with the page under it (blending repainted the whole scene as the pointer moved). */
-.av-still__light { mix-blend-mode: normal; opacity: 0.45; }
-.av-hero6__promises li::before { border-radius: 0; transform: rotate(45deg); }
-@media (prefers-reduced-motion: reduce) { .av-still__runner, .av-still__dojang { animation: none !important; } }
 /* The chat's "AK&VEN assistant" label sits on its own line above the message (it ran into the first word). */
 .av-bubble .av-bubble__who { display: flex; align-items: center; margin-bottom: 4px; }
 
 /* Things that sway or float without end and carry a drop shadow get their own layer: the shadow is drawn once and the
    graphics card only moves it (otherwise Safari redraws the shadow on every frame). */
-.av-cl__swing, .av-hang__sway, .av-line__sway, .av-shophead__art svg, .av-auth__socks svg, .av-door__sign, .av-gbox__tag, .av-still__sock { will-change: transform; }
-.av-still__sock svg { filter: drop-shadow(0 18px 14px rgba(84, 58, 24, 0.24)); }
+.av-cl__swing, .av-hang__sway, .av-line__sway, .av-shophead__art svg, .av-auth__socks svg, .av-door__sign, .av-gbox__tag { will-change: transform; }
 
 /* ---------- wholesale and "find us", in the bazaar-way style ---------- */
 
@@ -1510,33 +1426,8 @@ img[data-stage] { background-color: #f0ebe2; background-image: radial-gradient(e
 .av-deep { background: url("/media/tex/felt-1.png") 0 0 / 200px 200px, radial-gradient(100% 120% at 0% 0%, var(--black-glow) 0%, var(--black) 50%, var(--black-deep) 100%); }
 
 /* The discount tags in one row on a wide screen. */
-@media (min-width: 1180px) {
-  .av-ladderstrip__inner { grid-template-columns: minmax(0, 1fr) auto auto; }
-  .av-ladderstrip__steps { flex-wrap: nowrap; }
-}
 /* What families say: notes on hanji, sewn round the edge, a felt strip on top and the writer's initial in a red seal. */
-.av-say2 li { display: flex; flex-direction: column; position: relative; overflow: hidden; padding-top: calc(var(--space-5) + 12px); border-color: transparent;
-  background: url("/media/tex/fibre-035.png") 0 0 / 260px 260px, var(--surface); box-shadow: 0 24px 40px -34px rgb(40 28 14 / 0.6);
-  transition: transform 0.35s var(--ease-out); }
-.av-say2 li:hover { transform: translateY(-3px); }
-.av-say2 li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px;
-  background: url("/media/tex/felt-1.png") 0 0 / 200px 200px, var(--strip, #1f2a44); }
-.av-say2 li:nth-child(3n+2) { --strip: #9a3030; }
-.av-say2 li:nth-child(3n+3) { --strip: #4f6b52; }
-.av-say2 li::after { content: "\201C"; position: absolute; right: 18px; top: 4px; font-family: var(--font-display); font-size: 6rem; line-height: 1;
-  color: var(--accent); opacity: 0.28; pointer-events: none; }
-.av-say2 blockquote { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.45; color: var(--ink); }
-.av-say2__who { display: flex; align-items: center; gap: var(--space-3); margin-top: auto; padding-top: var(--space-3); border-top: 1.5px dashed rgb(160 130 80 / 0.35); }
-.av-say2__seal { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 6px; transform: rotate(-4deg);
-  background: #b3322e; color: #fbf3e6; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem;
-  box-shadow: inset 0 0 0 2px rgb(251 243 230 / 0.55), inset 0 0 0 4px #b3322e; }
-.av-say2__who .av-small { line-height: 1.4; }
-.av-say2__who a { color: var(--ink-2); }
-@media (prefers-reduced-motion: reduce) { .av-say2 li, .av-say2 li:hover { transition: none; transform: none; } }
-.av-say2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
-@media (max-width: 599px) { .av-ladderstrip__steps { display: grid; grid-template-columns: repeat(2, max-content); column-gap: var(--space-6); } }
 .av-reviews__who { border-top: 0; padding-top: var(--space-1); margin-top: 0; }
-.av-reviews__who .av-say2__seal { width: 28px; height: 28px; font-size: 0.95rem; }
 /* Not found: one sock on the line, an empty peg where its pair should hang. */
 .av-lost { display: grid; justify-items: center; text-align: center; gap: var(--space-4); padding-block: var(--space-7) var(--space-9); }
 .av-lost__line { position: relative; width: min(520px, 100%); aspect-ratio: 2.2; }

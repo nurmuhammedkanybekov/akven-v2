@@ -31,10 +31,6 @@
 .av-reviews__form { display: grid; gap: var(--space-4); }
 .av-reviews__note { padding: var(--space-3); border-radius: var(--radius-md); background: var(--success-bg); color: var(--success); }
 
-.av-say2 { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.av-say2 li { display: grid; gap: var(--space-3); align-content: start; padding: var(--space-5); border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--line); }
-.av-say2 blockquote { margin: 0; font-size: 1.0625rem; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
-
 /* ---- product page extras ------------------------------------------------------------------- */
 
 .av-hot { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: var(--text-small); font-weight: 600; color: var(--accent-ink); }

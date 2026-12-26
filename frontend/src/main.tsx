@@ -43,6 +43,7 @@ import "./styles/features.css";
 import "./styles/editorial.css";
 import "./styles/levelup.css";
 import "./styles/identity.css";
+import "./styles/front.css";
 
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

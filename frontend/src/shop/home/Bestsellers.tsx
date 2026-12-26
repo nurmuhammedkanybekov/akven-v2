@@ -22,10 +22,10 @@ export function Bestsellers() {
   const best = useAsync((signal) => getBestsellers(cat, 8, signal), [cat]);
   const real = (best.data?.sold ?? 0) >= 4;
   return (
-    <section className="av-block av-sand" aria-labelledby="best-title" data-reveal>
+    <section className="av-front-block" aria-labelledby="best-title">
       <div className="av-container">
-        <header className="av-block__head av-block__head--row">
-          <div><span className="av-eyebrow">{t(real ? "best2.eyebrow" : "best2.eyebrowNew")}</span><h2 id="best-title">{t(real ? "best2.title" : "best2.titleNew")}</h2></div>
+        <header className="av-front__head">
+          <h2 id="best-title">{t(real ? "best2.title" : "best2.titleNew")}</h2>
           <div className="av-chips" role="group" aria-label={t("best.filter")}>
             {SHELVES.map((c) => (
               <button key={c ?? "all"} type="button" aria-pressed={cat === c} onClick={() => setCat(c)}>
@@ -38,7 +38,7 @@ export function Bestsellers() {
         {best.error && !best.loading && <LoadFailed message="best.error" onRetry={best.reload} />}
         {best.data && (
           <div className={`av-grid-products av-shelf${best.loading ? " is-loading" : ""}`} key={cat ?? "all"}>
-            {best.data.items.map((p, i) => <ProductCard key={p.slug} product={p} to={`/products/${p.slug}`} tint={(i % 6) + 1} />)}
+            {best.data.items.map((p) => <ProductCard key={p.slug} product={p} to={`/products/${p.slug}`} />)}
           </div>
         )}
         <div className="av-row av-shelf__more"><Button to="/shop" variant="secondary">{t("best.all")}</Button></div>

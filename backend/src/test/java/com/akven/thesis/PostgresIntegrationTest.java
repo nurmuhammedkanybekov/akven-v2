@@ -68,8 +68,8 @@ class PostgresIntegrationTest {
         assertThat(men.get("totalItems").asInt()).isGreaterThanOrEqualTo(5);
         // Each card carries its cover and, for the hover, the second image.
         JsonNode card = men.get("items").get(0);
-        assertThat(card.get("image").get("url").asText()).endsWith("-1.svg");
-        assertThat(card.get("hoverImage").get("url").asText()).endsWith("-2.svg");
+        assertThat(card.get("image").get("url").asText()).endsWith("-1.webp");
+        assertThat(card.get("hoverImage").get("url").asText()).endsWith("-2.webp");
 
         JsonNode facets = call("GET", "/api/products/facets", null, null);
         assertThat(facets.get("category").get("BUNDLES").asInt()).isGreaterThanOrEqualTo(2);
@@ -81,7 +81,7 @@ class PostgresIntegrationTest {
 
         String detail = http.send(HttpRequest.newBuilder(uri("/api/products/sport-cushion-crew")).build(),
                 HttpResponse.BodyHandlers.ofString()).body();
-        assertThat(detail).contains("/media/products/sport-cushion-crew-1.svg")
+        assertThat(detail).contains("/media/products/sport-cushion-crew-1.webp")
                 .doesNotContain("costPrice", "marginFloorPct");
     }
 
