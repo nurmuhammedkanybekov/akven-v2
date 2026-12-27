@@ -23,6 +23,7 @@ python scripts/render3d/render.py /tmp/jobs.json /tmp/templates 0/1
 python scripts/render3d/scenes.py /tmp/jobs.json /tmp/templates 0/1
 python scripts/render3d/dress.py /tmp/jobs.json /tmp/templates public/media/products
 python scripts/render3d/dress.py --wall /tmp/jobs.json /tmp/templates public/media/wall   # then move wall.json to src/shop/home/
+python scripts/render3d/dress.py --live /tmp/templates public/media/make   # the undyed pairs for "Make up a sock"
 python scripts/render3d/dress.py --scenes /tmp/jobs.json /tmp/templates public/media/scenes
 ```
 

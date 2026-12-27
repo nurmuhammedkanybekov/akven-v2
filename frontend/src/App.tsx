@@ -52,6 +52,7 @@ const GiftPage = lazy(() => import("./pages/Gift").then((m) => ({ default: m.Gif
 const StoryPage = lazy(() => import("./pages/Story").then((m) => ({ default: m.StoryPage })));
 const GiftSetsPage = lazy(() => import("./pages/GiftSets").then((m) => ({ default: m.GiftSetsPage })));
 const FinderPage = lazy(() => import("./pages/Finder").then((m) => ({ default: m.FinderPage })));
+const MakePage = lazy(() => import("./pages/Make").then((m) => ({ default: m.MakePage })));
 const FittingPage = lazy(() => import("./pages/Fitting").then((m) => ({ default: m.FittingPage })));
 const FamilyPage = lazy(() => import("./pages/Family").then((m) => ({ default: m.FamilyPage })));
 const OrdersPage = lazy(() => import("./pages/Orders").then((m) => ({ default: m.OrdersPage })));
@@ -96,6 +97,7 @@ export default function App() {
               <Route path="gifts" element={<GiftSetsPage />} />
               <Route path="story" element={<StoryPage />} />
               <Route path="finder" element={<FinderPage />} />
+              <Route path="make" element={<MakePage />} />
               <Route path="fitting" element={<FittingPage />} />
               <Route path="family" element={<FamilyPage />} />
               <Route path="account" element={<RequireAuth><AccountPage /></RequireAuth>} />

@@ -18,7 +18,7 @@ import java.util.List;
 public class SitemapController {
 
     static final List<String> PAGES = List.of("/", "/shop", "/men", "/women", "/kids", "/bundles", "/gifts", "/sizes",
-            "/fitting", "/family", "/story", "/visit", "/wholesale", "/finder", "/privacy");
+            "/fitting", "/family", "/story", "/visit", "/wholesale", "/finder", "/make", "/privacy");
 
     private final ProductRepository products;
     private final String base;

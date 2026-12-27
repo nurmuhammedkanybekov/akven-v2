@@ -108,13 +108,13 @@ const outDir = path.join(root, "public/media/products");
 fs.mkdirSync(outDir, { recursive: true });
 
 // The drawing behind every sock product, for the fitting room, which draws the chosen sock on a leg: the sock as
-// drawn, and per colour (by its hex, as the shop lists it) the main and accent colours that change; for a gift box,
-// the socks inside it.
+// drawn, and per colour (by its hex, as the shop lists it) the main and accent colours that change, and the name its pictures are filed under; for a gift
+// box, the socks inside it.
 const specs = {};
 for (const [slug, p] of Object.entries(PRODUCTS)) {
   if (p.box) { specs[slug] = { b: p.box.socks.map(({ solid, ...spec }) => spec) }; continue; }
   const c = {};
-  for (const [, hex] of COLOURS[slug] ?? []) { const s = colourise(BASE[slug] ?? p.sock, hex); c[hex.toUpperCase()] = [s.main, s.accent]; }
+  for (const [name, hex] of COLOURS[slug] ?? []) { const s = colourise(BASE[slug] ?? p.sock, hex); c[hex.toUpperCase()] = [s.main, s.accent, colourSlug(name)]; }
   const { solid, ...spec } = p.sock;
   specs[slug] = { s: spec, c };
 }

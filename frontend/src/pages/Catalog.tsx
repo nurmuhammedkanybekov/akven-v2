@@ -109,6 +109,7 @@ export function CatalogPage({ category }: { category?: Category }) {
           )}
           <div className="av-row">
             <Link className="av-shelfhead__finder" to="/finder">{t("fd.cta")}</Link>
+            <Link className="av-shelfhead__finder" to="/make">{t("make.cta")}</Link>
           </div>
         </div>
       </div>

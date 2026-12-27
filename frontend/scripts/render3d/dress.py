@@ -99,10 +99,39 @@ def hung(args):
     j, tpl, out = args
     im = dress(template(f"{tpl}/{key(j['socks'][0])}@3.npz"), [ready(x) for x in j["socks"]][:1])
     a = np.asarray(im)[..., 3]; low = int(np.nonzero((a > 40).any(1))[0].max()) + 34          # cut the empty wall below the toe
-    im = im.crop((0, 0, im.width, min(im.height, low))); im = im.resize((im.width * 7 // 10, im.height * 7 // 10), Image.LANCZOS)
+    im = im.crop((0, 0, im.width, min(im.height, low)))
+    px = np.array(im); px[-32:, :, 3] = px[-32:, :, 3] * np.linspace(1, 0, 32)[:, None]; im = Image.fromarray(px, "RGBA")   # the shadow ends softly
+    im = im.resize((im.width * 7 // 10, im.height * 7 // 10), Image.LANCZOS)
     im.save(f"{out}/{j['name']}.webp", quality=76, alpha_quality=90, method=6)
     c = np.asarray(im).reshape(-1, 4).astype(float); c = c[c[:, 3] > 250][:, :3]
     return j["name"], im.width, im.height, [int(v) for v in np.median(c, 0)]
+
+
+def live(tpl, out):
+    """
+    The undyed pair for "Make a sock", one per cut, as two pictures the browser puts together (src/shop/make/knit.ts):
+    <cut>.webp is the light on white yarn with the shadow, and <cut>-map.webp says which stitch each pixel shows:
+    red and green are its place on the cloth (green in half units), blue what it is (0 nothing, 85 the inside, 170 trim, 255 cloth).
+    """
+    for cut in TOP:
+        z = np.load(f"{tpl}/{cut}-plain@1.npz"); L, M = z["light"].astype(np.float32), z["map"]
+        n = max(1, round(L.shape[1] / 900)); L = L[::n, ::n]; M = M[::n, ::n]
+        hit, part = M[..., 3] > .5, M[..., 2] % 1
+        H = 326 - TOP[cut]; x, y = M[..., 0] * 256, (1 - M[..., 1]) * H
+        foot = (y - (204 - TOP[cut] + 22)) > (100 - x) * .62
+        across, along = np.where(foot, y, x), np.where(foot, x, y)
+        across, along = (np.floor(across / WALE) + .5) * WALE, (np.floor(along / COURSE) + .5) * COURSE
+        x, y = np.where(foot, along, across), np.where(foot, across, along)
+        inside, trim = np.abs(part - .5) < .1, (np.abs(part - .25) < .1) | (np.abs(part - .75) < .1)
+        b = np.where(~hit, 0, np.where(inside, 85, np.where(trim, 170, 255)))
+        m = np.dstack([np.where(hit, np.clip(x, 0, 255), 0), np.where(hit, np.clip(y / 2, 0, 255), 0), b]).astype(np.uint8)
+        a = np.clip(L[..., 3], 0, 1); h, w = hit.shape; yy, xx = np.mgrid[0:h, 0:w]
+        fade = np.clip(np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy)) / (.09 * w), 0, 1)
+        soft = nd.gaussian_filter(np.where(hit, 0, a), 5) / np.maximum(nd.gaussian_filter((~hit).astype(np.float32), 5), 1e-3)
+        white = srgb(np.clip(L[..., :3] / np.maximum(a[..., None], 1e-4) / .6 * 1.13 * .8, 0, 1))
+        c = np.where(hit[..., None], white, np.array([.23, .17, .11])); a = np.where(hit, a, np.maximum(soft * .62 * fade, 0))
+        Image.fromarray((np.dstack([c, a]) * 255 + .5).astype(np.uint8), "RGBA").save(f"{out}/{cut}.webp", quality=80, alpha_quality=90, method=6)
+        Image.fromarray(m, "RGB").save(f"{out}/{cut}-map.webp", lossless=True, exact=True, quality=100, method=6); print(cut, w, h)
 
 
 def scenes(jobs, tpl, out):
@@ -119,6 +148,7 @@ def scenes(jobs, tpl, out):
 
 if __name__ == "__main__":
     if sys.argv[1] == "--scenes": os.makedirs(sys.argv[4], exist_ok=True); scenes(json.load(open(sys.argv[2])), sys.argv[3], sys.argv[4]); sys.exit()
+    if sys.argv[1] == "--live": os.makedirs(sys.argv[3], exist_ok=True); live(sys.argv[2], sys.argv[3]); sys.exit()
     if sys.argv[1] == "--wall":
         jobs, tpl, out = json.load(open(sys.argv[2])), sys.argv[3], sys.argv[4]; os.makedirs(out, exist_ok=True)
         jobs = sorted((j for j in jobs if not j["box"] and "--" not in j["name"]), key=lambda j: key(j["socks"][0]))

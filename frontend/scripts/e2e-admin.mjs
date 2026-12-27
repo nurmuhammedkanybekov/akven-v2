@@ -422,6 +422,11 @@ try {
     await page.locator(".av-wall__sock").first().waitFor();
     assert.ok(await page.locator(".av-wall__sock").count() >= 12, "the wall has too few socks");
     assert.match(await page.locator(".av-wall__sock").first().getAttribute("href"), /^\/products\/[a-z0-9-]+$/);
+    await page.getByRole("group", { name: "Whose socks hang on the wall" }).getByRole("button", { name: "Kids" }).click();
+    await page.waitForFunction(() => document.querySelectorAll(".av-wall__sock").length >= 12);
+    const pairs = page.getByRole("slider", { name: "pairs in the bag" });
+    await pairs.fill("30");
+    await page.locator(".av-rail__now").getByText("−5%", { exact: true }).waitFor();
     await page.getByRole("link", { name: /For her/ }).waitFor();
     await page.getByRole("heading", { name: /Bestsellers|New on the shelf/ }).waitFor();
     await page.getByRole("group", { name: "Show socks for" }).getByRole("button", { name: "Women" }).click();
@@ -626,6 +631,9 @@ try {
     await page.getByRole("heading", { name: "Your socks", exact: true }).waitFor();
     await page.locator(".av-quiz__result .av-card").first().waitFor();
     await a11y("the sock finder");
+    await page.goto(`${BASE}/make?p=oimo&c=crew&m=forest&a=mustard`);
+    await page.locator(".av-make__match").first().waitFor();
+    await a11y("the sock maker");
   });
 
   await step("the customer who received the sock reviews it, the owner publishes it, and search finds the sock as you type", async () => {

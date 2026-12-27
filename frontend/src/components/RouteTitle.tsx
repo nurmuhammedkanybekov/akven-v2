@@ -8,13 +8,13 @@ const SHOP: Record<string, MessageKey> = {
   "/shop": "title.shop", "/men": "nav.men", "/women": "nav.women", "/kids": "nav.kids", "/bundles": "nav.bundles",
   "/visit": "nav.visit", "/privacy": "foot.privacy", "/sizes": "title.sizes", "/wholesale": "nav.wholesale", "/login": "nav.signin",
   "/register": "title.register", "/cart": "title.bag", "/saved": "nav.savedTitle", "/checkout": "title.checkout",
-  "/orders": "nav.orders", "/fitting": "nav.fitting", "/family": "nav.family",
+  "/orders": "nav.orders", "/fitting": "nav.fitting", "/make": "make.name", "/family": "nav.family",
 };
 
 /** What search engines show under each main page's title (a product page writes its own from the product). */
 const DESCRIPTION: Record<string, MessageKey> = {
   "/shop": "desc.shop", "/men": "desc.men", "/women": "desc.women", "/kids": "desc.kids", "/bundles": "desc.gifts", "/gifts": "desc.gifts",
-  "/story": "desc.story", "/visit": "desc.visit", "/wholesale": "desc.wholesale", "/sizes": "desc.sizes", "/fitting": "desc.sizes", "/family": "desc.family",
+  "/story": "desc.story", "/visit": "desc.visit", "/wholesale": "desc.wholesale", "/sizes": "desc.sizes", "/fitting": "desc.sizes", "/make": "make.lead", "/family": "desc.family",
 };
 
 /** Names the tab after the page, and describes the main pages. A product page names it after the product itself (ProductPage). */

@@ -76,6 +76,8 @@ and 16 simulated customers, including a prompt-injection attempt, no final price
 - **Price negotiation:** a chat on every product in English, Russian or Kyrgyz. An accepted offer is valid for 24
   hours.
 - **Quantity discounts:** any socks can be combined; the whole bag counts towards the next discount step.
+- **Make up a sock** (`/make`): pick a pattern, two colours and a height, watch the sock being knitted, and get the
+  closest socks in stock.
 - **Size help:** a size guide, a size finder, a fitting room that shows a sock's height with chosen shoes, and saved
   family profiles with shoe sizes.
 - **Gift boxes** with a box, ribbon and a handwritten card.

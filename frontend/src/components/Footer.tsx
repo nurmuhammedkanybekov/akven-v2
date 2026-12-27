@@ -60,7 +60,7 @@ export function Footer() {
           </nav>
           <nav className="av-footer__col" aria-label={t("foot.help")}>
             <span className="av-footer__head">{t("foot.help")}</span>
-            <Link to="/sizes">{t("nav.findSize")}</Link><Link to="/finder">{t("fd.eyebrow")}</Link><Link to="/visit#pickup">{t("foot.pickup")}</Link>
+            <Link to="/sizes">{t("nav.findSize")}</Link><Link to="/finder">{t("fd.eyebrow")}</Link><Link to="/make">{t("make.name")}</Link><Link to="/visit#pickup">{t("foot.pickup")}</Link>
             <Link to="/visit">{t("foot.visit")}</Link><Link to="/story">{t("nav.story")}</Link>
           </nav>
           <nav className="av-footer__col" aria-label={t("foot.business")}>

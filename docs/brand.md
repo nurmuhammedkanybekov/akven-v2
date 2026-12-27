@@ -77,10 +77,11 @@ Products first, then who is behind them and where (`src/styles/front.css`).
 
 | Section | What it shows |
 |---|---|
-| The first screen | The stall's wall: two rows of socks from the live catalogue, hanging from the header and sorted by colour. Each sock is a link to its product, and the line below names the one you point at. In stock only, taken in turn from men, women and kids, each design once, at most a third of them white, grey or black (`SockWall.tsx`). On a phone the wall slides under the finger. Below it the headline, two sentences and one button |
+| The first screen | The stall's wall: two rows of socks from the live catalogue, hanging from the header and sorted by colour. Each sock is a link to its product, and the line below names the one you point at. In stock only, taken in turn from men, women and kids, each design once, at most a third of them white, grey or black (`SockWall.tsx`). On a phone the wall slides under the finger. Below it the headline, two sentences and one button. The socks swing when the pointer brushes past them, and the wall can be hung again with only men's, women's or kids' socks |
+| Make up a sock | A search done by hand (`src/shop/make`, also on its own page `/make`). The visitor picks one of 20 patterns, two of 16 yarns and a height; the sock is knitted again in front of them, row by row, and the shop answers with the four closest socks in stock. The section takes a breath of the chosen colour. It is not an order form, and the text says that the shop does not knit to order. The colours are put on in WebGL over an undyed 3D render; without WebGL the drawn sock is shown |
 | Who are they for? | Four pictures: men, women, kids, gift sets, with nothing on them |
 | Bestsellers | Ranked by pairs in paid orders (`/api/catalog/bestsellers`). Until four socks have really sold, the section is called "New on the shelf" and shows the newest, so nothing is called a bestseller that is not one |
-| The more pairs | The discount steps as plain numbers |
+| The more pairs | A slider fills a rail with socks while the price of every pair falls at the shop's own steps (`PairRail.tsx`) |
 | What families say | Three approved reviews; in demo mode a line says they are examples |
 | The family and the stall | Two sentences about the family; the container, whether it is open now, and the way there |
 | Shops and companies | Wholesale by the case, and gift boxes for teams |
@@ -92,7 +93,7 @@ family's facts. The fitting room is also on the size guide and on every product 
 
 ## Motion
 
-Little, and only where it says something: a sock on the wall swings when you point at it; a card shows its close-up; a
+Little, and only where it says something: the socks on the wall swing when you brush past them and settle again; a made-up sock is knitted from cuff to toe; a card shows its close-up; a
 picture flies into the bag when a sock is added; in the fitting room the sock is pulled up the leg; on the story page AK
 and VEN meet, a sock walks the route of a pair, and the Dordoi scene plays with the scroll; the gift box opens. Motion
 never fades text, so it keeps full contrast at every moment, and all of it stops for visitors who ask for less motion.

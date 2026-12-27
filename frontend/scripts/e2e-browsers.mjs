@@ -84,6 +84,17 @@ for (const [engineName, engine] of engines) {
       await fits();
     });
 
+    await step("a sock made up by hand finds real ones on the shelf, and its link brings it back", async () => {
+      await page.goto(`${BASE}/make`);
+      await page.locator(".av-make__canvas, .av-make__drawn").first().waitFor();
+      await page.getByRole("button", { name: "Argyle" }).click();
+      await page.getByRole("button", { name: "Navy" }).first().click();
+      await page.waitForURL(/p=argyle&c=crew&m=navy/);
+      await page.locator(".av-make__match").filter({ hasText: /Argyle/ }).first().waitFor();
+      assert.equal(await page.locator(".av-make__match").count(), 4);
+      await page.reload();
+      await page.getByRole("button", { name: "Argyle" }).and(page.locator('[aria-pressed="true"]')).waitFor();
+    });
     await step("a shelf, then a sock into the bag", async () => {
       await page.goto(`${BASE}/women`, { waitUntil: "networkidle" });
       await page.locator(".av-grid-products .av-card").first().waitFor();

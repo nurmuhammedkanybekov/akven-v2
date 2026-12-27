@@ -4,21 +4,23 @@ import { Family } from "../shop/home/Family";
 import { ForBusiness } from "../shop/home/ForBusiness";
 import { ForYou } from "../shop/home/ForYou";
 import { Hero } from "../shop/home/Hero";
-import { LadderStrip } from "../shop/home/LadderStrip";
+import { MakeSection } from "../shop/home/MakeSection";
+import { PairRail } from "../shop/home/PairRail";
 import { Shelves } from "../shop/home/Shelves";
 
 /**
- * The home page in the order people shop: the socks, the shelves, what sells, the price for more pairs, what others
- * say, then the family with its stall, and wholesale last. Pictures and prices do the talking; the longer stories have
- * pages of their own (/story, /visit, /gifts, /fitting, /family).
+ * The home page is the stall: the wall of socks to look through, a sock to make up yourself, the shelves, what sells, a
+ * rail that shows the price falling as it fills, what others say, then the container with its family, and wholesale
+ * last. The longer stories have pages of their own (/story, /visit, /gifts, /fitting, /family).
  */
 export function HomePage() {
   return (
     <div className="av-home">
       <Hero />
+      <MakeSection />
       <Shelves />
       <Bestsellers />
-      <LadderStrip />
+      <PairRail />
       <ForYou />
       <FamiliesSay />
       <Family />
