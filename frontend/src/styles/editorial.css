@@ -1,13 +1,3 @@
-/*
- * The home page, products first (the AK&VEN editorial round): the hero with its still life, the trust strip, the
- * shelf cards, the two names, the Dordoi scene that plays on scroll, and the gift box teaser. Mostly ivory, soft beige
- * behind products, navy for the night at Dordoi. Motion moves things and never fades running text; base.css stills it
- * all for visitors who ask for less motion.
- */
-
-.av-sand { --ink-3: var(--ink-2); background: var(--sand); padding-bottom: var(--space-8); margin-top: var(--space-8); }
-.av-sand.av-block { padding-top: var(--space-8); }
-
 @keyframes av-settle { from { translate: 0 -34px; rotate: 7deg; opacity: 0; } to { translate: 0 0; rotate: 0deg; opacity: 1; } }
 
 /* ---- hero ---------------------------------------------------------------------------------- */

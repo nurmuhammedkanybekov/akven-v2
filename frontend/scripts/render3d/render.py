@@ -194,10 +194,16 @@ def pair(x,out,views=(1,2),res=(800,1000),samples=20):
         if v!=views[0]: return pair(x,out,(v,),res,samples)
         frame(cam,objs,res,.24,None if v==1 else ((.56,.55,.64) if x["cut"]!="no-show" else (.45,.64,.36))); shoot(f"{key(x)}@{v}",s,cam,objs0,out,samples)
         if len(views)>1: return pair(x,out,views[1:],res,samples)
+def hang(x,out,res=(520,980),samples=20):
+    """One sock hanging by its cuff, every kind at the same scale with the cuff at the same height, for the wall of socks."""
+    s,cam=scene(res,samples); objs=add(s,x["cut"],x["relief"],3,1,(0,0,.05),-5,1,x["fluffy"],x["toes"],x["add"]); bpy.context.view_layer.update()
+    P=np.vstack([np.array([o.matrix_world@v.co for v in o.data.vertices])[:,:2] for o in objs]); lo,hi=P.min(0),P.max(0)
+    cam.ortho_scale=5.3; s.camera.location=((lo[0]+hi[0])/2+.06,hi[1]+.14-2.65,10); shoot(f"{key(x)}@3",s,cam,objs,out,samples)
 if __name__=="__main__":
     jobs,out=json.load(open(sys.argv[1])),sys.argv[2]; part,parts=(int(v) for v in sys.argv[3].split("/")); os.makedirs(out,exist_ok=True)
     only=sys.argv[4].split(",") if len(sys.argv)>4 else None
     kinds={key(j["socks"][0]):j["socks"][0] for j in jobs if not j["box"]}
     for i,(k,x) in enumerate(sorted(kinds.items())):
+        if i%parts==part and not os.path.exists(f"{out}/{k}@3.npz") and (not only or k in only): hang(x,out)
         todo=[v for v in (1,2) if not os.path.exists(f"{out}/{k}@{v}.npz")]
         if i%parts==part and todo and (not only or k in only): pair(x,out,tuple(todo))

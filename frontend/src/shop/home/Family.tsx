@@ -12,13 +12,11 @@ export function Family() {
     <section className="av-front-block av-fam" aria-labelledby="names-title">
       <div className="av-container av-fam__grid">
         <div className="av-fam__copy">
-          <p className="av-eyebrow">{t("names.eyebrow")}</p>
           <h2 id="names-title">{t("names.title")}</h2>
           <p>{t("story.lead")}</p>
           <Link to="/story" className="av-fam__more">{t("names.cta")}</Link>
         </div>
         <div className="av-fam__stall">
-          <p className="av-eyebrow">{t("dordoi.eyebrow")}</p>
           <h3>{t("dordoi.title")}</h3>
           {stall && <OpenNow point={stall} />}
           <p>{t("dordoi.lead")}</p>

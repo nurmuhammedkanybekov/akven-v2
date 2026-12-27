@@ -1,21 +1,14 @@
 import { Link } from "react-router-dom";
 import { Logo } from "../brand/Logo";
-import { OimoBand } from "../brand/Ornaments";
 import { LanguageSwitch, useT } from "../i18n/I18n";
 import { useAuth } from "../auth/AuthContext";
 import { CurrencySwitch } from "../shop/useMoney";
 import { useShopInfo } from "../shop/useShopInfo";
 import { ContactIcon, contactValue } from "./Contacts";
-import { ArrowUpIcon, PinIcon, StackIcon, StoreIcon, TruckIcon, WalletIcon } from "./icons";
+import { ArrowUpIcon } from "./icons";
 import { OpenNow } from "./OpenNow";
-import { StallDoor } from "./StallDoor";
 
-const PROMISES = [
-  { n: 1, icon: <StoreIcon /> },
-  { n: 2, icon: <TruckIcon /> },
-  { n: 3, icon: <WalletIcon /> },
-  { n: 4, icon: <StackIcon /> },
-] as const;
+const PROMISES = [1, 2, 3, 4] as const;
 
 /**
  * The footer answers what a visitor still wants to know at the bottom of a page: is the stall open and where is it,
@@ -34,20 +27,17 @@ export function Footer() {
 
   return (
     <footer className="av-footer">
-      <OimoBand className="av-footer__band" />
       <div className="av-container">
         <div className="av-footer__top">
           <div className="av-footer__brand">
-            <Logo variant="stacked" height={120} className="av-footer__logo" write />
+            <Logo height={34} className="av-footer__logo" />
             <p className="av-footer__line">{t("foot.line")}</p>
-            <p className="av-footer__sign">{t("foot.sign")}</p>
           </div>
           <section className="av-footer__stall" aria-label={t("foot.stall")}>
-            <StallDoor point={point} />
             <div className="av-footer__stallinfo">
             <span className="av-footer__head">{t("foot.stall")}</span>
             {point && <OpenNow point={point} className="av-footer__open" />}
-            {address && <address className="av-footer__address"><PinIcon /><span>{address}</span></address>}
+            {address && <address className="av-footer__address">{address}</address>}
             <div className="av-footer__go">
               <a href={`https://www.google.com/maps/search/?api=1&query=${mapsQuery}`} target="_blank" rel="noopener noreferrer">{t("visit.gmaps")}</a>
               <a href={`https://2gis.kg/bishkek/search/${encodeURIComponent("Дордой")}`} target="_blank" rel="noopener noreferrer">{t("visit.twoGis")}</a>
@@ -58,12 +48,7 @@ export function Footer() {
         </div>
 
         <ul className="av-footer__promises">
-          {PROMISES.map(({ n, icon }) => (
-            <li key={n} style={{ "--i": n } as React.CSSProperties}>
-              <span className="av-footer__picon">{icon}</span>
-              <span><strong>{t(`foot.p${n}`)}</strong><small>{t(`foot.p${n}s`)}</small></span>
-            </li>
-          ))}
+          {PROMISES.map((n) => <li key={n}><strong>{t(`foot.p${n}`)}</strong><small>{t(`foot.p${n}s`)}</small></li>)}
         </ul>
 
         <div className="av-footer__grid">

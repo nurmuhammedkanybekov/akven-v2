@@ -5,7 +5,6 @@ import type { Category, FacetOption, PageResponse, ProductSummary } from "../api
 import { Skeleton } from "../components/Alert";
 import { LoadFailed } from "../components/LoadFailed";
 import { Button } from "../components/Button";
-import { Clothesline } from "../components/Clothesline";
 import { HeightIcon, isCut } from "../shop/fitting/HeightIcon";
 import { Chip } from "../components/Chip";
 import { CloseIcon, FilterIcon } from "../components/icons";
@@ -100,7 +99,6 @@ export function CatalogPage({ category }: { category?: Category }) {
     <section className={`av-shelfhead av-shelfhead--${key.toLowerCase()}`} aria-labelledby="shop-title">
       <div className="av-container av-shelfhead__inner">
         <div className="av-shelfhead__copy">
-          <span className="av-eyebrow">{t("shop.eyebrow")}</span>
           <h1 id="shop-title">{t(`shop.title.${key}` as MessageKey)}</h1>
           <p className="av-shelfhead__lead">{t(`shop.lead.${key}` as MessageKey)}</p>
           {q && (
@@ -110,8 +108,7 @@ export function CatalogPage({ category }: { category?: Category }) {
             </p>
           )}
           <div className="av-row">
-            {total !== undefined && <span className="av-shelfhead__count" aria-live="polite">{t(total === 1 ? "shop.count1" : "shop.count", { n: total })}</span>}
-            <Link className="av-shelfhead__finder" to="/finder">{t("fd.cta")} →</Link>
+            <Link className="av-shelfhead__finder" to="/finder">{t("fd.cta")}</Link>
           </div>
         </div>
       </div>
@@ -130,9 +127,11 @@ export function CatalogPage({ category }: { category?: Category }) {
       <button type="button" className="av-filtertoggle" aria-expanded={filtersOpen} aria-controls="shop-filters" onClick={() => setFiltersOpen(!filtersOpen)}>
         <FilterIcon /> {t("shop.filters")}{active.length > 0 ? ` · ${active.length}` : ""}
       </button>
+      <div className="av-shelfgrid">
       <div id="shop-filters" className={`av-filterpanel${filtersOpen ? " is-open" : ""}`}>
       {facets.data && facets.data.section.length > 0 && (
-        <div className="av-occasions" role="group" aria-label={t("shop.sections")} tabIndex={0}>
+        <div className="av-occasions" role="group" aria-label={t("shop.sections")}>
+          <h2 className="av-shelfbar__label">{t("shop.sections")}</h2>
           {facets.data.section.map((o) => {
             const on = section === o.slug;
             return (
@@ -150,13 +149,14 @@ export function CatalogPage({ category }: { category?: Category }) {
       <div className="av-shelfbar" role="group" aria-label={t("shop.filters")}>
         {facets.data && facets.data.cut.length > 0 && (
           <div className="av-shelfbar__group" role="group" aria-label={t("shop.cuts")}>
+            <h2 className="av-shelfbar__label">{t("shop.cuts")}</h2>
             {facets.data.cut.map((o) => <Chip key={o.slug} label={o.name} count={o.count} pressed={cut === o.slug} onToggle={() => toggle("cut", o.slug, cut)}
               icon={isCut(o.slug) ? <HeightIcon cut={o.slug} /> : undefined} />)}
           </div>
         )}
         {facets.data?.size && facets.data.size.length > 1 && (
           <div className="av-shelfbar__group" role="group" aria-label={t("shop.sizes")}>
-            <span className="av-shelfbar__label">{t("shop.size")}</span>
+            <h2 className="av-shelfbar__label">{t("shop.size")}</h2>
             {facets.data.size.map((o) => (
               <button key={o.slug} type="button" className="av-sizechip" aria-pressed={size?.toLowerCase() === o.slug.toLowerCase()}
                 disabled={o.count === 0} onClick={() => toggle("size", o.slug, size)} title={t("shop.countN", { n: o.count })}>{o.name}</button>
@@ -165,6 +165,7 @@ export function CatalogPage({ category }: { category?: Category }) {
         )}
         {facets.data?.color && facets.data.color.length > 1 && (
           <div className="av-shelfbar__group av-swatches" role="group" aria-label={t("shop.colours")}>
+            <h2 className="av-shelfbar__label">{t("shop.colours")}</h2>
             {facets.data.color.map((o) => {
               const on = color?.toLowerCase() === o.name.toLowerCase();
               return (
@@ -176,21 +177,25 @@ export function CatalogPage({ category }: { category?: Category }) {
           </div>
         )}
         <div className="av-shelfbar__group" role="group" aria-label={t("shop.price")}>
-          <span className="av-shelfbar__label">{t("shop.price")}</span>
+          <h2 className="av-shelfbar__label">{t("shop.price")}</h2>
           {Object.keys(PRICE_BANDS).map((b) => <Chip key={b} label={priceLabel(b)} pressed={price === b} onToggle={() => toggle("price", b, price)} />)}
         </div>
         <div className="av-shelfbar__end">
           <Chip label={t("shop.inStock")} pressed={inStock} onToggle={() => set("inStock", inStock ? null : "1")} />
-          <label className="av-shelfbar__sort">
-            <span className="av-visually-hidden">{t("shop.sort")}</span>
-            <select className="av-select" value={sort} onChange={(e) => set("sort", e.target.value === "newest" ? null : e.target.value)} aria-label={t("shop.sort")}>
-              {SORTS.map(([v, l]) => <option key={v} value={v}>{t(l)}</option>)}
-            </select>
-          </label>
         </div>
       </div>
       </div>
 
+      <div className="av-shelfmain">
+      <div className="av-shelfmain__top">
+        <p className="av-shelfhead__count" aria-live="polite">{total !== undefined && t(total === 1 ? "shop.count1" : "shop.count", { n: total })}</p>
+        <label className="av-shelfbar__sort">
+          <span className="av-visually-hidden">{t("shop.sort")}</span>
+          <select className="av-select" value={sort} onChange={(e) => set("sort", e.target.value === "newest" ? null : e.target.value)} aria-label={t("shop.sort")}>
+            {SORTS.map(([v, l]) => <option key={v} value={v}>{t(l)}</option>)}
+          </select>
+        </label>
+      </div>
       {active.length > 0 && (
         <div className="av-activefilters" aria-label={t("shop.chosen")}>
           {active.map((a) => (
@@ -206,7 +211,6 @@ export function CatalogPage({ category }: { category?: Category }) {
       {products.error && !products.loading && <LoadFailed message="shop.error" onRetry={products.reload} />}
       {products.data && products.data.items.length === 0 && (
         <div className="av-empty av-shelfempty">
-          <div className="av-shelfempty__line" aria-hidden="true"><Clothesline socks={[]} /></div>
           <h2>{t("shop.none")}</h2>
           <p className="av-lead">{anyFilter ? t("shop.noneFilter") : t("best.empty")}</p>
           {anyFilter && <Button variant="secondary" onClick={() => setParams(new URLSearchParams())}>{t("shop.clear")}</Button>}
@@ -218,13 +222,12 @@ export function CatalogPage({ category }: { category?: Category }) {
             <Fragment key={p.slug}>
               {i === 4 && firstStep && !anyFilter && (
                 <Link to="/family" className="av-promo">
-                  <span className="av-eyebrow">{t("ladder.eyebrow")}</span>
                   <strong>{t("shop.promo", { n: firstStep.minPairs, pct: Number(firstStep.discountPct) })}</strong>
                   <span>{t("shop.promoS")}</span>
-                  <span className="av-promo__go">{t("paths.familyGo")} →</span>
+                  <span className="av-promo__go">{t("paths.familyGo")}</span>
                 </Link>
               )}
-              <ProductCard product={p} to={`/products/${p.slug}`} tint={(i % 6) + 1} />
+              <ProductCard product={p} to={`/products/${p.slug}`} />
             </Fragment>
           ))}
         </div>
@@ -236,6 +239,9 @@ export function CatalogPage({ category }: { category?: Category }) {
           {more && <Button variant="secondary" loading={products.loading} onClick={() => set("page", String(upTo + 1))}>{t("shop.more", { n: Math.min(PAGE, total - shown) })}</Button>}
         </div>
       )}
+
+      </div>
+      </div>
 
       <RecentlyViewed />
     </div>

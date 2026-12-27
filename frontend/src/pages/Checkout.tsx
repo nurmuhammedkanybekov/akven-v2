@@ -152,7 +152,7 @@ export function CheckoutPage() {
 
   return (
     <div className="av-container av-page">
-      <header className="av-page__head"><span className="av-eyebrow">{t("co.eyebrow")}</span><h1>{t("co.title")}</h1></header>
+      <header className="av-page__head"><h1>{t("co.title")}</h1></header>
       {offline && <Alert tone="danger">{t("co.offline")}</Alert>}
       {error && <Alert tone="danger">{error} {error.match(/left|sold out|no longer/i) && <Link to="/cart">{t("co.review")}</Link>}</Alert>}
       {quote && !quote.canCheckout && <Alert tone="danger">{t("co.changed")} <Link to="/cart">{t("co.review")}</Link></Alert>}

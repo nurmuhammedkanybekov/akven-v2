@@ -40,7 +40,7 @@ export function RegisterPage() {
   }
 
   return (
-    <AuthShell eyebrow={t("auth.newHere")} title={t("auth.create")} lead={t("auth.why")}>
+    <AuthShell title={t("auth.create")} lead={t("auth.why")}>
       <form ref={form} className="av-stack" onSubmit={submit} noValidate>
         {error && <Alert tone="danger">{error}</Alert>}
         <Input label={t("auth.email")} type="email" autoComplete="email" value={email} error={fieldErrors.email} onChange={(e) => setEmail(e.target.value)} required />

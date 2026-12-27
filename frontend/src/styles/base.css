@@ -20,17 +20,17 @@ button, input, select, textarea { font: inherit; color: inherit; }
 a { color: inherit; }
 h1, h2, h3, h4, p { margin: 0; }
 
-/* Headings: a display serif, set close. The word a heading leans on is in italic gold. */
+/* Headings: the same typeface as the text, heavy and close-set. */
 h1, h2, h3, .av-display {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.012em;
-  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
   text-wrap: balance;
   font-variant-numeric: lining-nums;
 }
-.av-display { font-size: var(--text-display); line-height: 0.95; letter-spacing: -0.02em; }
-.av-display em, h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--accent-ink); }
+.av-display { font-size: var(--text-display); line-height: 1; }
+.av-display em, h1 em, h2 em { font-style: normal; }
 h1 { font-size: var(--text-h1); }
 h2 { font-size: var(--text-h2); }
 h3 { font-family: var(--font-sans); font-size: var(--text-h3); line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
@@ -38,17 +38,8 @@ h3 { font-family: var(--font-sans); font-size: var(--text-h3); line-height: 1.2;
 .av-small { font-size: var(--text-small); color: var(--ink-2); }
 .av-muted { color: var(--ink-3); }
 
-/* A short label over a heading: small capitals in gold ink after a gold hairline (identity.css). One style for every
-   page; handwriting is kept for the family's signatures and the stall's notes. */
-.av-eyebrow {
-  font-family: var(--font-sans);
-  font-size: var(--text-micro);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  line-height: 1.4;
-  color: var(--accent-ink);
-}
+/* A plain small label: what a figure or a field means. Never a decoration over a heading. */
+.av-eyebrow { font-size: var(--text-small); font-weight: 500; line-height: 1.4; color: var(--ink-3); }
 
 /* Prices, quantities and codes line up in columns. */
 .av-num { font-variant-numeric: tabular-nums; }

@@ -42,7 +42,7 @@ export function LoginPage() {
   }
 
   return (
-    <AuthShell eyebrow={t("auth.welcome")} title={t("auth.signin")}>
+    <AuthShell title={t("auth.signin")}>
       <form ref={form} className="av-stack" onSubmit={submit} noValidate>
         {error && <Alert tone="danger">{error}</Alert>}
         <Input label={t("auth.email")} type="email" autoComplete="username" value={email} error={fieldErrors.email} onChange={(e) => setEmail(e.target.value)} required />

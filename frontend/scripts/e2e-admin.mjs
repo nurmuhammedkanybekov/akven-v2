@@ -418,7 +418,10 @@ try {
   await step("the home page opens on the socks; the shelves, the Dordoi scene, the gift sets with the collection box and calendar work; the fitting room and the stall notes have their own pages", async () => {
     await page.goto(`${BASE}/`);
     await page.getByRole("heading", { name: /Korean socks\s*for the whole family/ }).waitFor();
-    await page.locator(".av-front__pic").waitFor();
+    // the wall: many socks from the catalogue, each a link to its product
+    await page.locator(".av-wall__sock").first().waitFor();
+    assert.ok(await page.locator(".av-wall__sock").count() >= 12, "the wall has too few socks");
+    assert.match(await page.locator(".av-wall__sock").first().getAttribute("href"), /^\/products\/[a-z0-9-]+$/);
     await page.getByRole("link", { name: /For her/ }).waitFor();
     await page.getByRole("heading", { name: /Bestsellers|New on the shelf/ }).waitFor();
     await page.getByRole("group", { name: "Show socks for" }).getByRole("button", { name: "Women" }).click();

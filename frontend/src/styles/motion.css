@@ -30,17 +30,12 @@
   .av-btn--primary:hover, .av-btn--accent:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -12px rgba(15, 25, 48, 0.55); }
 }
 .av-btn:active { transform: translateY(0) scale(0.97); box-shadow: none; transition-duration: 0.08s; }
-.av-cat__go, .av-path__go span { transition: transform 0.4s var(--ease-spring); }
 
 /* The bag and saved counters pop when the number changes (the badge is re-created with its number as key). */
 .av-icon-btn__count { animation: av-count-pop 0.5s var(--ease-spring) both; }
 @keyframes av-count-pop { from { transform: scale(0.3); } to { transform: none; } }
 
 /* The socks on the category tiles give a little wiggle on hover. */
-@media (hover: hover) {
-  .av-cat:hover .av-cat__socks svg:first-child { animation: av-wiggle 0.7s var(--ease-out); }
-  .av-cat:hover .av-cat__socks svg:last-child { animation: av-wiggle 0.7s var(--ease-out) 0.08s; }
-}
 @keyframes av-wiggle { 0% { rotate: 0deg; } 30% { rotate: -7deg; } 60% { rotate: 5deg; } 100% { rotate: 0deg; } }
 
 /* Chips and swatches answer the press. */

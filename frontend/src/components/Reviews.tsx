@@ -21,7 +21,6 @@ export function Reviews({ slug }: { slug: string }) {
   return (
     <section className="av-block av-reviews" aria-labelledby="reviews-title">
       <header className="av-block__head">
-        <span className="av-eyebrow">{t("rv.eyebrow")}</span>
         <h2 id="reviews-title">{t("rv.title")}</h2>
       </header>
       <div className="av-reviews__grid">

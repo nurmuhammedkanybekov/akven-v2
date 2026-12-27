@@ -56,7 +56,7 @@ export function OrderDetailPage() {
   if (order.error instanceof ApiError && order.error.status === 404 && !session && !linkKey) {
     return (
       <div className="av-container av-page av-narrow">
-        <header className="av-page__head"><span className="av-eyebrow">{t("find.eyebrow")}</span><h1>{t("find.locked")}</h1></header>
+        <header className="av-page__head"><h1>{t("find.locked")}</h1></header>
         <p className="av-lead">{t("find.lead")}</p>
         <FindOrderForm />
       </div>

@@ -1,20 +1,20 @@
 import { useState } from "react";
-import { SOCK_COLOURS as C, SockArt, type SockSpec } from "../../brand/SockArt";
 import { Button } from "../../components/Button";
+import { HungSock } from "../../components/HungSock";
 import { useT } from "../../i18n/I18n";
 import type { MessageKey } from "../../i18n/en";
 
 /** Designs to drop into the box: a few of each audience, so a family collection is easy to picture. */
-const DESIGNS: Array<{ key: MessageKey; spec: SockSpec }> = [
-  { key: "style.argyle", spec: { cut: "crew", main: C.navy, accent: C.gold, pattern: "argyle", second: C.cream } },
-  { key: "style.oimo", spec: { cut: "crew", main: C.cream, accent: C.brick, pattern: "oimo", second: C.gold } },
-  { key: "style.hearts", spec: { cut: "ankle", main: C.pink, accent: C.red, pattern: "hearts" } },
-  { key: "style.kids", spec: { cut: "crew", main: C.beige, accent: C.brown, pattern: "bear", second: C.cream } },
-  { key: "style.dino", spec: { cut: "ankle", main: C.mint, accent: C.forest, pattern: "dino", second: C.white } },
-  { key: "style.stripes", spec: { cut: "crew", main: C.sky, accent: C.mustard, pattern: "multistripe", second: C.coral } },
-  { key: "style.cat", spec: { cut: "crew", main: C.charcoal, accent: C.pink, pattern: "cat", second: C.ivory } },
-  { key: "style.checker", spec: { cut: "crew", main: C.white, accent: C.black, pattern: "checker" } },
-  { key: "style.shyrdak", spec: { cut: "crew", main: C.ivory, accent: C.red, pattern: "shyrdak", second: C.navy } },
+const DESIGNS: Array<{ key: MessageKey; sock: string }> = [
+  { key: "style.argyle", sock: "navy-gold-argyle-men" },
+  { key: "style.oimo", sock: "oimo-crew" },
+  { key: "style.hearts", sock: "little-heart-crew" },
+  { key: "style.kids", sock: "little-bear-crew" },
+  { key: "style.dino", sock: "dino-ankle" },
+  { key: "style.stripes", sock: "multistripe-crew-men" },
+  { key: "style.cat", sock: "cat-face-crew" },
+  { key: "style.checker", sock: "checkerboard-crew" },
+  { key: "style.shyrdak", sock: "shyrdak-crew" },
 ];
 
 const MAX = 120;
@@ -47,13 +47,12 @@ export function BoxBuilder({ minPairs, tiers }: { minPairs: number; tiers: Array
       <div className="av-container">
         <div className="av-builder">
           <div className="av-stack av-builder__copy">
-            <span className="av-eyebrow">{t("ladder.eyebrow")}</span>
             <h2 id="box-title">{t("box.title")}</h2>
             <p className="av-lead">{t("box.lead")}</p>
             <div className="av-builder__picks">
               {DESIGNS.map((d, i) => (
                 <button key={d.key} type="button" className="av-pick" onClick={() => add(i)} aria-label={t("box.add", { name: t(d.key) })}>
-                  <SockArt {...d.spec} />
+                  <HungSock name={d.sock} />
                   <span>{t(d.key)}</span>
                   <b aria-hidden="true">+</b>
                 </button>
@@ -66,7 +65,7 @@ export function BoxBuilder({ minPairs, tiers }: { minPairs: number; tiers: Array
               <div className="av-crate__in">
                 {picks.slice(-SHOWN).map((d, i) => (
                   <span key={`${picks.length - Math.min(picks.length, SHOWN) + i}`} className="av-crate__sock" style={{ "--r": `${((i * 37) % 24) - 12}deg` } as React.CSSProperties}>
-                    <SockArt {...DESIGNS[d].spec} />
+                    <HungSock name={DESIGNS[d].sock} />
                   </span>
                 ))}
               </div>

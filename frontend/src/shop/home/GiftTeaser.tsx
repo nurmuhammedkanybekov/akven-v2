@@ -32,7 +32,6 @@ export function GiftTeaser() {
       <div className="av-container av-giftt">
         <div className="av-giftt__stage"><GiftBoxScene box={box} ribbon={ribbon} socks={INSIDE} open={open} to={t("giftt.tag")} /></div>
         <div className="av-stack av-giftt__copy">
-          <span className="av-eyebrow">{t("gb.eyebrow")}</span>
           <h2 id="giftt-title">{t("giftt.title")}</h2>
           <p className="av-lead">{t("giftt.lead")}</p>
           <div className="av-row">

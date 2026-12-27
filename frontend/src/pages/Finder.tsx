@@ -1,35 +1,35 @@
 import { useState } from "react";
 import { listProducts, type CatalogQuery } from "../api/endpoints";
 import type { Category, ProductSummary } from "../api/types";
-import { SOCK_COLOURS as C, SockArt, type SockSpec } from "../brand/SockArt";
 import { Skeleton } from "../components/Alert";
 import { Button } from "../components/Button";
+import { HungSock } from "../components/HungSock";
 import { ProductCard } from "../components/ProductCard";
 import { useAsync } from "../hooks/useAsync";
 import { useT } from "../i18n/I18n";
 import type { MessageKey } from "../i18n/en";
 import { CATEGORY_PATH } from "../lib/labels";
 
-type Answer = { value: string; key: MessageKey; hint?: MessageKey; art: SockSpec };
+type Answer = { value: string; key: MessageKey; hint?: MessageKey; sock: string };
 
 const WHO: Answer[] = [
-  { value: "MEN", key: "nav.men", art: { cut: "crew", main: C.navy, accent: C.gold, pattern: "argyle", second: C.cream } },
-  { value: "WOMEN", key: "nav.women", art: { cut: "ankle", main: C.pink, accent: C.red, pattern: "hearts" } },
-  { value: "KIDS", key: "nav.kids", art: { cut: "crew", main: C.mint, accent: C.forest, pattern: "dino", second: C.white } },
+  { value: "MEN", key: "nav.men", sock: "navy-gold-argyle-men" },
+  { value: "WOMEN", key: "nav.women", sock: "little-heart-crew" },
+  { value: "KIDS", key: "nav.kids", sock: "dino-home-grip" },
 ];
 const HEIGHT: Answer[] = [
-  { value: "no-show", key: "fd.noShow", hint: "fd.noShowS", art: { cut: "no-show", main: C.beige, accent: C.beige, heel: false } },
-  { value: "ankle", key: "fd.ankle", hint: "fd.ankleS", art: { cut: "ankle", main: C.white, accent: C.grey } },
-  { value: "crew", key: "fd.crew", hint: "fd.crewS", art: { cut: "crew", main: C.charcoal, accent: C.charcoal, pattern: "rib" } },
-  { value: "mid-long", key: "fd.mid", hint: "fd.midS", art: { cut: "mid-long", main: C.brown, accent: C.brown, pattern: "rib" } },
-  { value: "knee-high", key: "fd.knee", hint: "fd.kneeS", art: { cut: "knee-high", main: C.navy, accent: C.navy, pattern: "rib" } },
+  { value: "no-show", key: "fd.noShow", hint: "fd.noShowS", sock: "bamboo-no-show" },
+  { value: "ankle", key: "fd.ankle", hint: "fd.ankleS", sock: "cotton-ankle-men" },
+  { value: "crew", key: "fd.crew", hint: "fd.crewS", sock: "business-rib-crew" },
+  { value: "mid-long", key: "fd.mid", hint: "fd.midS", sock: "classic-mid-men" },
+  { value: "knee-high", key: "fd.knee", hint: "fd.kneeS", sock: "wool-knee-high-women" },
 ];
 const FOR: Answer[] = [
-  { value: "classic", key: "fd.everyday", hint: "fd.everydayS", art: { cut: "crew", main: C.grey, accent: C.grey, pattern: "rib" } },
-  { value: "casual", key: "fd.fun", hint: "fd.funS", art: { cut: "crew", main: C.sky, accent: C.mustard, pattern: "multistripe", second: C.coral } },
-  { value: "sport", key: "fd.sport", hint: "fd.sportS", art: { cut: "ankle", main: C.white, accent: C.navy, pattern: "stripes" } },
-  { value: "thermal", key: "fd.warm", hint: "fd.warmS", art: { cut: "crew", main: C.oat, accent: C.beige, fluffy: true } },
-  { value: "heritage", key: "fd.heritage", hint: "fd.heritageS", art: { cut: "crew", main: C.ivory, accent: C.red, pattern: "shyrdak", second: C.navy } },
+  { value: "classic", key: "fd.everyday", hint: "fd.everydayS", sock: "classic-crew-kids" },
+  { value: "casual", key: "fd.fun", hint: "fd.funS", sock: "rainbow-sport-crew" },
+  { value: "sport", key: "fd.sport", hint: "fd.sportS", sock: "sport-cushion-crew" },
+  { value: "thermal", key: "fd.warm", hint: "fd.warmS", sock: "cable-knit-wool" },
+  { value: "heritage", key: "fd.heritage", hint: "fd.heritageS", sock: "shyrdak-crew" },
 ];
 const QUESTIONS: Array<{ key: MessageKey; answers: Answer[] }> = [
   { key: "fd.q1", answers: WHO }, { key: "fd.q2", answers: HEIGHT }, { key: "fd.q3", answers: FOR },
@@ -49,7 +49,6 @@ export function FinderPage() {
   return (
     <div className="av-container av-page av-quiz">
       <header className="av-page__head">
-        <span className="av-eyebrow">{t("fd.eyebrow")}</span>
         <h1>{t("fd.title")}</h1>
         <p className="av-lead">{t("fd.lead")}</p>
       </header>
@@ -69,7 +68,7 @@ export function FinderPage() {
           <div className="av-quiz__answers">
             {QUESTIONS[step].answers.map((a, i) => (
               <button key={a.value} type="button" className="av-quiz__answer" style={{ "--i": i } as React.CSSProperties} onClick={() => choose(a.value)}>
-                <SockArt {...a.art} className="av-quiz__art" />
+                <span className="av-quiz__art"><HungSock name={a.sock} /></span>
                 <strong>{t(a.key)}</strong>
                 {a.hint && <span className="av-small">{t(a.hint)}</span>}
               </button>

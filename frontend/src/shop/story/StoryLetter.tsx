@@ -1,4 +1,3 @@
-import { HornBand } from "../../brand/Ornaments";
 import { useT } from "../../i18n/I18n";
 import type { MessageKey } from "../../i18n/en";
 
@@ -11,14 +10,12 @@ export function StoryLetter() {
   return (
     <section className="av-block av-letter" aria-labelledby="letter-title" data-reveal>
       <div className="av-container av-letter__inner">
-        <HornBand className="av-letter__band" />
         <article className="av-letter__paper">
-          <span className="av-hand">{t("letter.eyebrow")}</span>
           <h2 id="letter-title">{t("letter.title")}</h2>
           {[1, 2, 3, 4].map((n, i) => <p key={n} style={{ "--i": i } as React.CSSProperties}>{t(`letter.p${n}` as MessageKey)}</p>)}
           <p className="av-letter__sign" style={{ "--i": 4 } as React.CSSProperties}>
             <span>{t("letter.sign")}</span>
-            <span className="av-hand">{t("letter.names")}</span>
+            <strong>{t("letter.names")}</strong>
           </p>
         </article>
       </div>
@@ -42,7 +39,6 @@ export function DayAtStall() {
   return (
     <section className="av-block av-day" aria-labelledby="day-title" data-reveal>
       <div className="av-container">
-        <span className="av-hand">{t("day.eyebrow")}</span>
         <h2 id="day-title">{t("day.title")}</h2>
         <div className="av-day__sky" aria-hidden="true">
           <svg viewBox="0 0 1000 260" preserveAspectRatio="xMidYMid meet">

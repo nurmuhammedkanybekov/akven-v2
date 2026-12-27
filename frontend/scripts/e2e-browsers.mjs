@@ -89,9 +89,10 @@ for (const [engineName, engine] of engines) {
       await page.locator(".av-grid-products .av-card").first().waitFor();
       await fits();
       if (screen.mobile) await page.locator("[data-scroll-end]").first().waitFor({ state: "attached" });
-      // The filter bar sits above the socks, never over them (a stray offset once pushed it 72px down on phones).
-      const [barBottom, gridTop] = await page.evaluate(() => [document.querySelector(".av-shelfbar").getBoundingClientRect().bottom, document.querySelector(".av-grid-products").getBoundingClientRect().top]);
-      assert.ok(barBottom <= gridTop + 1, `the filter bar overlaps the socks by ${Math.round(barBottom - gridTop)}px`);
+      // The filters sit beside the socks (above them on a phone), never over them.
+      const over = await page.evaluate(() => { const [f, g] = [".av-filterpanel", ".av-grid-products"].map((s) => document.querySelector(s).getBoundingClientRect());
+        return f.height > 0 && f.right > g.left + 1 && f.bottom > g.top + 1; });
+      assert.ok(!over, "the filters overlap the socks");
       // Click the sock's name: where the picture is, a pointer brings up "Quick view" (which is meant to catch the click).
       // Skip the sock the admin journey (npm run e2e) creates just before this script in CI: it is the newest, so it
       // stands first on the shelf, and that journey leaves it with a single pair, whatever this run then finds.

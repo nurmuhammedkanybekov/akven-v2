@@ -4,7 +4,6 @@ import { useCart } from "../cart/CartContext";
 import { BagDrawer } from "../components/BagDrawer";
 import { Footer } from "../components/Footer";
 import { Header } from "../components/Header";
-import { YarnProgress } from "../components/YarnProgress";
 import { ThemeToggle, useTheme } from "../components/useTheme";
 import { useT } from "../i18n/I18n";
 import { useReveal, useCalmOffscreen } from "../shop/useReveal";
@@ -23,7 +22,6 @@ export function ShopLayout() {
   return (
     <>
       <a className="av-skip-link" href="#main">{t("skip")}</a>
-      <YarnProgress />
       <Header
         cartCount={cart.count}
         savedCount={saved.items.length}

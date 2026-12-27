@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from "react";
-import { CaseArt } from "../shop/wholesale/CaseArt";
 import { CaseBuilder } from "../shop/wholesale/CaseBuilder";
 import { listProducts, sendWholesaleRequest } from "../api/endpoints";
 import { ApiError } from "../api/client";
@@ -10,7 +9,7 @@ import { ContactCards, withMessage } from "../components/Contacts";
 import { Input, Select, Textarea } from "../components/Field";
 import { ArrowIcon } from "../components/icons";
 import { ProductCard } from "../components/ProductCard";
-import { SOCK_COLOURS as C, SockArt, type SockSpec } from "../brand/SockArt";
+import { HungSock } from "../components/HungSock";
 import { useAsync } from "../hooks/useAsync";
 import { useT } from "../i18n/I18n";
 import type { MessageKey } from "../i18n/en";
@@ -30,18 +29,10 @@ export function contactProblem(kind: WholesaleContactKind, raw: string): Message
 const HINT: Record<WholesaleContactKind, MessageKey> = { WHATSAPP: "quote.phHint", PHONE: "quote.phHint", TELEGRAM: "quote.tgHint", EMAIL: "quote.emHint" };
 
 /** Three socks for each kind of customer: a shop's mix, a team's one colour in every size, a company's gift. */
-const WHO: Array<{ n: 1 | 2 | 3; socks: SockSpec[] }> = [
-  { n: 1, socks: [
-    { cut: "crew", main: C.navy, accent: C.gold, pattern: "rib" },
-    { cut: "ankle", main: C.rose, accent: C.cream, pattern: "hearts", second: C.cream },
-    { cut: "crew", main: C.mustard, accent: C.navy, pattern: "dino", second: C.forest },
-  ] },
-  { n: 2, socks: [0, 1, 2].map(() => ({ cut: "crew", main: C.white, accent: C.indigo, pattern: "bands", second: C.indigo }) as SockSpec) },
-  { n: 3, socks: [
-    { cut: "crew", main: C.brick, accent: C.gold, pattern: "snow", second: C.cream },
-    { cut: "crew", main: C.forest, accent: C.gold, pattern: "argyle", second: C.cream },
-    { cut: "crew", main: C.cream, accent: C.brick, pattern: "oimo", second: C.navy, heel: true },
-  ] },
+const WHO: Array<{ n: 1 | 2 | 3; socks: string[] }> = [
+  { n: 1, socks: ["business-rib-crew", "little-heart-crew", "dino-home-grip"] },
+  { n: 2, socks: ["classic-crew-women", "classic-rib-crew-men", "classic-crew-kids"] },
+  { n: 3, socks: ["snowflake-crew-men", "oimo-crew", "fair-isle-crew-women"] },
 ];
 
 /**
@@ -119,15 +110,13 @@ export function WholesalePage() {
       <section className="av-container">
         <div className="av-whole3__hero">
           <div className="av-whole3__copy">
-            <span className="av-eyebrow">{t("whole.eyebrow")}</span>
             <h1>{t("whole.title")}</h1>
             <p className="av-lead">{t("whole.pageLead")}</p>
             <div className="av-row">
               <Button href="#quote" variant="accent" size="lg">{t("quote.cta")}</Button>
-              <Button href="#case-title" variant="secondary" size="lg" className="av-btn--onnavy">{t("case.title")}</Button>
+              <Button href="#case-title" variant="secondary" size="lg">{t("case.title")}</Button>
             </div>
           </div>
-          <CaseArt />
           <dl className="av-whole3__facts">
             <div><dt>2018</dt><dd>{t("whole.f1")}</dd></div>
             <div><dt>10–12</dt><dd>{t("whole.f2")}</dd></div>
@@ -139,14 +128,13 @@ export function WholesalePage() {
 
       <section className="av-container av-block" aria-labelledby="who-title" data-reveal>
         <header className="av-block__head">
-          <span className="av-eyebrow">{t("whole.whoEyebrow")}</span>
           <h2 id="who-title">{t("whole.whoTitle")}</h2>
         </header>
         <ul className="av-whole3__who">
           {WHO.map(({ n, socks }, i) => (
             <li key={n} style={{ "--i": i } as React.CSSProperties}>
               <span className="av-whole3__fan" aria-hidden="true">
-                {socks.map((s, k) => <SockArt key={k} {...s} frame="crew" style={{ "--k": k } as React.CSSProperties} />)}
+                {socks.map((s) => <HungSock key={s} name={s} />)}
               </span>
               <strong>{t(`whole.who${n}` as MessageKey)}</strong>
               <span>{t(`whole.who${n}s` as MessageKey)}</span>
@@ -158,12 +146,11 @@ export function WholesalePage() {
 
       <section className="av-whole3__way av-block" aria-labelledby="way-title" data-reveal>
         <div className="av-container">
-          <span className="av-eyebrow">{t("whole.wayEyebrow")}</span>
           <h2 id="way-title">{t("whole.wayTitle")}</h2>
           <ol className="av-whole3__steps">
             {[1, 2, 3, 4].map((n, i) => (
               <li key={n} style={{ "--i": i } as React.CSSProperties}>
-                <span className="av-kraft">0{n}</span>
+                <span className="av-stepn">{n}</span>
                 <strong>{t(`whole.way${n}` as MessageKey)}</strong>
                 <span>{t(`whole.way${n}s` as MessageKey)}</span>
               </li>
@@ -182,7 +169,6 @@ export function WholesalePage() {
       <section id="quote" className="av-container av-block" aria-labelledby="quote-title" data-reveal>
         <div className="av-quote">
           <div className="av-stack">
-            <span className="av-eyebrow">{t("quote.eyebrow")}</span>
             <h2 id="quote-title">{t("quote.title")}</h2>
             <p className="av-lead">{t("quote.lead")}</p>
             <ol className="av-numbered">
@@ -252,7 +238,6 @@ export function WholesalePage() {
 
       <section id="gifts" className="av-container av-block" aria-labelledby="gifts-title" data-reveal>
         <header className="av-block__head">
-          <span className="av-eyebrow">{t("gift.eyebrow")}</span>
           <h2 id="gifts-title">{t("quote.giftsTitle")}</h2>
           <p className="av-lead">{t("quote.giftsLead")}</p>
         </header>
@@ -265,7 +250,6 @@ export function WholesalePage() {
 
       <section className="av-container av-block av-whole3__faq" aria-labelledby="faq-title" data-reveal>
         <header>
-          <span className="av-eyebrow">{t("faq.eyebrow")}</span>
           <h2 id="faq-title">{t("faq.title")}</h2>
         </header>
         <div>

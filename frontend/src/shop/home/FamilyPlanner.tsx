@@ -1,10 +1,9 @@
-import { Peg } from "../../components/Clothesline";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { getSizeChart } from "../../api/endpoints";
 import type { FamilyMemberInput, FamilyRole } from "../../api/types";
-import { SockArt } from "../../brand/SockArt";
 import { Button } from "../../components/Button";
+import { HungSock } from "../../components/HungSock";
 import { useToast } from "../../components/Toast";
 import { withMessage } from "../../components/Contacts";
 import { useAsync } from "../../hooks/useAsync";
@@ -80,7 +79,6 @@ export function FamilyPlanner({ minPairs, tiers, page = false }: { minPairs: num
       <div className="av-container">
         <div className="av-family">
           <div className="av-stack av-family__copy">
-            <span className="av-eyebrow">{t("family.eyebrow")}</span>
             <Heading id="family-title">{t("family.title")}</Heading>
             <p className="av-lead">{t("family.lead")}</p>
             <div className="av-family__add" role="group" aria-label={t("family.addLabel")}>
@@ -93,7 +91,6 @@ export function FamilyPlanner({ minPairs, tiers, page = false }: { minPairs: num
           </div>
 
           <div className="av-family__sheet">
-            <Peg className="av-family__peg" />
             <ul className="av-family__list">
               {members.map((m) => {
                 const size = sockSizeFor(rows, m.shoe, m.role);
@@ -101,7 +98,7 @@ export function FamilyPlanner({ minPairs, tiers, page = false }: { minPairs: num
                 const who = m.name || role;
                 return (
                   <li key={m.id} className="av-family__row">
-                    <SockArt {...ART[m.role]} className="av-family__art" />
+                    <span className="av-family__art"><HungSock name={ART[m.role]} /></span>
                     <div className="av-family__who">
                       <strong>{who}{m.name && <span className="av-family__role"> · {role}</span>}</strong>
                       <span className="av-family__size">{size ? t("family.sockSize", { label: `${size.label} ${size.local.min}–${size.local.max}` }) : t("family.noSize")}</span>

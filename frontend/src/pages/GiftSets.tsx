@@ -23,7 +23,6 @@ export function GiftSetsPage() {
     <>
       <div className="av-container av-page av-giftsets">
         <header className="av-page__head">
-          <span className="av-eyebrow">{t("nav.gifts")}</span>
           <h1>{t("gifts.title")}</h1>
           <p className="av-lead">{t("gifts.lead")}</p>
         </header>

@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { getBestsellers, getDeliveryZones } from "../api/endpoints";
 import { deliveryFee } from "../lib/delivery";
-import { SOCK_COLOURS, SockArt } from "../brand/SockArt";
 import { PairMeter } from "../components/PairMeter";
 import { ProductCard } from "../components/ProductCard";
 import { useAsync } from "../hooks/useAsync";
@@ -42,11 +41,6 @@ export function CartPage() {
   if (cart.lines.length === 0) {
     return (
       <div className="av-container av-page av-empty av-empty--bag">
-        <div className="av-emptybox" aria-hidden="true">
-          <span className="av-emptybox__box" />
-          <SockArt cut="crew" main={SOCK_COLOURS.navy} accent={SOCK_COLOURS.gold} pattern="oimo" second={SOCK_COLOURS.cream} className="av-emptybox__sock" />
-          <span className="av-hand av-emptybox__note">{t("cart.emptyNote")}</span>
-        </div>
         <h1>{t("cart.empty")}</h1>
         <p className="av-lead">{t("cart.emptyS")}</p>
         <div className="av-row"><Button to="/shop">{t("cart.browse")}</Button><Button to="/saved" variant="secondary">{t("nav.savedTitle")}</Button></div>
@@ -67,7 +61,7 @@ export function CartPage() {
 
   return (
     <div className="av-container av-page">
-      <header className="av-page__head"><span className="av-eyebrow">{t("cart.eyebrow")}</span><h1>{t("cart.title", { n: cart.count })}</h1></header>
+      <header className="av-page__head"><h1>{t("cart.title", { n: cart.count })}</h1></header>
       {offline && <Alert>{t("cart.offline")}</Alert>}
 
       <div className="av-cart">
@@ -201,7 +195,6 @@ function FillTheBox({ pairsToGo, pct, inBag }: { pairsToGo: number; pct: number;
   if (items.length === 0) return null;
   return (
     <section className="av-fillbox" aria-labelledby="fill-title">
-      <span className="av-eyebrow">{t("fill.eyebrow")}</span>
       <h2 id="fill-title">{pairsToGo > 0 && pct > 0 ? t("fill.title", { n: pairsToGo, pct }) : t("fill.titlePlain")}</h2>
       <div className="av-grid-products av-fillbox__grid">
         {items.map((p, i) => <ProductCard key={p.slug} product={p} to={`/products/${p.slug}`} tint={(i % 6) + 1} />)}

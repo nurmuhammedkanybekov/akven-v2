@@ -20,19 +20,7 @@ import "@fontsource/onest/cyrillic-800.css";
 import "@fontsource/onest/cyrillic-ext-800.css";
 // Headings in Cormorant Garamond, a Garamond cut for display sizes: the serif of a family label, next to the Cinzel
 // capitals of the logo. Italic for the words a heading leans on.
-import "@fontsource/cormorant-garamond/latin-500.css";
-import "@fontsource/cormorant-garamond/cyrillic-500.css";
-import "@fontsource/cormorant-garamond/cyrillic-ext-500.css";
-import "@fontsource/cormorant-garamond/latin-600.css";
-import "@fontsource/cormorant-garamond/cyrillic-600.css";
-import "@fontsource/cormorant-garamond/cyrillic-ext-600.css";
-import "@fontsource/cormorant-garamond/latin-500-italic.css";
-import "@fontsource/cormorant-garamond/cyrillic-500-italic.css";
-import "@fontsource/cormorant-garamond/cyrillic-ext-500-italic.css";
 // Caveat, a handwriting face, for the notes the family writes on tags and cards at the stall.
-import "@fontsource/caveat/latin-600.css";
-import "@fontsource/caveat/cyrillic-600.css";
-import "@fontsource/caveat/cyrillic-ext-600.css";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/components.css";

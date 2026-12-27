@@ -1,4 +1,4 @@
-import { SOCK_COLOURS as C, SockArt } from "../../brand/SockArt";
+import { HungSock } from "../../components/HungSock";
 import { useT } from "../../i18n/I18n";
 import type { MessageKey } from "../../i18n/en";
 
@@ -32,7 +32,6 @@ export function StoryJourney() {
     <>
       <section className="av-block av-tl" aria-labelledby="tl-title" data-reveal>
         <div className="av-container">
-          <span className="av-hand">{t("tl.eyebrow")}</span>
           <h2 id="tl-title">{t("tl.title")}</h2>
           <ol className="av-tl__list">
             {YEARS.map((y, i) => (
@@ -46,11 +45,10 @@ export function StoryJourney() {
       </section>
       <section className="av-block av-journey" aria-labelledby="journey-title" data-reveal>
         <div className="av-container">
-          <span className="av-hand">{t("jr.eyebrow")}</span>
           <h2 id="journey-title">{t("jr.title")}</h2>
           <div className="av-journey__route">
             <svg className="av-journey__line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M20 20C200 0 300 40 500 20S800 0 980 20" pathLength={1} /></svg>
-            <span className="av-journey__walker" aria-hidden="true"><SockArt cut="crew" main={C.navy} accent={C.gold} pattern="oimo" second={C.cream} /></span>
+            <span className="av-journey__walker" aria-hidden="true"><HungSock name="oimo-crew" /></span>
             <ol className="av-journey__stops">
               {[1, 2, 3, 4].map((n, i) => (
                 <li key={n} style={{ "--i": i } as React.CSSProperties}>

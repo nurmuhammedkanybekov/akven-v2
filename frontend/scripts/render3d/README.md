@@ -7,9 +7,12 @@ and a real photograph replaces any of them in the admin (Products, Pictures).
 | Step | File | What it does |
 |---|---|---|
 | 1 | `../generate-product-art.mjs --jobs jobs.json` | Lists every picture: which sock, and its cloth (colours and pattern) as a flat drawing from `src/brand/sockDrawing.ts` |
-| 2 | `render.py` | Models each kind of sock once (25 kinds: five cuts; plain, ribbed or cable knit; brushed yarn; toes, ears, pompoms) and renders it in white yarn with Blender's Cycles, plus a map of which point of the cloth each pixel shows. Two views: the pair, and a close-up |
+| 2 | `render.py` | Models each kind of sock once (25 kinds: five cuts; plain, ribbed or cable knit; brushed yarn; toes, ears, pompoms) and renders it in white yarn with Blender's Cycles, plus a map of which point of the cloth each pixel shows. Three views: the pair, a close-up, and one sock hanging by its cuff |
 | 3 | `scenes.py`, `scenes.json` | The gift boxes with their own socks in them, and the home page's pictures |
 | 4 | `dress.py` | Wraps each product's cloth around the rendered sock, one colour per stitch, and writes WebP files with a transparent ground |
+
+`--wall` writes the hanging socks for the home page and `wall.json` with each one's size and main colour, which the shop
+sorts them by.
 
 Because the light is rendered once per kind and only the cloth changes, 1,332 pictures need about 100 renders.
 
@@ -19,6 +22,7 @@ cd frontend && node scripts/generate-product-art.mjs --jobs /tmp/jobs.json
 python scripts/render3d/render.py /tmp/jobs.json /tmp/templates 0/1
 python scripts/render3d/scenes.py /tmp/jobs.json /tmp/templates 0/1
 python scripts/render3d/dress.py /tmp/jobs.json /tmp/templates public/media/products
+python scripts/render3d/dress.py --wall /tmp/jobs.json /tmp/templates public/media/wall   # then move wall.json to src/shop/home/
 python scripts/render3d/dress.py --scenes /tmp/jobs.json /tmp/templates public/media/scenes
 ```
 

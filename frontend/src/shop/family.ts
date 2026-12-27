@@ -2,7 +2,6 @@ import { useCallback, useEffect, useSyncExternalStore } from "react";
 import { getFamily, saveFamily } from "../api/endpoints";
 import type { Category, FamilyMember, FamilyMemberInput, FamilyRole, SizeRow } from "../api/types";
 import { useAuth } from "../auth/AuthContext";
-import { SOCK_COLOURS as C, type SockSpec } from "../brand/SockArt";
 
 export const ROLES: FamilyRole[] = ["dad", "mom", "son", "daughter", "grandpa", "grandma", "baby"];
 export const MALE = new Set<FamilyRole>(["dad", "son", "grandpa"]);
@@ -12,14 +11,9 @@ export const MAX_MEMBERS = 12;
 export const MAX_PAIRS = 30;
 
 /** A sock for each kind of person, drawn next to them in the planner and the account. */
-export const ART: Record<FamilyRole, SockSpec> = {
-  dad: { cut: "crew", main: C.navy, accent: C.gold, pattern: "argyle", second: C.cream },
-  mom: { cut: "ankle", main: C.pink, accent: C.red, pattern: "hearts" },
-  son: { cut: "crew", main: C.mint, accent: C.forest, pattern: "dino", second: C.white },
-  daughter: { cut: "crew", main: C.lilac, accent: C.white, pattern: "dots" },
-  grandpa: { cut: "crew", main: C.charcoal, accent: C.grey, pattern: "rib" },
-  grandma: { cut: "crew", main: C.oat, accent: C.beige, fluffy: true },
-  baby: { cut: "ankle", main: C.sky, accent: C.white, pattern: "dots", grip: true, second: C.coral },
+export const ART: Record<FamilyRole, string> = {
+  dad: "navy-gold-argyle-men", mom: "little-heart-crew", son: "dino-home-grip", daughter: "rainbow-kids-crew",
+  grandpa: "business-rib-crew", grandma: "cable-knit-wool", baby: "baby-bear-booties",
 };
 
 /** The sock size for a shoe size, from the shop's own size chart. Overlapping sizes go to men's or women's by role. */

@@ -48,7 +48,6 @@ export function SizesPage() {
     <div className="av-container av-page av-stack av-sizes">
       <section className="av-sizes__hero" data-reveal>
         <div className="av-stack">
-          <span className="av-eyebrow">{t("sizes.eyebrow")}</span>
           <h1>{t("sizes.title")}</h1>
           <p className="av-lead">{t("sizes.lead")}</p>
           <ol className="av-sizes__how">
@@ -84,7 +83,6 @@ export function SizesPage() {
       )}
       <p className="av-small av-muted">{t("sizes.note")}</p>
       <section className="av-sizes__fit" aria-labelledby="sizes-fit" data-reveal>
-        <span className="av-eyebrow">{t("fr.eyebrow")}</span>
         <h2 id="sizes-fit">{t("fr.title")}</h2>
         <FittingRoom />
       </section>

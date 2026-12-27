@@ -32,7 +32,6 @@ export function TwoNames({ page = false }: { page?: boolean }) {
   return (
     <section className="av-block av-names" aria-labelledby="names-title" data-reveal>
       <div className="av-container av-names__inner">
-        <span className="av-eyebrow">{t("names.eyebrow")}</span>
         <Heading id="names-title">{t("names.title")}</Heading>
         <div className="av-names__word">
           <figure className="av-names__part av-names__part--ak">

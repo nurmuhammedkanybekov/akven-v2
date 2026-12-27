@@ -94,6 +94,17 @@ def picture(args):
     return n
 
 
+def hung(args):
+    """One sock on the wall: the cloth picture's own colour goes along, so the shop can sort the wall by colour."""
+    j, tpl, out = args
+    im = dress(template(f"{tpl}/{key(j['socks'][0])}@3.npz"), [ready(x) for x in j["socks"]][:1])
+    a = np.asarray(im)[..., 3]; low = int(np.nonzero((a > 40).any(1))[0].max()) + 34          # cut the empty wall below the toe
+    im = im.crop((0, 0, im.width, min(im.height, low))); im = im.resize((im.width * 7 // 10, im.height * 7 // 10), Image.LANCZOS)
+    im.save(f"{out}/{j['name']}.webp", quality=76, alpha_quality=90, method=6)
+    c = np.asarray(im).reshape(-1, 4).astype(float); c = c[c[:, 3] > 250][:, :3]
+    return j["name"], im.width, im.height, [int(v) for v in np.median(c, 0)]
+
+
 def scenes(jobs, tpl, out):
     """The composed pictures for the home page (scenes.json), at their full size."""
     global WIDTH
@@ -108,6 +119,12 @@ def scenes(jobs, tpl, out):
 
 if __name__ == "__main__":
     if sys.argv[1] == "--scenes": os.makedirs(sys.argv[4], exist_ok=True); scenes(json.load(open(sys.argv[2])), sys.argv[3], sys.argv[4]); sys.exit()
+    if sys.argv[1] == "--wall":
+        jobs, tpl, out = json.load(open(sys.argv[2])), sys.argv[3], sys.argv[4]; os.makedirs(out, exist_ok=True)
+        jobs = sorted((j for j in jobs if not j["box"] and "--" not in j["name"]), key=lambda j: key(j["socks"][0]))
+        jobs = [j for j in jobs if os.path.exists(f"{tpl}/{key(j['socks'][0])}@3.npz")]
+        with ProcessPoolExecutor(4) as ex: done = sorted(ex.map(hung, [(j, tpl, out) for j in jobs], chunksize=6))
+        json.dump({n: [w, h, c] for n, w, h, c in done}, open(f"{out}/wall.json", "w"), separators=(",", ":")); print(len(done), "socks on the wall"); sys.exit()
     jobs, tpl, out = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]
     if len(sys.argv) > 4: jobs = [j for j in jobs if any(w in j["name"] for w in sys.argv[4].split(","))]
     os.makedirs(out, exist_ok=True); jobs.sort(key=lambda j: "" if j["box"] else key(j["socks"][0]))

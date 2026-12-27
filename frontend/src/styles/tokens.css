@@ -1,8 +1,7 @@
 /*
- * AK&VEN design tokens. Direction: COS calm with MUJI ease: one typeface, heavy tight headings, a mostly ivory page
- * with charcoal text, soft beige behind products, and navy for the brand moments (headings, buttons, the Dordoi
- * night, the footer). Gold is used sparingly: the ampersand, savings and a few highlights. Onest everywhere, with Cyrillic and Cyrillic Extended for
- * Russian and Kyrgyz (ң ө ү).
+ * AK&VEN design tokens. Direction: a sock shop, not a brochure. White page, dark ink, one typeface (Onest, with Cyrillic
+ * and Cyrillic Extended for Russian and Kyrgyz: ң ө ү), and no decoration: the socks bring all the colour. Gold belongs
+ * to the logo. Navy is the brand's dark: buttons, the top bar and the footer.
  *
  * THIS FILE IS THE SOURCE OF TRUTH. src/test/contrast.test.ts reads it and fails the build if any
  * text/background pair drops below WCAG AA, in both themes. Change a colour here, not in components.
@@ -12,15 +11,14 @@
 
 :root {
   /* ---- typography: swap a font here and the whole site follows ---- */
-  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, "Times New Roman", serif;
-  --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --font-display: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-sans: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Onest", system-ui, sans-serif;   /* numbers use Onest with tabular figures */
 
-  --text-display: clamp(3.2rem, 1.6rem + 6vw, 6.8rem);
-  --text-h1: clamp(2.7rem, 1.6rem + 3.9vw, 4.9rem);
-  --text-h2: clamp(2.2rem, 1.5rem + 2.5vw, 3.7rem);
-  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+  --text-display: clamp(2.6rem, 1.4rem + 4.6vw, 5rem);
+  --text-h1: clamp(2.1rem, 1.5rem + 2.4vw, 3.5rem);
+  --text-h2: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+  --text-h3: clamp(1.1rem, 1.05rem + 0.3vw, 1.25rem);
   --text-body: 1rem;
   --text-small: 0.875rem;
   --text-micro: 0.75rem;
@@ -36,11 +34,11 @@
   --space-8: 4.5rem;
   --space-9: 7rem;
 
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 24px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
 
-  --container: 1280px;
+  --container: 1360px;
   --gutter: 1rem;
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -51,21 +49,22 @@
   --dur-slow: 400ms;
 
   /* ---- light theme (default) ---- */
-  --paper: #f7f4ee;          /* page background: ivory */
+  --paper: #ffffff;          /* page background */
   --surface: #ffffff;        /* cards, inputs */
-  --surface-2: #efe9dc;      /* tinted blocks, image backdrops */
-  --line: #e4dfd3;           /* hairlines */
-  --line-strong: #c9bfab;    /* input borders, dividers that must be seen */
+  --pic: #f1f1ef;            /* the ground under product pictures */
+  --surface-2: #f4f4f2;      /* tinted blocks, image backdrops */
+  --line: #e7e7e4;           /* hairlines */
+  --line-strong: #bdbdb8;    /* input borders, dividers that must be seen */
 
   --ink: #121a2c;            /* headings, primary buttons, selected states: navy ink */
-  --text: #262626;           /* running text: charcoal, warmer and softer than navy for long reading */
-  --sand: #e9dfd0;           /* soft beige behind product sections */
-  --ink-2: #465068;          /* secondary text */
-  --ink-3: #5f6678;          /* tertiary text, placeholders (still AA on every surface) */
-  --on-ink: #f7f4ee;         /* text on an ink button */
+  --text: #1f2126;           /* running text */
+  --sand: #f4f4f2;           /* neutral band behind product sections */
+  --ink-2: #4a4e58;          /* secondary text */
+  --ink-3: #656973;          /* tertiary text, placeholders (still AA on every surface) */
+  --on-ink: #ffffff;         /* text on an ink button */
 
-  --accent: #cba862;         /* gold: fills, the hero button, small highlights */
-  --accent-ink: #785a1b;     /* gold as TEXT on light surfaces: eyebrows, savings */
+  --accent: #cba862;         /* gold: the logo's heart, and accents on the navy surfaces */
+  --accent-ink: #4a4e58;     /* small labels on light surfaces */
   --on-accent: #121a2c;
 
   --success: #276a3c;
@@ -89,12 +88,12 @@
   --on-black-2: #c7cbd6;
 
   /* Soft backdrops behind product photos, one per card in turn: mist, oat, blush, sage, lilac, sand. */
-  --tint-1: #e3e7ef;
-  --tint-2: #efe6d2;
-  --tint-3: #ebddd5;
-  --tint-4: #e0e6df;
-  --tint-5: #e7e2ec;
-  --tint-6: #efe9dc;
+  --tint-1: #f4f4f2;
+  --tint-2: #f4f4f2;
+  --tint-3: #f4f4f2;
+  --tint-4: #f4f4f2;
+  --tint-5: #f4f4f2;
+  --tint-6: #f4f4f2;
 
   --shadow-1: 0 1px 2px rgba(18, 26, 44, 0.06);
   --shadow-2: 0 18px 40px -18px rgba(18, 26, 44, 0.28);
@@ -113,6 +112,7 @@
 :root[data-theme="dark"] {
   --paper: #0d1424;
   --surface: #141d33;
+  --pic: #f1f1ef;            /* the ground under product pictures */
   --surface-2: #1b2540;
   --line: #1f2a44;
   --line-strong: #3a4766;
@@ -125,7 +125,7 @@
   --on-ink: #0d1424;
 
   --accent: #d4b373;
-  --accent-ink: #d4b373;
+  --accent-ink: #bdbab2;
   --on-accent: #121a2c;
 
   --success: #6cc18a;
@@ -176,7 +176,7 @@
     --on-ink: #0d1424;
 
     --accent: #d4b373;
-    --accent-ink: #d4b373;
+    --accent-ink: #bdbab2;
     --on-accent: #121a2c;
 
     --success: #6cc18a;

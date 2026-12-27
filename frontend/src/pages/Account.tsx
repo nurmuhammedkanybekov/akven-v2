@@ -5,7 +5,7 @@ import { cancelStockRequest, forgetMyDetails, getMyDetails, getSizeChart, listMy
 import type { CustomerDetails, FamilyMemberInput, FamilyRole } from "../api/types";
 import { Input, Textarea } from "../components/Field";
 import { useAuth } from "../auth/AuthContext";
-import { SockArt } from "../brand/SockArt";
+import { HungSock } from "../components/HungSock";
 import { Alert, Skeleton } from "../components/Alert";
 import { Button } from "../components/Button";
 import { GiftIcon } from "../components/icons";
@@ -122,7 +122,7 @@ function FamilyEditor({ initial, save }: { initial: FamilyMemberInput[]; save: (
           const label = d.name?.trim() || t(`family.${d.role}` as MessageKey);
           return (
             <li key={d.key} className="av-member">
-              <SockArt {...ART[d.role]} className="av-member__art" />
+              <span className="av-member__art"><HungSock name={ART[d.role]} /></span>
               <label className="av-member__f av-member__f--name">
                 <span>{t("acc.name")}</span>
                 <input className="av-input" value={d.name ?? ""} maxLength={40} placeholder={t(`family.${d.role}` as MessageKey)}

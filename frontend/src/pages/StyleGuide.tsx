@@ -71,7 +71,7 @@ export function StyleGuide() {
           </div>
         </Section>
 
-        <Section id="colour" eyebrow="02 · Colour" title="White, ink and gold" lead="Gold is an accent, never a background wash. Every text pair is checked against WCAG AA in both themes by an automated test.">
+        <Section id="colour" eyebrow="02 · Colour" title="White, ink, and the socks" lead="Gold belongs to the logo. Every text pair is checked against WCAG AA in both themes by an automated test.">
           <div style={{ display: "grid", gap: "var(--space-3)", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))" }}>
             {SWATCHES.map(([token, name]) => (
               <div key={token}>
@@ -83,9 +83,9 @@ export function StyleGuide() {
           </div>
         </Section>
 
-        <Section id="type" eyebrow="03 · Type" title="Serif for voice, sans for work, mono for numbers">
+        <Section id="type" eyebrow="03 · Type" title="One typeface, in every language">
           <div className="av-stack" style={{ gap: "var(--space-6)" }}>
-            <div><span className="av-eyebrow">Display · Onest 600</span><p className="av-display">Korean quality, <em>in every pair.</em></p></div>
+            <div><span className="av-eyebrow">Display · Onest 700</span><p className="av-display">Korean quality, <em>in every pair.</em></p></div>
             <div><span className="av-eyebrow">Heading 1</span><h1>Wool Crew Classic</h1></div>
             <div><span className="av-eyebrow">Heading 2</span><h2>Made in Korea, chosen in Bishkek</h2></div>
             <div><span className="av-eyebrow">Body · Onest 400</span><p className="av-lead">Mid-weight crew socks knitted on our partner's machines for the AK&VEN label. Soft, durable, and honest about the fabric.</p></div>

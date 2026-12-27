@@ -1,5 +1,5 @@
 import { HORN_LINE } from "../../brand/Ornaments";
-import { SOCK_COLOURS as C, SockArt } from "../../brand/SockArt";
+import { HungSock } from "../../components/HungSock";
 import { Button } from "../../components/Button";
 import { useT } from "../../i18n/I18n";
 
@@ -24,7 +24,6 @@ export function TwoCrafts({ story = false }: { story?: boolean }) {
     <section className="av-block av-crafts" aria-labelledby="crafts-title" data-reveal>
       <div className="av-container av-crafts__inner">
         <header className="av-crafts__head">
-          <span className="av-hand">{t("crafts.eyebrow")}</span>
           <h2 id="crafts-title">{t("crafts.title")}</h2>
           <p className="av-lead">{t("crafts.lead")}</p>
         </header>
@@ -42,7 +41,7 @@ export function TwoCrafts({ story = false }: { story?: boolean }) {
             <span className="av-crafts__city">{t("crafts.from")}</span>
             <div className="av-crafts__track">
               <svg viewBox="0 0 300 60" preserveAspectRatio="none"><path d="M4 52C80 4 220 4 296 52" /></svg>
-              <span className="av-crafts__flyer"><span><SockArt cut="crew" main={C.navy} accent={C.gold} pattern="oimo" second={C.cream} /></span></span>
+              <span className="av-crafts__flyer"><span><HungSock name="oimo-crew" /></span></span>
             </div>
             <span className="av-crafts__city">{t("crafts.to")}</span>
             <span className="av-crafts__km">{t("crafts.km")}</span>

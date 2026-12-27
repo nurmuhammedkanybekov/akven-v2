@@ -47,7 +47,6 @@ export function GiftPage() {
   return (
     <div className="av-container av-page av-giftpage">
       <header className="av-page__head">
-        <span className="av-eyebrow">{t("gb.eyebrow")}</span>
         <h1>{t("gb.title")}</h1>
         <p className="av-lead">{t("gb.lead")}</p>
       </header>

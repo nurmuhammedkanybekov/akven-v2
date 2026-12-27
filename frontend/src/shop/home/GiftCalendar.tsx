@@ -1,7 +1,4 @@
-import { listProducts } from "../../api/endpoints";
 import { Button } from "../../components/Button";
-import { ProductCard } from "../../components/ProductCard";
-import { useAsync } from "../../hooks/useAsync";
 import { useT } from "../../i18n/I18n";
 import type { MessageKey } from "../../i18n/en";
 
@@ -30,13 +27,9 @@ export function upcomingHolidays(now = new Date()) {
   }).sort((a, b) => a.days - b.days);
 }
 
-/**
- * Gift boxes and the calendar they are made for: the next holiday counts down, and the boxes come from the
- * catalogue (Bundles), so the owners decide what is shown.
- */
+/** The days people give socks in Kyrgyzstan, the next one counted down. The boxes themselves are on the page above. */
 export function GiftCalendar() {
   const { t, lang } = useT();
-  const boxes = useAsync((signal) => listProducts({ category: "BUNDLES", pageSize: 4, sort: "newest" }, signal), []);
   const days = upcomingHolidays();
   const next = days[0];
   const fmt = new Intl.DateTimeFormat(lang === "en" ? "en-GB" : lang === "ru" ? "ru-RU" : "ky-KG", { day: "numeric", month: "long", timeZone: "UTC" });
@@ -47,7 +40,6 @@ export function GiftCalendar() {
         <div className="av-gifts">
           <div className="av-gifts__head">
             <div className="av-stack">
-              <span className="av-eyebrow">{t("gift.eyebrow")}</span>
               <h2 id="gift-title">{t("gift.title")}</h2>
               <p>{t("gift.lead")}</p>
             </div>
@@ -65,11 +57,6 @@ export function GiftCalendar() {
               </li>
             ))}
           </ol>
-          {boxes.data && boxes.data.items.length > 0 && (
-            <div className="av-grid-products av-gifts__grid">
-              {boxes.data.items.map((p, i) => <ProductCard key={p.slug} product={p} to={`/products/${p.slug}`} tint={((i + 2) % 6) + 1} />)}
-            </div>
-          )}
           <div className="av-row"><Button to="/bundles" variant="accent">{t("gift.all")}</Button><Button to="/gift" variant="secondary">{t("gift.build")}</Button></div>
         </div>
       </div>

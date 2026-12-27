@@ -96,7 +96,6 @@ export function DordoiStory({ short = false }: { short?: boolean }) {
         </div>
 
         <div className="av-container av-dordoi__intro">
-          <span className="av-eyebrow">{t("dordoi.eyebrow")}</span>
           <h2 id="dordoi-title">{t("dordoi.title")}</h2>
           <p>{t("dordoi.lead")}</p>
         </div>

@@ -1,9 +1,8 @@
 import { useRef, useState } from "react";
-import { SOCK_COLOURS as C, SockArt, type SockSpec } from "../../brand/SockArt";
 import { Button } from "../../components/Button";
 import { useT } from "../../i18n/I18n";
 
-const SOCK: SockSpec = { cut: "crew", main: C.oat, accent: C.oat, pattern: "cable", heel: false };
+const PICTURE = "/media/products/cable-knit-wool-1.webp";
 const ZOOM = 3.2;
 
 /**
@@ -26,18 +25,17 @@ export function UpClose() {
     <section className="av-block" aria-labelledby="close-title" data-reveal>
       <div className="av-container av-close">
         <div ref={box} className="av-close__stage" aria-hidden="true" onPointerMove={move} onPointerDown={move} onPointerLeave={() => setGlass(null)}>
-          <SockArt {...SOCK} className="av-close__sock" />
+          <img src={PICTURE} alt="" width={640} height={800} loading="lazy" decoding="async" className="av-close__sock" />
           <span className="av-close__hint">{t("close.hint")}</span>
           {glass && (
             <span className="av-close__glass" style={{ left: glass.x, top: glass.y }}>
               <span className="av-close__zoom" style={{ width: glass.w, height: glass.h, transform: `translate(${-glass.x * ZOOM + 90}px, ${-glass.y * ZOOM + 90}px) scale(${ZOOM})` }}>
-                <SockArt {...SOCK} className="av-close__sock" />
+                <img src={PICTURE} alt="" width={640} height={800} loading="lazy" decoding="async" className="av-close__sock" />
               </span>
             </span>
           )}
         </div>
         <div className="av-stack av-close__copy">
-          <span className="av-eyebrow">{t("close.eyebrow")}</span>
           <h2 id="close-title">{t("close.title")}</h2>
           <ul className="av-close__facts">
             {facts.map(([title, text], i) => <li key={i} style={{ "--i": i } as React.CSSProperties}><strong>{title}</strong><span>{text}</span></li>)}

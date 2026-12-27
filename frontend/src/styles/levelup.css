@@ -87,15 +87,6 @@
 .av-bagdrawer__match .av-bagdrawer__img { width: 56px; height: 68px; }
 .av-bagdrawer__actions { display: grid; gap: var(--space-2); margin-top: auto; }
 
-/* ---- the seasonal chip in the hero --------------------------------------------------------- */
-
-.av-season { display: inline-flex; align-items: center; gap: var(--space-2); padding: 6px 14px 6px 10px; border-radius: 999px; border: 1px solid var(--line-strong);
-  background: var(--surface); color: var(--text); text-decoration: none; font-size: 0.8125rem; font-weight: 600; transition: border-color var(--dur-fast) var(--ease), transform 0.3s var(--ease-spring); }
-.av-season:hover { border-color: var(--accent); transform: translateY(-2px); }
-.av-season span:last-child { transition: transform 0.3s var(--ease-out); }
-.av-season:hover span:last-child { transform: translateX(3px); }
-.av-season__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--danger); color: var(--danger); }
-
 /* ---- up close ------------------------------------------------------------------------------ */
 
 .av-close { display: grid; gap: var(--space-7); align-items: center; }
@@ -108,7 +99,7 @@
   border: 3px solid #fff; box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.08); background: #efe4d1; animation: av-pop-in 0.25s var(--ease-spring); }
 .av-close__zoom { position: absolute; left: 0; top: 0; display: grid; place-items: center; transform-origin: 0 0; }
 .av-close__facts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
-.av-close__facts li { display: grid; gap: 4px; padding-left: var(--space-5); border-left: 2px solid var(--accent); }
+.av-close__facts li { display: grid; gap: 4px; }
 .reveal [data-reveal] .av-close__facts li { transform: translateX(-14px); transition: transform 0.8s var(--ease-out); transition-delay: calc(var(--i) * 90ms); }
 .reveal [data-reveal].is-in .av-close__facts li { transform: none; }
 .av-close__facts span { color: var(--ink-2); line-height: 1.55; }
@@ -128,6 +119,6 @@
 .av-chart__bar--sales { fill: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) {
-  .av-hot svg, .av-season__dot { animation: none; }
+  .av-hot svg { animation: none; }
 }
 .av-search__input::-webkit-search-cancel-button { display: none; }

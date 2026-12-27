@@ -18,7 +18,6 @@ export function ForYou() {
   return (
     <section className="av-block av-foryou" aria-labelledby="foryou-title">
       <div className="av-container av-stack">
-        <span className="av-eyebrow">{t("foryou.eyebrow")}</span>
         <h2 id="foryou-title">{t(family.length ? "foryou.titleFamily" : "foryou.title")}</h2>
         {family.length > 0 && (
           <ul className="av-foryou__family">
