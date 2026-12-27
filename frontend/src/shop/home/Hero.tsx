@@ -2,9 +2,8 @@ import { Link } from "react-router-dom";
 import { Button } from "../../components/Button";
 import { useT } from "../../i18n/I18n";
 import { upcomingHolidays } from "./GiftCalendar";
-import { SockWall } from "./SockWall";
 
-/** The next gift holiday, when it is within six weeks: one quiet line beside the button. */
+/** The next gift holiday, when it is within six weeks: one quiet link beside the shelves. */
 function Season() {
   const { t } = useT();
   const next = upcomingHolidays()[0];
@@ -16,21 +15,22 @@ function Season() {
   );
 }
 
-/** The first screen is the stall itself: its socks hang from the top of the page, and the shop says in one line what it is. */
+/** The first screen: one pair, one line, and the way to the shelves. The pair is the shop's own oimo crew. */
 export function Hero() {
   const { t } = useT();
   return (
     <section className="av-front" aria-labelledby="hero-title">
-      <SockWall />
+      <Link to="/products/oimo-crew" className="av-front__pic" aria-label={t("hero6.pic")}>
+        <img src="/media/scenes/hero.webp" alt="" width={1619} height={1164} decoding="async" {...{ fetchpriority: "high" }} />
+      </Link>
       <div className="av-container av-front__copy">
         <h1 id="hero-title">{t("hero6.title1")} {t("hero6.title2")}</h1>
-        <div>
-          <p>{t("hero6.lead")}</p>
-          <div className="av-row">
-            <Button to="/shop" size="lg">{t("hero6.shop")}</Button>
-            <Season />
-          </div>
+        <div className="av-row">
+          <Button to="/women">{t("nav.women")}</Button>
+          <Button to="/men">{t("nav.men")}</Button>
+          <Button to="/kids">{t("nav.kids")}</Button>
         </div>
+        <Season />
       </div>
     </section>
   );

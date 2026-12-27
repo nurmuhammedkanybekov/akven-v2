@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { listProducts } from "../../api/endpoints";
 import type { ProductSummary } from "../../api/types";
@@ -85,7 +85,7 @@ export function Maker({ design, onChange, heading: H = "h2" }: { design: Design;
   };
 
   return (
-    <section className="av-make" style={{ "--yarn": hexOf(design.main) } as CSSProperties} aria-labelledby="make-title">
+    <section className="av-make" aria-labelledby="make-title">
       <div className="av-container">
         <header className="av-make__head">
           <H id="make-title">{t("make.title")}</H>

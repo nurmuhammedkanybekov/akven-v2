@@ -8,11 +8,10 @@ and a real photograph replaces any of them in the admin (Products, Pictures).
 |---|---|---|
 | 1 | `../generate-product-art.mjs --jobs jobs.json` | Lists every picture: which sock, and its cloth (colours and pattern) as a flat drawing from `src/brand/sockDrawing.ts` |
 | 2 | `render.py` | Models each kind of sock once (25 kinds: five cuts; plain, ribbed or cable knit; brushed yarn; toes, ears, pompoms) and renders it in white yarn with Blender's Cycles, plus a map of which point of the cloth each pixel shows. Three views: the pair, a close-up, and one sock hanging by its cuff |
-| 3 | `scenes.py`, `scenes.json` | The gift boxes with their own socks in them, and the home page's pictures |
+| 3 | `scenes.py`, `scenes.json` | The gift boxes with their own socks in them, and the large pair on the home page |
 | 4 | `dress.py` | Wraps each product's cloth around the rendered sock, one colour per stitch, and writes WebP files with a transparent ground |
 
-`--wall` writes the hanging socks for the home page and `wall.json` with each one's size and main colour, which the shop
-sorts them by.
+`--wall` writes the hanging socks and `wall.json` with each one's size. The repository keeps only the socks that pages use.
 
 Because the light is rendered once per kind and only the cloth changes, 1,332 pictures need about 100 renders.
 

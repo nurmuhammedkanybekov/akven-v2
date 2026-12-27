@@ -36,8 +36,8 @@ def stitch_colours(c, x, y, cut, fluffy):
     return np.stack([nd.map_coordinates(c[..., j], at, order=1, mode="nearest") for j in range(3)], 1)
 
 
-def dress(npz, socks, gain=1.13):
-    """socks: one entry per sock in the picture (cloth, cut, main and accent colour, or a flat colour for a box)."""
+def dress(npz, socks, gain=1.13, smooth=False):
+    """socks: one entry per sock in the picture (cloth, cut, main and accent colour, or a flat colour for a box). smooth: a clean outline, for a picture shown large."""
     L, M = npz["light"].astype(np.float32), npz["map"]
     hit, ids = M[..., 3] > .5, M[..., 2]
     col = np.full(L.shape[:2] + (3,), .5, np.float32)
@@ -59,7 +59,14 @@ def dress(npz, socks, gain=1.13):
     fade = np.clip(np.minimum(np.minimum(xx, w - 1 - xx), np.minimum(yy, h - 1 - yy)) / (.09 * w), 0, 1)[..., None]
     soft = nd.gaussian_filter(np.where(hit, 0, a[..., 0]), 5) / np.maximum(nd.gaussian_filter((~hit).astype(np.float32), 5), 1e-3)   # grain in a shadow only costs bytes
     a = np.where(hit[..., None], a, soft[..., None])
-    c = np.where(hit[..., None], c, np.array([.23, .17, .11])); a = np.where(hit[..., None], a, np.maximum(a * .62 * fade, 0))
+    if smooth:                                                 # the sock laid over its shadow along a softened outline
+        on = np.clip((nd.gaussian_filter(hit.astype(np.float32), 3.5) - .5) * 5 + .5, 0, 1)[..., None]
+        near = nd.distance_transform_edt(~nd.binary_erosion(hit, iterations=4), return_distances=False, return_indices=True)
+        under = soft[..., None] * .62 * fade
+        a = on + under * (1 - on)
+        c = (c[near[0], near[1]] * on + np.array([.23, .17, .11]) * under * (1 - on)) / np.maximum(a, 1e-4)
+    else:
+        c = np.where(hit[..., None], c, np.array([.23, .17, .11])); a = np.where(hit[..., None], a, np.maximum(a * .62 * fade, 0))
     im = Image.fromarray((np.dstack([c, a]) * 255 + .5).astype(np.uint8), "RGBA")
     return im if im.width <= WIDTH else im.resize((WIDTH, WIDTH * im.height // im.width), Image.LANCZOS)
 
@@ -135,14 +142,14 @@ def live(tpl, out):
 
 
 def scenes(jobs, tpl, out):
-    """The composed pictures for the home page (scenes.json), at their full size."""
+    """The large picture on the home page (scenes.json), at its full size, cut close to the socks."""
     global WIDTH
     by = {j["name"]: j["socks"][0] for j in jobs if not j["box"]}
     for sc in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "scenes.json"))):
         path = f"{tpl}/scene-{sc['name']}.npz"
         if not os.path.exists(path): continue
         WIDTH = sc["res"][0]
-        dress(np.load(path), [ready(by[i["product"]]) for i in sc["items"]]).save(f"{out}/{sc['name']}.webp", quality=82, alpha_quality=100, method=6)
+        dress(np.load(path), [ready(by[i["product"]]) for i in sc["items"]], smooth=True).crop(sc["crop"]).save(f"{out}/{sc['name']}.webp", quality=82, alpha_quality=100, method=6)
         print("scene", sc["name"])
 
 

@@ -16,7 +16,7 @@
 .av-names__glyph { display: block; height: clamp(3.6rem, 11vw, 9rem); width: auto; fill: var(--ink); overflow: visible; }
 .av-names__part--amp .av-names__glyph { fill: var(--accent); height: clamp(3.1rem, 9.5vw, 7.8rem); }
 .av-names__part figcaption { font-size: var(--text-small); color: var(--ink-2); letter-spacing: 0.08em; text-transform: uppercase; }
-.av-names__part figcaption strong { color: var(--text); font-weight: 650; }
+.av-names__part figcaption strong { color: var(--text); font-weight: 500; }
 .av-names__lead { max-width: 40rem; margin: 0; font-size: 1.0625rem; line-height: 1.7; color: var(--ink-2); text-wrap: pretty; }
 .reveal .av-names .av-names__part--ak { transform: translateX(-34%); transition: transform 1.3s var(--ease-out); }
 .reveal .av-names .av-names__part--ven { transform: translateX(34%); transition: transform 1.3s var(--ease-out); }
@@ -60,7 +60,7 @@
   opacity: var(--cta); transform: translateY(calc((1 - var(--cta)) * 30px)); pointer-events: none;
 }
 .av-dordoi.is-done .av-dordoi__end, .av-dordoi__end:focus-within { pointer-events: auto; opacity: 1; transform: none; }
-.av-dordoi__where { margin: 0; color: var(--on-black); font-weight: 600; }
+.av-dordoi__where { margin: 0; color: var(--on-black); font-weight: 500; }
 .av-dordoi__end .av-open { color: var(--on-black-2); }
 /* Less motion: the finished scene, not pinned. */
 .av-dordoi.is-still { height: auto; --glow: 1; --zoom: 0.45; --doors: 1; --cta: 1; --intro: 1; }

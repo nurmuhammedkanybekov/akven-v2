@@ -17,7 +17,7 @@ export type Yarn = (typeof YARNS)[number];
 
 export interface Design { cut: SockCut; pattern: MakePattern; main: Yarn; accent: Yarn }
 
-export const FIRST: Design = { cut: "crew", pattern: "fairisle", main: "red", accent: "white" };
+export const FIRST: Design = { cut: "crew", pattern: "oimo", main: "navy", accent: "burgundy" };
 
 export const hexOf = (y: Yarn): string => C[y];
 

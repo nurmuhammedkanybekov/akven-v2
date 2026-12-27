@@ -41,7 +41,7 @@ export function inColours(items: ProductSummary[], specs: SockSpecs | null): Arr
 export function Bestsellers() {
   const { t } = useT();
   const [cat, setCat] = useState<Category | null>(null);
-  const best = useAsync((signal) => getBestsellers(cat, 8, signal), [cat]);
+  const best = useAsync((signal) => getBestsellers(cat, 4, signal), [cat]);
   const specs = useAsync(() => loadSockSpecs(), []);
   const real = (best.data?.sold ?? 0) >= 4;
   return (

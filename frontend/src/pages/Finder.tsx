@@ -13,9 +13,9 @@ import { CATEGORY_PATH } from "../lib/labels";
 type Answer = { value: string; key: MessageKey; hint?: MessageKey; sock: string };
 
 const WHO: Answer[] = [
-  { value: "MEN", key: "nav.men", sock: "navy-gold-argyle-men" },
-  { value: "WOMEN", key: "nav.women", sock: "little-heart-crew" },
-  { value: "KIDS", key: "nav.kids", sock: "dino-home-grip" },
+  { value: "MEN", key: "nav.men", sock: "business-rib-crew" },
+  { value: "WOMEN", key: "nav.women", sock: "wool-knee-high-women" },
+  { value: "KIDS", key: "nav.kids", sock: "little-bear-crew" },
 ];
 const HEIGHT: Answer[] = [
   { value: "no-show", key: "fd.noShow", hint: "fd.noShowS", sock: "bamboo-no-show" },

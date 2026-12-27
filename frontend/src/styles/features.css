@@ -66,7 +66,7 @@
 
 .av-fits { margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--surface-2); font-size: var(--text-small); animation: av-rise 0.5s var(--ease-out) both; }
 .av-fits span { color: var(--danger); display: inline-block; animation: av-pop-in 0.6s var(--ease-spring) 0.2s both; }
-.av-pickupwhen { display: block; font-weight: 600; }
+.av-pickupwhen { display: block; font-weight: 500; }
 
 /* the picture of what was added flies to the bag, and the bag bumps */
 .av-fly { position: fixed; z-index: 1000; pointer-events: none; object-fit: cover; box-shadow: var(--shadow-2); will-change: transform; }
@@ -99,7 +99,7 @@
 .av-timeline.is-cancelled::after { background: var(--danger); }
 @keyframes av-fill { from { transform: scaleX(0); } to { transform: none; } }
 .av-timeline li { position: relative; z-index: 1; display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; padding: 0 4px; font-size: var(--text-small); }
-.av-timeline strong { font-weight: 600; }
+.av-timeline strong { font-weight: 500; }
 .av-timeline__dot { width: var(--dot); height: var(--dot); border-radius: 50%; border: 2px solid var(--line-strong); background: var(--paper); margin-bottom: var(--space-2); }
 .av-timeline li.is-done .av-timeline__dot { border-color: var(--accent); background: var(--accent); animation: av-pop-in 0.5s var(--ease-spring) both; animation-delay: calc(0.2s + var(--i) * 0.28s); }
 .av-timeline li.is-done .av-timeline__dot::after { content: ""; display: block; width: 7px; height: 11px; margin: 2px auto 0; border: solid var(--on-accent); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
@@ -198,7 +198,7 @@
 }
 .av-giftcard:hover { transform: rotate(0); }
 .av-giftcard p { margin: 0; line-height: 28px; font-style: italic; white-space: pre-line; overflow-wrap: anywhere; }
-.av-giftcard__to { font-weight: 600; }
+.av-giftcard__to { font-weight: 500; }
 .av-giftcard__msg { color: #2b2620; }
 .av-giftcard:not(.is-written) .av-giftcard__msg { color: #6f665a; }
 .av-giftcard__from { text-align: right; }
@@ -218,7 +218,7 @@
 /* ---- sock finder --------------------------------------------------------------------------- */
 
 .av-quiz__progress { list-style: none; margin: 0 0 var(--space-6); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
-.av-quiz__progress li { display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 var(--space-3); border-radius: 999px; border: 1.5px solid var(--line-strong); font-weight: 600; font-size: var(--text-small); }
+.av-quiz__progress li { display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 var(--space-3); border-radius: 999px; border: 1.5px solid var(--line-strong); font-weight: 500; font-size: var(--text-small); }
 .av-quiz__progress li.is-now { border-color: var(--ink); background: var(--ink); color: var(--on-ink); }
 .av-quiz__progress li.is-done { border-color: var(--accent); background: var(--surface-2); animation: av-pop-in 0.4s var(--ease-spring); }
 .av-quiz__q { display: grid; gap: var(--space-5); animation: av-rise 0.5s var(--ease-out) both; }

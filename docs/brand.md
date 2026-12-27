@@ -1,9 +1,10 @@
 # AK&VEN brand and design system
 
-A sock shop, not a brochure. The page is white, the text is dark, there is one typeface, and the socks bring all the
-colour. Navy is the brand's dark (buttons, the top bar, the footer, the night at Dordoi) and gold belongs to the logo.
-There are no props: no paper, tape, stamps or handwriting. What makes the site ours is the shop itself: the wall of
-socks on the first screen, hung by colour as at the stall, and the real address, hours and people behind it.
+A quiet sock shop. One idea per screen, one pair where others show ten, a lot of empty space. The page is white, the
+large pictures lie on warm stone, the text is dark and never heavy (weights 400 to 600), there is one typeface, and the
+socks bring all the colour. Navy is the brand's dark (buttons, the top bar, the footer, the night at Dordoi) and gold belongs to the logo.
+There are no props: no paper, tape, stamps or handwriting. What makes the site ours is the shop itself: our
+own oimo pair on the first screen, and the real address, hours and people behind it.
 The living reference is the style-guide page of the frontend (`/styleguide` with `npm run dev`);
 screenshots are in [`docs/design/`](design/) and double as thesis figures.
 
@@ -67,8 +68,8 @@ Until real photographs exist, 3D renders stand in for them. Every sock is modell
 product on a table (`frontend/scripts/render3d`, with its own README). The pattern is wrapped around the model one
 stitch at a time, from the same drawing (`src/brand/sockDrawing.ts`) that the fitting room uses to put a sock on the
 leg: five cuts, forty-one patterns, and extras such as toes, a grip sole, brushed yarn, ears and pompoms. Every product
-has two pictures: the pair (or the open gift box) and a close-up, which shows when a card is hovered. The 196 socks also
-have a third one, hanging by the cuff, for the wall (`public/media/wall`). Picture addresses
+has two pictures: the pair (or the open gift box) and a close-up, which shows when a card is hovered. A few socks also
+have a third one, hanging by the cuff, for the finder, the family set and wholesale (`public/media/wall`). Picture addresses
 are data in the database, so photographs replace the renders one by one.
 
 ## The home page
@@ -77,14 +78,17 @@ Products first, then who is behind them and where (`src/styles/front.css`).
 
 | Section | What it shows |
 |---|---|
-| The first screen | The stall's wall: two rows of socks from the live catalogue, hanging from the header and sorted by colour. Each sock is a link to its product, and the line below names the one you point at. In stock only, taken in turn from men, women and kids, each design once, at most a third of them white, grey or black (`SockWall.tsx`). On a phone the wall slides under the finger. Below it the headline, two sentences and one button. The socks swing when the pointer brushes past them, and the wall can be hung again with only men's, women's or kids' socks |
-| Make up a sock | A search done by hand (`src/shop/make`, also on its own page `/make`). The visitor picks one of 20 patterns, two of 16 yarns and a height; the sock is knitted again in front of them, row by row, and the shop answers with the four closest socks in stock. The section takes a breath of the chosen colour. It is not an order form, and the text says that the shop does not knit to order. The colours are put on in WebGL over an undyed 3D render; without WebGL the drawn sock is shown |
-| Who are they for? | Four pictures: men, women, kids, gift sets, with nothing on them |
-| Bestsellers | Ranked by pairs in paid orders (`/api/catalog/bestsellers`). Until four socks have really sold, the section is called "New on the shelf" and shows the newest, so nothing is called a bestseller that is not one |
-| The more pairs | A slider fills a rail with socks while the price of every pair falls at the shop's own steps (`PairRail.tsx`) |
-| What families say | Three approved reviews; in demo mode a line says they are examples |
+| The first screen | One pair on warm stone, the shop's own Oimo crew, with one line under it and three ways in: women, men, kids. When a gift holiday is less than six weeks away, a small link says so |
+| Who are they for? | Four pictures, one pair each on the same ground: men, women, kids, gift sets |
+| Bestsellers | Four products, ranked by pairs in paid orders (`/api/catalog/bestsellers`). Until four socks have really sold, the section is called "New on the shelf" and shows the newest, so nothing is called a bestseller that is not one |
 | The family and the stall | Two sentences about the family; the container, whether it is open now, and the way there |
-| Shops and companies | Wholesale by the case, and gift boxes for teams |
+| What families say | One approved review; in demo mode a line says it is an example |
+| Three notes | Words only: the price for more pairs with the shop's own steps, the sock maker, wholesale and company gifts |
+
+**Make up a sock** (`/make`, code in `src/shop/make`) is a search done by hand. The visitor picks one of 20 patterns, two of
+16 yarns and a height; the sock is knitted again in front of them, row by row, and the shop answers with the four closest
+socks in stock. It is not an order form, and the text says that the shop does not knit to order. The colours are put on in
+WebGL over an undyed 3D render; without WebGL the drawn sock is shown.
 
 **Gift sets** (`/gifts`) gathers the ready-made boxes, the gift box builder, the holiday calendar and the collection
 box (tap socks in and watch the price step). **The fitting room** (`/fitting`) draws the shop's own socks on a leg with the
@@ -93,10 +97,10 @@ family's facts. The fitting room is also on the size guide and on every product 
 
 ## Motion
 
-Little, and only where it says something: the socks on the wall swing when you brush past them and settle again; a made-up sock is knitted from cuff to toe; a card shows its close-up; a
-picture flies into the bag when a sock is added; in the fitting room the sock is pulled up the leg; on the story page AK
-and VEN meet, a sock walks the route of a pair, and the Dordoi scene plays with the scroll; the gift box opens. Motion
-never fades text, so it keeps full contrast at every moment, and all of it stops for visitors who ask for less motion.
+Little, and only where it says something: a made-up sock is knitted from cuff to toe; a card shows its close-up; a
+picture flies into the bag when a sock is added; in the fitting room the sock is pulled up the leg; on the story page
+AK and VEN meet and the Dordoi scene plays with the scroll; the gift box opens. Motion never fades text, so it keeps
+full contrast at every moment, and all of it stops for visitors who ask for less motion.
 
 ## Regenerating assets (from `frontend/`)
 

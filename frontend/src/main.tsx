@@ -11,13 +11,7 @@ import "@fontsource/onest/cyrillic-ext-500.css";
 import "@fontsource/onest/latin-600.css";
 import "@fontsource/onest/cyrillic-600.css";
 import "@fontsource/onest/cyrillic-ext-600.css";
-import "@fontsource/onest/latin-700.css";
-import "@fontsource/onest/cyrillic-700.css";
-import "@fontsource/onest/cyrillic-ext-700.css";
 // Onest 800 for the big figures (prices, counts) that stay in the sans.
-import "@fontsource/onest/latin-800.css";
-import "@fontsource/onest/cyrillic-800.css";
-import "@fontsource/onest/cyrillic-ext-800.css";
 // Headings in Cormorant Garamond, a Garamond cut for display sizes: the serif of a family label, next to the Cinzel
 // capitals of the logo. Italic for the words a heading leans on.
 // Caveat, a handwriting face, for the notes the family writes on tags and cards at the stall.

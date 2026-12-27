@@ -1,5 +1,4 @@
 import { HORN_LINE } from "../../brand/Ornaments";
-import { HungSock } from "../../components/HungSock";
 import { Button } from "../../components/Button";
 import { useT } from "../../i18n/I18n";
 
@@ -14,8 +13,7 @@ const PATCHES: Array<[number, number, number, number, string]> = [
 
 /**
  * Korea and Kyrgyzstan: Korea wraps gifts in bojagi (cloth sewn from patches), Kyrgyzstan lays shyrdak (felt cut into
- * ram's horns). Between them the route a pair travels, about 4,400 km from the mills to the stall, which a sock flies
- * along as the section arrives; the patches settle in one by one and the horns are drawn. And one word in both
+ * ram's horns). Between them the route a pair travels, about 4,400 km from the mills to the stall; the patches settle in one by one and the horns are drawn. And one word in both
  * languages: 양말 and байпак both mean socks.
  */
 export function TwoCrafts({ story = false }: { story?: boolean }) {
@@ -41,7 +39,6 @@ export function TwoCrafts({ story = false }: { story?: boolean }) {
             <span className="av-crafts__city">{t("crafts.from")}</span>
             <div className="av-crafts__track">
               <svg viewBox="0 0 300 60" preserveAspectRatio="none"><path d="M4 52C80 4 220 4 296 52" /></svg>
-              <span className="av-crafts__flyer"><span><HungSock name="oimo-crew" /></span></span>
             </div>
             <span className="av-crafts__city">{t("crafts.to")}</span>
             <span className="av-crafts__km">{t("crafts.km")}</span>

@@ -418,15 +418,8 @@ try {
   await step("the home page opens on the socks; the shelves, the Dordoi scene, the gift sets with the collection box and calendar work; the fitting room and the stall notes have their own pages", async () => {
     await page.goto(`${BASE}/`);
     await page.getByRole("heading", { name: /Korean socks\s*for the whole family/ }).waitFor();
-    // the wall: many socks from the catalogue, each a link to its product
-    await page.locator(".av-wall__sock").first().waitFor();
-    assert.ok(await page.locator(".av-wall__sock").count() >= 12, "the wall has too few socks");
-    assert.match(await page.locator(".av-wall__sock").first().getAttribute("href"), /^\/products\/[a-z0-9-]+$/);
-    await page.getByRole("group", { name: "Whose socks hang on the wall" }).getByRole("button", { name: "Kids" }).click();
-    await page.waitForFunction(() => document.querySelectorAll(".av-wall__sock").length >= 12);
-    const pairs = page.getByRole("slider", { name: "pairs in the bag" });
-    await pairs.fill("30");
-    await page.locator(".av-rail__now").getByText("−5%", { exact: true }).waitFor();
+    await page.getByRole("heading", { level: 1, name: "Korean socks for the whole family." }).waitFor();
+    assert.equal(await page.locator(".av-front").getByRole("link", { name: "Women" }).getAttribute("href"), "/women");
     await page.getByRole("link", { name: /For her/ }).waitFor();
     await page.getByRole("heading", { name: /Bestsellers|New on the shelf/ }).waitFor();
     await page.getByRole("group", { name: "Show socks for" }).getByRole("button", { name: "Women" }).click();

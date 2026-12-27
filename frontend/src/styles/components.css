@@ -8,7 +8,7 @@
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
   min-height: 50px; padding: 0 var(--space-6);
   border: 1.5px solid transparent; border-radius: 999px;
-  font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1;
+  font-size: 1rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1;
   text-decoration: none; cursor: pointer; white-space: nowrap;
   transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
@@ -22,8 +22,8 @@
 .av-btn--lg { min-height: 56px; padding: 0 var(--space-6); font-size: 1.0625rem; }
 .av-btn--block { width: 100%; }
 
-.av-btn--primary { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --av-sweep: var(--accent); }
-.av-btn--primary:hover, .av-btn--primary:focus-visible { color: #14110d; border-color: var(--accent); }
+.av-btn--primary { background: var(--ink); color: var(--on-ink); border-color: var(--ink); --av-sweep: rgb(255 255 255 / 0.14); }
+.av-btn--primary:hover, .av-btn--primary:focus-visible { color: var(--on-ink); }
 .av-btn--secondary { background: transparent; color: var(--ink); border-color: var(--ink); --av-sweep: var(--ink); }
 .av-btn--secondary:hover, .av-btn--secondary:focus-visible { color: var(--on-ink); }
 .av-btn--accent { background: var(--accent); color: var(--on-accent); border-color: var(--accent); --av-sweep: var(--on-black); }
@@ -77,7 +77,7 @@
 }
 .av-chip:hover { border-color: var(--ink); }
 .av-chip[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
-.av-chip__count { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-micro); font-weight: 600; }
+.av-chip__count { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-micro); font-weight: 500; }
 .av-chip:disabled { opacity: 0.4; cursor: not-allowed; }
 
 /* ---------- Price ---------- */
@@ -128,7 +128,7 @@
 @media (hover: hover) { .av-card:hover .av-card__hover, .av-card:focus-visible .av-card__hover { clip-path: inset(0); } }
 .av-card__badge { position: absolute; top: var(--space-3); left: var(--space-3); }
 .av-card__meta { display: grid; gap: 2px; }
-.av-card__name { font-size: 1rem; font-weight: 600; line-height: 1.3; }
+.av-card__name { font-size: 1rem; font-weight: 500; line-height: 1.3; }
 .av-card--soldout .av-card__media img { opacity: 0.55; }
 .av-card--soldout .av-card__media img + img { display: none; }
 
@@ -165,7 +165,7 @@
 .av-langs button[aria-pressed="true"] { opacity: 1; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 /* In the admin sidebar the switch sits on a light surface: full-strength ink, and the chosen language in bold. */
 .av-admin__who .av-langs button { opacity: 1; color: var(--ink-2); }
-.av-admin__who .av-langs button[aria-pressed="true"] { color: var(--ink); font-weight: 700; }
+.av-admin__who .av-langs button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
 .av-mobile-nav__langs { padding-top: var(--space-5); display: grid; gap: var(--space-3); justify-items: start; }
 /* Light and dark, in the top bar next to the languages: a small icon button in the bar's own colour. */
 .av-ann__theme { display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; opacity: 0.8; transition: opacity var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), transform 0.4s var(--ease); }
@@ -183,11 +183,11 @@
 .av-header__bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; min-height: 72px; gap: var(--space-3); transition: min-height var(--dur) var(--ease); }
 .av-header__logo { color: var(--ink); justify-self: center; grid-column: 2; grid-row: 1; padding-inline: var(--space-4); --logo-amp: var(--accent); display: flex; }
 .av-header__logo svg { transition: height var(--dur) var(--ease); }
-.av-header__biz { display: none; margin-right: var(--space-3); font-size: 0.875rem; font-weight: 600; text-decoration: none; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; white-space: nowrap; transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease); }
+.av-header__biz { display: none; margin-right: var(--space-3); font-size: 0.875rem; font-weight: 500; text-decoration: none; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; white-space: nowrap; transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease); }
 .av-header__biz:hover, .av-header__biz[aria-current="page"] { border-color: var(--ink); }
 @media (min-width: 1180px) { .av-header__biz { display: inline-flex; } }
 .av-nav { display: none; gap: clamp(var(--space-3), 1.4vw, var(--space-5)); grid-column: 1; grid-row: 1; min-width: 0; overflow: hidden; }
-.av-nav a { position: relative; text-decoration: none; font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; padding: 26px 0; white-space: nowrap; }
+.av-nav a { position: relative; text-decoration: none; font-size: 0.9375rem; font-weight: 500; letter-spacing: -0.01em; padding: 26px 0; white-space: nowrap; }
 .av-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 18px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.35s var(--ease); }
 .av-nav a:hover::after, .av-nav a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
 .av-header__actions { display: flex; align-items: center; justify-content: flex-end; gap: 2px; grid-column: 3; grid-row: 1; }
@@ -208,7 +208,7 @@
 .av-drawer { position: fixed; inset: 108px 0 0; z-index: 49; display: grid; align-content: start; gap: var(--space-4); padding: var(--space-6) var(--gutter); background: var(--paper); overflow-y: auto; visibility: hidden; transform: translateY(-12px); transition: transform 0.35s var(--ease), visibility 0s 0.35s; }
 .av-drawer.is-open { visibility: visible; transform: none; transition: transform 0.35s var(--ease); }
 .av-drawer__links { display: grid; }
-.av-drawer__links a { font-family: var(--font-display); font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; text-decoration: none; padding: 10px 0; border-bottom: 1px solid var(--line); transform: translateX(-16px); transition: transform 0.5s var(--ease); transition-delay: calc(var(--i) * 40ms); }
+.av-drawer__links a { font-family: var(--font-display); font-size: 1.9rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; text-decoration: none; padding: 10px 0; border-bottom: 1px solid var(--line); transform: translateX(-16px); transition: transform 0.5s var(--ease); transition-delay: calc(var(--i) * 40ms); }
 .av-drawer.is-open .av-drawer__links a { transform: none; }
 .av-drawer__links a[aria-current="page"] { color: var(--accent-ink); }
 body.av-locked { overflow: hidden; }
@@ -365,7 +365,7 @@ body.av-locked { overflow: hidden; }
 .av-cartline__img .av-imgplaceholder span { display: none; }
 .av-cartline__img .av-imgplaceholder svg { height: 28px; width: auto; }
 .av-cartline__body { display: grid; gap: 4px; align-content: start; min-width: 0; }
-.av-cartline__name { font-size: 1.0625rem; font-weight: 600; line-height: 1.3; text-decoration: none; }
+.av-cartline__name { font-size: 1.0625rem; font-weight: 500; line-height: 1.3; text-decoration: none; }
 .av-cartline__qty { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; grid-column: 2; }
 .av-cartline__total { grid-column: 2; justify-self: end; }
 @media (min-width: 640px) {
@@ -406,7 +406,7 @@ body.av-locked { overflow: hidden; }
 .av-tiles4 { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 900px) { .av-tiles4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .av-tiles4 li { display: grid; gap: 2px; padding: var(--space-4); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); }
-.av-tiles4 strong { font-size: 1.875rem; font-weight: 700; letter-spacing: -0.02em; }
+.av-tiles4 strong { font-size: 1.875rem; font-weight: 600; letter-spacing: -0.02em; }
 .av-chart { position: relative; }
 .av-chart svg { width: 100%; height: auto; }
 .av-chart__axis { stroke: var(--line-strong); stroke-width: 1; }
@@ -427,7 +427,7 @@ body.av-locked { overflow: hidden; }
 .av-contact:hover .av-contact__icon svg { animation: av-wave 0.6s var(--ease); }
 @keyframes av-wave { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 60% { transform: rotate(10deg); } }
 .av-contact__text { display: grid; gap: 1px; min-width: 0; }
-.av-contact__text strong { font-size: 0.9375rem; font-weight: 600; }
+.av-contact__text strong { font-size: 0.9375rem; font-weight: 500; }
 .av-contact__text span { font-size: var(--text-small); color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .av-contact__go { color: var(--ink-3); transition: transform 0.35s var(--ease), color 0.35s var(--ease); }
 .av-contact:hover .av-contact__go { transform: translateX(4px); color: var(--c); }
@@ -468,7 +468,7 @@ body.av-locked { overflow: hidden; }
 /* A layer exactly the size of the photo (4:5), so the button sits at the photo's bottom edge on any card width. */
 .av-quick-layer { position: absolute; inset: 0 0 auto 0; aspect-ratio: 4 / 5; z-index: 2; pointer-events: none; }
 .av-quick { position: absolute; left: 12px; right: 12px; bottom: 12px; pointer-events: auto; padding: .7rem 1rem; border: 0; border-radius: 999px; cursor: pointer;
-  font: inherit; font-size: .9375rem; font-weight: 600;
+  font: inherit; font-size: .9375rem; font-weight: 500;
   color: var(--ink); background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: 0 10px 24px -14px rgba(15, 25, 48, .6);
   opacity: 0; transform: translateY(8px); transition: opacity .25s var(--ease), transform .25s var(--ease); }
 .av-card-wrap:hover .av-quick, .av-card-wrap:focus-within .av-quick { opacity: 1; transform: none; }
@@ -489,14 +489,14 @@ body.av-locked { overflow: hidden; }
 .av-qv__info { display: grid; gap: var(--space-4); align-content: start; padding-top: var(--space-5); }
 .av-qv__name { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); margin: 0; padding-right: 2.5rem; }
 .av-qv__desc { margin: 0; }
-.av-qv__more { font-weight: 600; text-align: center; }
+.av-qv__more { font-weight: 500; text-align: center; }
 
 /* Dashboard: the two parts, the shop and the price assistant. */
 .av-db__part { margin-top: var(--space-6); }
 .av-card__price { display: grid; gap: 1px; }
-.av-card__pair { font-size: var(--text-small); color: var(--success); font-weight: 600; }
+.av-card__pair { font-size: var(--text-small); color: var(--success); font-weight: 500; }
 .av-notify { display: grid; gap: var(--space-2); }
-.av-notify__note { margin: 0; color: var(--success); font-weight: 600; }
+.av-notify__note { margin: 0; color: var(--success); font-weight: 500; }
 .av-waitlist, .av-waitlist__people { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
 .av-waitlist__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .av-waitlist__people { gap: var(--space-1); margin-top: var(--space-2); padding-left: var(--space-4); border-left: 2px solid var(--line); }
@@ -538,10 +538,10 @@ body.av-locked { overflow: hidden; }
 .av-audit__diff li { overflow-wrap: anywhere; }
 .av-audit__key { color: var(--ink-3); margin-right: 6px; }
 .av-audit__diff del { color: var(--danger); text-decoration-thickness: 1px; }
-.av-audit__diff ins { color: var(--validated, #2f7a4b); text-decoration: none; font-weight: 600; }
+.av-audit__diff ins { color: var(--validated, #2f7a4b); text-decoration: none; font-weight: 500; }
 .av-custcell { display: flex; align-items: center; gap: var(--space-3); min-width: 14rem; }
 .av-custcell__avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none;
-  background: var(--surface-2); color: var(--accent-ink); font-weight: 700; }
+  background: var(--surface-2); color: var(--accent-ink); font-weight: 600; }
 .av-orderthumbs { display: flex; margin-bottom: 4px; }
 .av-orderthumbs__img { width: 34px; aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden; background: var(--surface-2); border: 2px solid var(--surface); margin-left: -8px; }
 .av-orderthumbs__img:first-child { margin-left: 0; }
@@ -561,7 +561,7 @@ body.av-locked { overflow: hidden; }
 .av-topcust { list-style: none; margin: 0; padding: 0; display: grid; }
 .av-topcust li { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto auto; align-items: center; gap: var(--space-3); padding: 10px 0; border-top: 1px solid var(--line); }
 .av-topcust li:first-child { border-top: 0; }
-.av-topcust__n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); font-weight: 700; color: var(--accent-ink); }
+.av-topcust__n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); font-weight: 600; color: var(--accent-ink); }
 .av-tiles4--soft li { background: var(--surface-2); }
 
 /* Pricing: three plain cards, live examples, a staircase you can see, and a save bar that says when something changed */
@@ -572,7 +572,7 @@ body.av-locked { overflow: hidden; }
 .av-pricing__money { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 1100px) { .av-pricing__money { grid-template-columns: 1fr 1fr 1.1fr; align-items: start; } }
 .av-pricing__cur { border: 1px solid var(--line); border-radius: var(--radius-md, 12px); padding: var(--space-4); margin: 0; display: grid; gap: var(--space-3); }
-.av-pricing__cur legend { font-weight: 700; padding: 0 6px; }
+.av-pricing__cur legend { font-weight: 600; padding: 0 6px; }
 .av-pricing__examples { display: grid; gap: var(--space-2); }
 .av-table--tight th, .av-table--tight td { padding: 6px 10px; }
 .av-savebar { position: sticky; bottom: var(--space-3); z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4);
@@ -635,7 +635,7 @@ body.av-locked { overflow: hidden; }
 @media (min-width: 1000px) { .av-odfacts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .av-odfacts .av-card-form { align-content: start; gap: var(--space-2); }
 .av-odfacts p { margin: 0; }
-.av-odfacts__big { font-size: 1.15rem; font-weight: 600; }
+.av-odfacts__big { font-size: 1.15rem; font-weight: 500; }
 .av-odtime { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
 .av-odtime li { display: grid; gap: 2px; padding-left: 22px; position: relative; color: var(--ink-3); }
 .av-odtime li::before { content: ""; position: absolute; left: 0; top: 5px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); }
@@ -652,7 +652,7 @@ body.av-locked { overflow: hidden; }
 .av-team__who { display: flex; gap: var(--space-3); align-items: center; }
 .av-team__edit { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); }
 .av-team__edit .av-field { min-width: 11rem; }
-.av-roles td { text-align: center; font-weight: 700; color: var(--validated, #2f7a4b); }
+.av-roles td { text-align: center; font-weight: 600; color: var(--validated, #2f7a4b); }
 .av-roles th[scope="row"] { font-weight: 500; }
 
 /* In the admin a wide table scrolls inside its frame; nothing around it may grow to the table's width (grid items and
