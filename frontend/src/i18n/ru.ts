@@ -766,7 +766,7 @@ const shop: Partial<Record<MessageKey, string>> = {
   "make.found": "Самые похожие у нас на полках",
   "knit.plain": "Однотонный", "knit.stripes": "Спортивные полосы", "knit.multistripe": "Цветные полосы", "knit.argyle": "Ромбы", "knit.checker": "Клетка", "knit.houndstooth": "Гусиная лапка", "knit.zigzag": "Зигзаг", "knit.dots": "Горошек", "knit.fairisle": "Зимний жаккард", "knit.oimo": "Корейский оимо", "knit.shyrdak": "Кыргызский шырдак", "knit.snow": "Снежинки", "knit.stars": "Звёзды", "knit.moons": "Луны", "knit.flowers": "Цветы", "knit.cherries": "Вишни", "knit.lemons": "Лимоны", "knit.leopard": "Леопард", "knit.camo": "Камуфляж", "knit.mountains": "Горы",
   "yarn.white": "Белый", "yarn.beige": "Бежевый", "yarn.pink": "Розовый", "yarn.red": "Красный", "yarn.burgundy": "Бордовый", "yarn.coral": "Коралловый", "yarn.mustard": "Горчичный", "yarn.olive": "Оливковый", "yarn.forest": "Тёмно-зелёный", "yarn.mint": "Мятный", "yarn.sky": "Голубой", "yarn.navy": "Тёмно-синий", "yarn.lilac": "Сиреневый", "yarn.plum": "Сливовый", "yarn.brown": "Коричневый", "yarn.charcoal": "Тёмно-серый",
-  "hero6.pic": "Носки с оймо, тёмно-синие с кирпичным",
+  "hero6.pic": "Семья из четырёх человек стоит в носках на войлочном ковре: папа, мама и двое детей",
   "notes.label": "Полезно знать",
   "notes.pairs": "Берите любые носки на кого угодно: {steps}. Дешевеет каждая пара в корзине.",
   "notes.make": "Выберите узор, два цвета и высоту, а мы найдём самые похожие носки на наших полках.",

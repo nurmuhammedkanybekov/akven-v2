@@ -781,7 +781,7 @@ const shop = {
   "make.found": "Closest on our shelf",
   "knit.plain": "Plain", "knit.stripes": "Sport stripes", "knit.multistripe": "Colour stripes", "knit.argyle": "Argyle", "knit.checker": "Checks", "knit.houndstooth": "Houndstooth", "knit.zigzag": "Zigzag", "knit.dots": "Dots", "knit.fairisle": "Winter jacquard", "knit.oimo": "Korean oimo", "knit.shyrdak": "Kyrgyz shyrdak", "knit.snow": "Snowflakes", "knit.stars": "Stars", "knit.moons": "Moons", "knit.flowers": "Flowers", "knit.cherries": "Cherries", "knit.lemons": "Lemons", "knit.leopard": "Leopard", "knit.camo": "Camouflage", "knit.mountains": "Mountains",
   "yarn.white": "White", "yarn.beige": "Beige", "yarn.pink": "Pink", "yarn.red": "Red", "yarn.burgundy": "Burgundy", "yarn.coral": "Coral", "yarn.mustard": "Mustard", "yarn.olive": "Olive", "yarn.forest": "Forest green", "yarn.mint": "Mint", "yarn.sky": "Sky blue", "yarn.navy": "Navy", "yarn.lilac": "Lilac", "yarn.plum": "Plum", "yarn.brown": "Brown", "yarn.charcoal": "Charcoal",
-  "hero6.pic": "The Oimo crew in navy and brick",
+  "hero6.pic": "A family of four standing in its socks on a felt carpet: dad, mum and two children",
   "notes.label": "Good to know",
   "notes.pairs": "Mix any socks, for anyone: {steps}. The price falls on every pair in the bag.",
   "notes.make": "Choose a pattern, two colours and a height, and we find the closest socks on our shelves.",

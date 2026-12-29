@@ -15,14 +15,21 @@ function Season() {
   );
 }
 
-/** The first screen: one pair, one line, and the way to the shelves. The pair is the shop's own oimo crew. */
+/**
+ * The first screen: a family standing in its Korean socks on a Kyrgyz shyrdak, with the headline and the three shelves
+ * on the floor in front of them. The picture is a 3D render (scripts/render3d/family.py); phones get their own framing.
+ */
 export function Hero() {
   const { t } = useT();
   return (
     <section className="av-front" aria-labelledby="hero-title">
-      <Link to="/products/oimo-crew" className="av-front__pic" aria-label={t("hero6.pic")}>
-        <img src="/media/scenes/hero.webp" alt="" width={1619} height={1164} decoding="async" {...{ fetchpriority: "high" }} />
-      </Link>
+      <picture>
+        <source media="(max-width: 767px)" srcSet="/media/scenes/family-phone.webp" width={1200} height={1740} />
+        <img
+          src="/media/scenes/family.webp" srcSet="/media/scenes/family-1440.webp 1440w, /media/scenes/family.webp 2560w" sizes="100vw"
+          alt={t("hero6.pic")} width={2560} height={1434} decoding="async" {...{ fetchpriority: "high" }}
+        />
+      </picture>
       <div className="av-container av-front__copy">
         <h1 id="hero-title">{t("hero6.title1")} {t("hero6.title2")}</h1>
         <div className="av-row">

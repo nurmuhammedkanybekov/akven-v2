@@ -142,7 +142,7 @@ def live(tpl, out):
 
 
 def scenes(jobs, tpl, out):
-    """The large picture on the home page (scenes.json), at its full size, cut close to the socks."""
+    """The large picture on the story page (scenes.json), at its full size, cut close to the socks."""
     global WIDTH
     by = {j["name"]: j["socks"][0] for j in jobs if not j["box"]}
     for sc in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "scenes.json"))):

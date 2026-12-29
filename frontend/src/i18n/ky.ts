@@ -766,7 +766,7 @@ const shop: Partial<Record<MessageKey, string>> = {
   "make.found": "Текчелерибиздеги эң окшоштору",
   "knit.plain": "Бир түстүү", "knit.stripes": "Спорттук сызыктар", "knit.multistripe": "Түстүү сызыктар", "knit.argyle": "Ромбдор", "knit.checker": "Чакмак", "knit.houndstooth": "Каз таман", "knit.zigzag": "Ийри-буйру", "knit.dots": "Чекиттер", "knit.fairisle": "Кышкы жаккард", "knit.oimo": "Корей оимосу", "knit.shyrdak": "Кыргыз шырдагы", "knit.snow": "Кар бүртүкчөлөрү", "knit.stars": "Жылдыздар", "knit.moons": "Айлар", "knit.flowers": "Гүлдөр", "knit.cherries": "Алчалар", "knit.lemons": "Лимондор", "knit.leopard": "Илбирс", "knit.camo": "Камуфляж", "knit.mountains": "Тоолор",
   "yarn.white": "Ак", "yarn.beige": "Саргыч ак", "yarn.pink": "Кызгылт", "yarn.red": "Кызыл", "yarn.burgundy": "Кочкул кызыл", "yarn.coral": "Коралл", "yarn.mustard": "Горчица", "yarn.olive": "Зайтун", "yarn.forest": "Кочкул жашыл", "yarn.mint": "Жалбыз", "yarn.sky": "Көгүлтүр", "yarn.navy": "Кочкул көк", "yarn.lilac": "Сирень", "yarn.plum": "Кара өрүк", "yarn.brown": "Күрөң", "yarn.charcoal": "Кочкул боз",
-  "hero6.pic": "Оймолуу байпак, кочкул көк жана кирпич түстө",
+  "hero6.pic": "Төрт кишилик үй-бүлө шырдактын үстүндө байпакчан турат: ата, апа жана эки бала",
   "notes.label": "Билип алыңыз",
   "notes.pairs": "Ар кимге каалаган байпакты аралаштырып алыңыз: {steps}. Себеттеги ар бир жуп арзандайт.",
   "notes.make": "Оймо, эки түс жана бийиктик тандаңыз, биз текчелерибизден эң окшош байпактарды табабыз.",

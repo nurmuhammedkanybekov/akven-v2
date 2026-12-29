@@ -3,8 +3,8 @@
 A quiet sock shop. One idea per screen, one pair where others show ten, a lot of empty space. The page is white, the
 large pictures lie on warm stone, the text is dark and never heavy (weights 400 to 600), there is one typeface, and the
 socks bring all the colour. Navy is the brand's dark (buttons, the top bar, the footer, the night at Dordoi) and gold belongs to the logo.
-There are no props: no paper, tape, stamps or handwriting. What makes the site ours is the shop itself: our
-own oimo pair on the first screen, and the real address, hours and people behind it.
+There are no props: no paper, tape, stamps or handwriting. What makes the site ours is the shop itself: a
+family in Korean socks on a Kyrgyz carpet on the first screen, and the real address, hours and people behind it.
 The living reference is the style-guide page of the frontend (`/styleguide` with `npm run dev`);
 screenshots are in [`docs/design/`](design/) and double as thesis figures.
 
@@ -78,7 +78,7 @@ Products first, then who is behind them and where (`src/styles/front.css`).
 
 | Section | What it shows |
 |---|---|
-| The first screen | One pair on warm stone, the shop's own Oimo crew, with one line under it and three ways in: women, men, kids. When a gift holiday is less than six weeks away, a small link says so |
+| The first screen | A family of four standing in its socks on a shyrdak, in window light: Korean socks in a Kyrgyz home. The clothes and the room are quiet, so the socks carry the colour. The headline and three ways in (women, men, kids) stand on the floor in front of them. The picture fills the screen and phones have their own framing. It is a 3D render (`scripts/render3d/family.py`): the socks follow the style of the catalogue, they are not photographs of products. When a gift holiday is less than six weeks away, a small link says so |
 | Who are they for? | Four pictures, one pair each on the same ground: men, women, kids, gift sets |
 | Bestsellers | Four products, ranked by pairs in paid orders (`/api/catalog/bestsellers`). Until four socks have really sold, the section is called "New on the shelf" and shows the newest, so nothing is called a bestseller that is not one |
 | The family and the stall | Two sentences about the family; the container, whether it is open now, and the way there |
