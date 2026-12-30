@@ -14,6 +14,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
+import java.util.UUID;
 import java.util.function.Supplier;
 
 /**
@@ -75,6 +76,7 @@ public class JwtService {
     public String generateToken(User user) {
         Instant now = Instant.now();
         return Jwts.builder()
+                .id(UUID.randomUUID().toString())   // two sign-ins in one second must not share a token, or signing out of one ends both
                 .subject(user.getEmail())
                 .claim("uid", user.getId().toString())
                 .claim("role", user.getRole().name())

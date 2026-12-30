@@ -107,7 +107,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/products/**", "/api/catalog/**", "/api/pricing", "/api/shop/info", "/api/version", "/api/sitemap.xml", "/api/shop/delivery-zones", "/api/sizes", "/api/sizes/find", "/media/uploads/**").permitAll()
                 // Registration and login must be reachable without a token; everything else
                 // under /api/auth/** (e.g. /api/auth/me) stays behind anyRequest().authenticated().
-                .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login", "/api/cart/quote", "/api/wholesale/requests").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login", "/api/auth/password/forgot", "/api/auth/password/reset", "/api/cart/quote", "/api/wholesale/requests").permitAll()
                 // Checkout without an account, and a guest's own order through its private link (the service checks the token).
                 .requestMatchers(HttpMethod.POST, "/api/orders", "/api/orders/find", "/api/orders/*/cancel").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/orders/*").permitAll()

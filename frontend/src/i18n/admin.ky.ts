@@ -504,6 +504,8 @@ export const adminKy: Record<keyof typeof adminEn, string> = {
   "a.action.VARIANT_CREATED": "Түс же өлчөм кошулду",
   "a.action.VARIANT_UPDATED": "Түс же өлчөм өзгөрдү",
   "a.action.VARIANT_PRICING_POLICY_UPDATED": "Нарк же арзандатуу чеги өзгөрдү",
+  "a.action.LOGIN_LOCKED": "Кирүү бөгөттөлдү: туура эмес сырсөз көп",
+  "a.action.PASSWORD_RESET_BY_EMAIL": "Жаңы сырсөз каттагы шилтеме менен коюлду",
   "a.action.ACCOUNT_CREATED": "Аккаунт түзүлдү",
   "a.action.ACCOUNT_UPDATED": "Аккаунт өзгөрдү",
   "a.action.ACCOUNT_PASSWORD_RESET": "Жаңы сырсөз коюлду",

@@ -46,6 +46,8 @@ const AdminCustomers = lazy(() => import("./admin/AdminCustomers").then((m) => (
 const ProductEditor = lazy(() => import("./admin/ProductEditor").then((m) => ({ default: m.ProductEditor })));
 const CheckoutPage = lazy(() => import("./pages/Checkout").then((m) => ({ default: m.CheckoutPage })));
 const OrderDetailPage = lazy(() => import("./pages/OrderDetail").then((m) => ({ default: m.OrderDetailPage })));
+const ForgotPasswordPage = lazy(() => import("./pages/ForgotPassword").then((m) => ({ default: m.ForgotPasswordPage })));
+const ResetPasswordPage = lazy(() => import("./pages/ResetPassword").then((m) => ({ default: m.ResetPasswordPage })));
 const FindOrderPage = lazy(() => import("./pages/FindOrder").then((m) => ({ default: m.FindOrderPage })));
 const AccountPage = lazy(() => import("./pages/Account").then((m) => ({ default: m.AccountPage })));
 const GiftPage = lazy(() => import("./pages/Gift").then((m) => ({ default: m.GiftPage })));
@@ -91,6 +93,8 @@ export default function App() {
               <Route path="wholesale" element={<WholesalePage />} />
               <Route path="login" element={<LoginPage />} />
               <Route path="register" element={<RegisterPage />} />
+              <Route path="forgot-password" element={<ForgotPasswordPage />} />
+              <Route path="reset-password" element={<ResetPasswordPage />} />
               <Route path="cart" element={<CartPage />} />
               <Route path="saved" element={<SavedPage />} />
               <Route path="gift" element={<GiftPage />} />

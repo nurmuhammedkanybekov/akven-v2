@@ -79,11 +79,16 @@ against a real PostgreSQL 16 with pgvector (`PostgresIntegrationTest`).
 ## Security
 
 - **Passwords** are stored as BCrypt hashes and limited to the 72 characters BCrypt reads. Five failed sign-ins for one
-  account from one address lock that pair for fifteen minutes.
+  account from one address lock that pair for fifteen minutes, and thirty over all accounts lock the address. An
+  attempt is counted before the password is checked, so guesses sent at the same moment cannot slip past the limit.
+  The most common passwords are refused. A lockout is written to the log and the audit log, never with the password.
+- **A forgotten password.** A customer gets a link by email that works once and for 30 minutes. Only its SHA-256 is
+  stored, the answer never tells whether an account exists, the team cannot read the link in the admin, and the new
+  password ends every session. Team accounts get no link: the super admin sets their passwords.
 - **Tokens.** Each installation signs its tokens with its own random 384-bit key, created on first start when
   `JWT_SECRET` is not set. A secret that is set must be at least 32 bytes.
 - **Sessions end when the account says so.** The role is read from the database on every request, and a token is
-  refused once its account is disabled or its password was reset.
+  refused once its account is disabled, its password was changed or its owner signed out (`revoked_token`).
 - **Roles.** `SUPER_ADMIN > ADMIN` is a Spring role hierarchy, so owner rules admit the super admin without being
   repeated. URL rules make the catalogue, the price quote, the shop information, wholesale requests and checkout public,
   restrict `/api/admin/**` to the team, and require sign-in for everything else; method security
@@ -95,7 +100,9 @@ against a real PostgreSQL 16 with pgvector (`PostgresIntegrationTest`).
 - **Untrusted input.** Every request body is validated. Free text is stored as plain text and rendered by React as
   text. The orders spreadsheet is protected against CSV injection. Pictures are accepted by their content, and SVG
   files are refused. The `next` parameter after sign-in accepts only a path inside the site.
-- **Rate limits** on sign-ups, chat messages, guest checkouts and wholesale requests, with bounded memory. The visitor's
+- **Rate limits** on sign-ups, password links, chat messages, checkouts (guests and accounts) and wholesale requests,
+  with bounded memory. The language model answers at most 500 chat messages a day for the whole shop, then the rules
+  do. nginx allows one address 30 API requests a second. The visitor's
   address is taken from `X-Forwarded-For` only behind the local proxy.
 - **Headers.** The web server sends a strict Content-Security-Policy, `nosniff`, `frame-ancestors 'none'` and a
   referrer policy, checked by the Docker smoke test in CI.

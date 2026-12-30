@@ -28,8 +28,11 @@ Errors always use one format, RFC 7807 problem details (`{"title", "status", "de
 | `GET /api/sitemap.xml` | The sitemap of the public pages and the socks on sale (public; served as `/sitemap.xml`) |
 | `POST /api/admin/variants/{id}/receive` | Goods arrived: adds pairs to the stock and takes them off "on the way" (STAFF, ADMIN) |
 | `GET /api/admin/variants/{id}/stock` | The variant's stock history, newest first (STAFF, ADMIN) |
-| `POST /api/auth/register` | Customer self-registration; a password of 8 to 72 characters (BCrypt reads no further, so a longer one is refused rather than cut); at most 30 new accounts an hour from one address (`429` with `Retry-After`) |
-| `POST /api/auth/login` | Issues a JWT for an existing account |
+| `POST /api/auth/register` | Customer self-registration; a password of 8 to 72 characters (BCrypt reads no further, so a longer one is refused rather than cut); the most common passwords are refused; at most 30 attempts an hour from one address (`429` with `Retry-After`) |
+| `POST /api/auth/login` | Issues a JWT for an existing account; five failed attempts for one account, or thirty over all accounts, from one address in 15 minutes answer `429` with `Retry-After` |
+| `POST /api/auth/logout` | Ends the token it is sent with, on the server (sign-in needed) |
+| `POST /api/auth/password/forgot` | `{email, lang}`: emails a customer a link to set a new password. Always `202`, whether or not the email has an account; five an hour from one address. `400` `RESET_NO_MAIL` when the shop has no mail server |
+| `POST /api/auth/password/reset` | `{token, password, lang}`: sets the password. The link works once and for 30 minutes, and every session of the account ends. `400` `RESET_LINK_BAD` for a used, expired, replaced or unknown link |
 | `GET /api/auth/me` | Current authenticated user (requires a bearer token) |
 | `GET /api/products` | Catalog: filters (category, section, cut, collection, search, size, color, price, in stock), pagination, sort (newest, name, price) |
 | `GET /api/products/facets` | Counts per category / section / cut for the current filters |

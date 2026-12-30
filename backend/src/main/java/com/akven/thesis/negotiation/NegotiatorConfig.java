@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.time.Clock;
 import java.time.Duration;
 
 /**
@@ -30,7 +31,7 @@ public class NegotiatorConfig {
     }
 
     @Bean
-    Negotiator negotiator(AiAssistant ai, AssistantSwitch assistantSwitch) {
-        return new SwitchingNegotiator(new RuleBasedNegotiator(), ai, assistantSwitch);
+    Negotiator negotiator(AiAssistant ai, AssistantSwitch assistantSwitch, @Value("${akven.llm.max-calls-per-day:500}") int maxCallsPerDay) {
+        return new SwitchingNegotiator(new RuleBasedNegotiator(), ai, assistantSwitch, new ModelBudget(maxCallsPerDay, Clock.systemUTC()));
     }
 }

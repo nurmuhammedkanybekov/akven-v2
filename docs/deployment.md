@@ -114,7 +114,10 @@ shop runs with `none`, and the demo with the simulated wallet.
 - [ ] A long random `DB_PASSWORD`, set before the first start; leave `JWT_SECRET` unset (the shop makes its own key)
       or set 48 random bytes.
 - [ ] Nightly backups, copied off the server, and one test restore.
-- [ ] Automatic OS updates; `docker compose pull && docker compose up -d --build` now and then for fresh base images.
+- [ ] `MAIL_HOST` set and tested: without it customers cannot reset a forgotten password by themselves.
+- [ ] Automatic OS updates; `docker compose pull && docker compose build --pull && docker compose up -d` now and then
+      for fresh base images.
+- [ ] `docker compose logs backend | grep SUSPICIOUS` now and then: lockouts and sign-ins after many failures.
 
 What the shop does on its own: BCrypt passwords; login tokens refused after a password change or when the account is
 switched off; sign-in lockout and sign-up, chat, guest checkout and wholesale limits per visitor; security headers;

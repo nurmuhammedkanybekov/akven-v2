@@ -3,4 +3,5 @@ Disallow: /admin
 Disallow: /checkout
 Disallow: /orders
 Disallow: /cart
+Disallow: /reset-password
 Disallow: /styleguide

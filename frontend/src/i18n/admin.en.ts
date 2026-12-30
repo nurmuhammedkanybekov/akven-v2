@@ -523,6 +523,8 @@ export const adminEn = {
   "a.action.VARIANT_CREATED": "Colour or size added",
   "a.action.VARIANT_UPDATED": "Colour or size changed",
   "a.action.VARIANT_PRICING_POLICY_UPDATED": "Cost or discount limit changed",
+  "a.action.LOGIN_LOCKED": "Sign-in locked: too many wrong passwords",
+  "a.action.PASSWORD_RESET_BY_EMAIL": "New password set through an email link",
   "a.action.ACCOUNT_CREATED": "Account created",
   "a.action.ACCOUNT_UPDATED": "Account changed",
   "a.action.ACCOUNT_PASSWORD_RESET": "New password set",

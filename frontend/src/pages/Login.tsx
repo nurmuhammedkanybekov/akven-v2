@@ -47,6 +47,7 @@ export function LoginPage() {
         {error && <Alert tone="danger">{error}</Alert>}
         <Input label={t("auth.email")} type="email" autoComplete="username" value={email} error={fieldErrors.email} onChange={(e) => setEmail(e.target.value)} required />
         <Input label={t("auth.password")} type="password" autoComplete="current-password" value={password} error={fieldErrors.password} onChange={(e) => setPassword(e.target.value)} required />
+        <p className="av-auth__switch av-small"><Link to="/forgot-password">{t("forgot.link")}</Link></p>
         <Button type="submit" size="lg" block loading={busy}>{t("auth.signin")}</Button>
         <p className="av-auth__switch">{t("auth.new")} <Link to={`/register${next ? `?next=${encodeURIComponent(next)}` : ""}`}>{t("auth.create")}</Link></p>
         <p className="av-auth__switch av-small">{t("find.fromLogin")} <Link to="/orders/find">{t("find.title")}</Link></p>

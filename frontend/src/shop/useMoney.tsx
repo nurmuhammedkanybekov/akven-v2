@@ -72,7 +72,7 @@ export function CurrencySwitch({ className }: { className?: string }) {
   return (
     <div className={`av-langs ${className ?? ""}`} role="group" aria-label={t("cur.label")}>
       <button type="button" aria-pressed={currency === "USD"} aria-label={t("cur.usd")} onClick={() => choose("USD")}>$</button>
-      <button type="button" aria-pressed={currency === "KGS"} aria-label={t("cur.kgs")} onClick={() => choose("KGS")}>{t("cur.somShort")}</button>
+      <button type="button" aria-pressed={currency === "KGS"} aria-label={`${t("cur.somShort")}, ${t("cur.kgs")}`} onClick={() => choose("KGS")}>{t("cur.somShort")}</button>
       <button type="button" aria-pressed={currency === "RUB"} aria-label={t("cur.rub")} onClick={() => choose("RUB")}>₽</button>
     </div>
   );

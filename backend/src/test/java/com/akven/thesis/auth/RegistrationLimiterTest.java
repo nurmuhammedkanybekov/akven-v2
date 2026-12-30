@@ -10,10 +10,9 @@ class RegistrationLimiterTest {
     @Test
     void stopsOneAddressAfterTheLimitAndLeavesOthersAlone() {
         RegistrationLimiter limiter = new RegistrationLimiter(2);
-        limiter.recordRegistration("10.0.0.1");
-        assertThat(limiter.secondsUntilAllowed("10.0.0.1")).isZero();
-        limiter.recordRegistration("10.0.0.1");
-        assertThat(limiter.secondsUntilAllowed("10.0.0.1")).isBetween(1L, 3600L);
-        assertThat(limiter.secondsUntilAllowed("10.0.0.2")).isZero();
+        assertThat(limiter.take("10.0.0.1")).isZero();
+        assertThat(limiter.take("10.0.0.1")).isZero();
+        assertThat(limiter.take("10.0.0.1")).isBetween(1L, 3600L);
+        assertThat(limiter.take("10.0.0.2")).isZero();
     }
 }

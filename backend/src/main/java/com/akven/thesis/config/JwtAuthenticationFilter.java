@@ -37,16 +37,18 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
     private final UserRepository users;
+    private final SignedOut signedOut;
 
-    public JwtAuthenticationFilter(JwtService jwtService, UserRepository users) {
+    public JwtAuthenticationFilter(JwtService jwtService, UserRepository users, SignedOut signedOut) {
+        this.signedOut = signedOut;
         this.jwtService = jwtService;
         this.users = users;
     }
 
     /**
      * The token proves who signed in; the account decides what they may do now. So the role comes from the database,
-     * and a token is refused once its account is disabled or its password was reset after the token was issued. One
-     * indexed lookup per request is the price of being able to end a session.
+     * and a token is refused once its account is disabled, its password was reset after the token was issued, or its
+     * owner signed out. Two indexed lookups per request are the price of being able to end a session.
      */
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
@@ -54,10 +56,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String header = request.getHeader("Authorization");
         if (StringUtils.hasText(header) && header.startsWith(BEARER_PREFIX)) {
             try {
-                Claims claims = jwtService.parseClaims(header.substring(BEARER_PREFIX.length()));
+                String token = header.substring(BEARER_PREFIX.length());
+                Claims claims = jwtService.parseClaims(token);
                 users.findByEmail(claims.getSubject())
                         .filter(User::isActive)
                         .filter(u -> issuedAfterLastChange(claims, u))
+                        .filter(u -> !signedOut.contains(token))
                         .ifPresentOrElse(user -> SecurityContextHolder.getContext().setAuthentication(
                                 new UsernamePasswordAuthenticationToken(user.getEmail(), null,
                                         List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole())))),

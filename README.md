@@ -182,7 +182,7 @@ flowchart LR
 |---|---|
 | Client | React 18, TypeScript, Vite. One installable PWA for customers and the team, with role-based routes. About 2,000 texts per language (English, Russian, Kyrgyz) with typed keys |
 | API | Spring Boot 3.5, Java 17, 115 endpoints in 21 feature packages. JWT with four roles, method-level security, one error format (RFC 7807), OpenAPI at `/swagger-ui/index.html` in demo mode |
-| Data | PostgreSQL 16. 26 schema migrations and 20 demo-data migrations (Flyway). Check constraints enforce the rules that must never break |
+| Data | PostgreSQL 16. 27 schema migrations and 20 demo-data migrations (Flyway). Check constraints enforce the rules that must never break |
 | Assistant | A `Negotiator` interface with a rule-based implementation and a language-model implementation over any OpenAI-compatible API (Gemini by default), with fallback to the rules |
 | Delivery | Docker Compose (database, backend, nginx). CI on GitHub Actions and on the ELTE GitLab |
 
@@ -201,9 +201,9 @@ Key design decisions (explained in [`docs/architecture.md`](docs/architecture.md
 
 | Check | Command | Result |
 |---|---|---|
-| Backend | `cd backend && mvn verify` | 285 tests (11 of them on real PostgreSQL), **96% line coverage**; the build fails below 80% |
+| Backend | `cd backend && mvn verify` | 300 tests (11 of them on real PostgreSQL), **96% line coverage**; the build fails below 80% |
 | Backend on PostgreSQL | see [`docs/development.md`](docs/development.md) | Migrations, constraints, and the last-pair and double-payment races over real HTTP |
-| Frontend | `cd frontend && npm test && npm run build` | 217 tests, including translation completeness and WCAG AA colour contrast |
+| Frontend | `cd frontend && npm test && npm run build` | 227 tests, including translation completeness and WCAG AA colour contrast |
 | End-to-end | `cd frontend && npm run e2e` | 29 steps in a real browser: the work of the owner, staff, customers (with and without an account) and the super admin, in three languages, with accessibility checks on every page |
 | Other browsers | `cd frontend && npm run e2e:browsers` (in CI) | The customer journey in WebKit (Safari) and Firefox, on a phone and a laptop |
 
@@ -213,8 +213,9 @@ The tests show, among other things, that:
 - the assistant cannot state its own price in English, Russian or Kyrgyz;
 - prices or delivery fees sent by the browser are ignored;
 - an unpaid reservation expires and returns its stock;
-- five wrong passwords lock sign-in for fifteen minutes, and sign-ups, chat messages and wholesale requests are
-  rate-limited;
+- five wrong passwords lock sign-in for fifteen minutes, also when they arrive at the same moment, and sign-ups,
+  password links, checkouts, chat messages and wholesale requests are rate-limited;
+- a password reset link works once, for 30 minutes, and signs the account out everywhere;
 - database constraints reject invalid rows even if the application is bypassed.
 
 ## Documentation

@@ -1,6 +1,8 @@
 package com.akven.thesis.auth;
 
 import com.akven.thesis.config.JwtService;
+import com.akven.thesis.config.SignedOut;
+import com.akven.thesis.user.PasswordRules;
 import com.akven.thesis.user.Role;
 import com.akven.thesis.user.User;
 import com.akven.thesis.user.UserRepository;
@@ -39,10 +41,19 @@ public class AuthController {
     private final JwtService jwtService;
     private final LoginAttemptService loginAttempts;
     private final RegistrationLimiter registrations;
+    private final AddressLimits addresses;
+    private final LoginLog loginLog;
+    private final PasswordResetService resets;
+    private final SignedOut signedOut;
 
     public AuthController(UserRepository userRepository, PasswordEncoder passwordEncoder,
                            AuthenticationManager authenticationManager, JwtService jwtService,
-                           LoginAttemptService loginAttempts, RegistrationLimiter registrations) {
+                           LoginAttemptService loginAttempts, RegistrationLimiter registrations,
+                           AddressLimits addresses, LoginLog loginLog, PasswordResetService resets, SignedOut signedOut) {
+        this.signedOut = signedOut;
+        this.addresses = addresses;
+        this.loginLog = loginLog;
+        this.resets = resets;
         this.loginAttempts = loginAttempts;
         this.registrations = registrations;
         this.userRepository = userRepository;
@@ -54,18 +65,17 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request,
                                                  HttpServletRequest http) {
-        long retryAfter = registrations.secondsUntilAllowed(http.getRemoteAddr());
+        long retryAfter = registrations.take(http.getRemoteAddr());
         if (retryAfter > 0) {
-            return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
-                    .header("Retry-After", String.valueOf(retryAfter)).build();
+            return tooMany(retryAfter);
         }
         String email = request.email().trim().toLowerCase();
         if (userRepository.findByEmail(email).isPresent()) {
             return ResponseEntity.status(HttpStatus.CONFLICT).build();
         }
+        PasswordRules.check(request.password(), email);
         User user = new User(email, passwordEncoder.encode(request.password()), Role.CUSTOMER);
         userRepository.save(user);
-        registrations.recordRegistration(http.getRemoteAddr());
         String token = jwtService.generateToken(user);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new AuthResponse(token, user.getEmail(), user.getRole().name()));
@@ -76,10 +86,15 @@ public class AuthController {
                                               HttpServletRequest http) {
         String email = request.email().trim().toLowerCase();
         String attemptKey = LoginAttemptService.key(http.getRemoteAddr(), email);
-        long retryAfter = loginAttempts.secondsUntilAllowed(attemptKey);
+        String address = http.getRemoteAddr();
+        // Two limits: this account from this address, and all accounts together from this address (one common password
+        // tried on a list of emails). Both are counted before the password is checked; see LoginAttemptService.take.
+        long retryAfter = addresses.login().take(address);
+        if (retryAfter > 0) return tooMany(retryAfter);
+        retryAfter = loginAttempts.take(attemptKey);
         if (retryAfter > 0) {
-            return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
-                    .header("Retry-After", String.valueOf(retryAfter)).build();
+            addresses.login().giveBack(address);
+            return tooMany(retryAfter);
         }
         try {
             Authentication auth = authenticationManager.authenticate(
@@ -88,12 +103,51 @@ public class AuthController {
             // so auth.getName() is the canonical (lowercased) email UserDetailsServiceImpl used.
             User user = userRepository.findByEmail(auth.getName()).orElseThrow();
             String token = jwtService.generateToken(user);
+            loginLog.succeeded(user, address, loginAttempts.counted(attemptKey) - 1);
             loginAttempts.recordSuccess(attemptKey);
+            addresses.login().giveBack(address);
             return ResponseEntity.ok(new AuthResponse(token, user.getEmail(), user.getRole().name()));
         } catch (BadCredentialsException e) {
-            loginAttempts.recordFailure(attemptKey);
+            loginLog.failed(email, address);
+            if (loginAttempts.counted(attemptKey) == loginAttempts.max()) loginLog.locked(email, address);
+            if (addresses.login().counted(address) == addresses.login().max()) loginLog.addressLocked(address);
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
+    }
+
+    /** Sends a reset link when the email has a customer account. Always the same answer, whether or not it has one. */
+    @PostMapping("/password/forgot")
+    public ResponseEntity<Void> forgot(@Valid @RequestBody ForgotRequest request, HttpServletRequest http) {
+        resets.requireMail();
+        long retryAfter = addresses.resetRequests().take(http.getRemoteAddr());
+        if (retryAfter > 0) return tooMany(retryAfter);
+        // Per email too, so many addresses together cannot fill one person's mailbox. Refused in silence: a 429 here
+        // could be told apart from the usual answer.
+        String email = request.email().strip().toLowerCase();
+        if (addresses.resetEmails().take(email) == 0) resets.request(email, request.lang());
+        return ResponseEntity.accepted().build();
+    }
+
+    /** Sets a new password with the link's token. The link works once; every open session of the account ends. */
+    @PostMapping("/password/reset")
+    public ResponseEntity<Void> reset(@Valid @RequestBody ResetRequest request, HttpServletRequest http) {
+        String address = http.getRemoteAddr();
+        long retryAfter = addresses.resets().take(address);
+        if (retryAfter > 0) return tooMany(retryAfter);
+        String email = resets.reset(request.token(), request.password(), request.lang());
+        loginAttempts.recordSuccess(LoginAttemptService.key(address, email));   // the old password's failures no longer count
+        return ResponseEntity.noContent().build();
+    }
+
+    /** Ends this token on the server, so a copy of it is worth nothing after signing out. */
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(@RequestHeader("Authorization") String header) {
+        signedOut.add(header.substring("Bearer ".length()));
+        return ResponseEntity.noContent().build();
+    }
+
+    private static <T> ResponseEntity<T> tooMany(long retryAfter) {
+        return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS).header("Retry-After", String.valueOf(retryAfter)).build();
     }
 
     /** Lets the frontend re-establish "who's logged in" from a stored token without re-authenticating. */
@@ -110,6 +164,8 @@ public class AuthController {
      */
     public record RegisterRequest(@Email @NotBlank @Size(max = 254) String email, @NotBlank @Size(min = 8, max = 72) String password) {}
     public record LoginRequest(@Email @NotBlank @Size(max = 254) String email, @NotBlank @Size(max = 200) String password) {}
+    public record ForgotRequest(@Email @NotBlank @Size(max = 254) String email, @Size(max = 2) String lang) {}
+    public record ResetRequest(@NotBlank @Size(max = 100) String token, @NotBlank @Size(min = 8, max = 72) String password, @Size(max = 2) String lang) {}
     public record AuthResponse(String token, String email, String role) {}
     public record MeResponse(String email, String role) {}
 }

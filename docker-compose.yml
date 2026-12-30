@@ -46,6 +46,7 @@ services:
       NEGOTIATION_PROVIDER: ${NEGOTIATION_PROVIDER:-rule}
       LLM_API_KEY: ${LLM_API_KEY:-}
       LLM_MODEL: ${LLM_MODEL:-gemini-3.5-flash-lite}
+      LLM_MAX_CALLS_PER_DAY: ${LLM_MAX_CALLS_PER_DAY:-500}
       LLM_BASE_URL: ${LLM_BASE_URL:-https://generativelanguage.googleapis.com/v1beta/openai}
       # Real contacts and the super admin come from an ignored .env file next to this one (see .env.example).
       SHOP_CONTACTS: ${SHOP_CONTACTS:-}

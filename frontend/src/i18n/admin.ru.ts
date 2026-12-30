@@ -504,6 +504,8 @@ export const adminRu: Record<keyof typeof adminEn, string> = {
   "a.action.VARIANT_CREATED": "Цвет или размер добавлен",
   "a.action.VARIANT_UPDATED": "Цвет или размер изменён",
   "a.action.VARIANT_PRICING_POLICY_UPDATED": "Себестоимость или предел скидки изменены",
+  "a.action.LOGIN_LOCKED": "Вход заблокирован: много неверных паролей",
+  "a.action.PASSWORD_RESET_BY_EMAIL": "Новый пароль задан по ссылке из письма",
   "a.action.ACCOUNT_CREATED": "Аккаунт создан",
   "a.action.ACCOUNT_UPDATED": "Аккаунт изменён",
   "a.action.ACCOUNT_PASSWORD_RESET": "Задан новый пароль",

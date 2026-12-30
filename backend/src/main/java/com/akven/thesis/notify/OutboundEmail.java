@@ -22,6 +22,7 @@ public class OutboundEmail {
 
     /** After this many refusals the sender gives up and the email shows as failed in the admin. */
     static final int MAX_ATTEMPTS = 5;
+    static final String SECRET_TEXT = "(A password reset link. Only the person it was sent to can read it.)";
 
     @Id
     @GeneratedValue
@@ -83,19 +84,31 @@ public class OutboundEmail {
         attempts++;
         sentAt = Instant.now();
         lastError = null;
+        eraseSecret();
     }
 
     /** A refusal: try again later (1, 2, 4, 8 minutes), and give up after {@link #MAX_ATTEMPTS}. */
     void refused(String error) {
         attempts++;
         lastError = error == null ? "Unknown error" : error.length() > 300 ? error.substring(0, 300) : error;
-        if (attempts >= MAX_ATTEMPTS) status = EmailStatus.FAILED;
+        if (attempts >= MAX_ATTEMPTS) { status = EmailStatus.FAILED; eraseSecret(); }
         else nextAttemptAt = Instant.now().plus(Duration.ofMinutes(1L << (attempts - 1)));
     }
 
     void keptUnsent() {
         status = EmailStatus.NOT_SENT;
         lastError = "No mail server is set up (MAIL_HOST), so the email was kept here and not sent.";
+        eraseSecret();
+    }
+
+    /** A reset link opens an account, so its text does not outlive the sending. */
+    private void eraseSecret() {
+        if (kind == EmailKind.PASSWORD_RESET) body = SECRET_TEXT;
+    }
+
+    /** The text as the shop team may read it. */
+    String bodyForTeam() {
+        return kind == EmailKind.PASSWORD_RESET ? SECRET_TEXT : body;
     }
 
     /** Back in the queue, after the mail server was fixed or set up. */

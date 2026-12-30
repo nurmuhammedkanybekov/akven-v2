@@ -26,6 +26,13 @@ export const login = (email: string, password: string) =>
 export const register = (email: string, password: string) =>
   api<AuthResponse>("/api/auth/register", { method: "POST", body: { email, password } });
 
+/** Emails a link to set a new password; the same answer whether or not the email has an account. */
+export const askForReset = (email: string, lang: string) => api<void>("/api/auth/password/forgot", { method: "POST", body: { email, lang } });
+export const setNewPassword = (token: string, password: string, lang: string) =>
+  api<void>("/api/auth/password/reset", { method: "POST", body: { token, password, lang } });
+/** Ends the current login token on the server. Call it before the token is forgotten here. */
+export const logout = () => api<void>("/api/auth/logout", { method: "POST" });
+
 // ---- cart and orders ----
 export const quoteCart = (items: CartLineRequest[], signal?: AbortSignal) =>
   api<Quote>("/api/cart/quote", { method: "POST", body: { items }, signal });

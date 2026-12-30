@@ -61,6 +61,7 @@ installation makes on its first start and keeps in its database; a key written i
 | `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` | empty, 587 | The SMTP server for emails to customers (STARTTLS). Empty host: nothing is sent, every email is kept in Admin > Emails to customers |
 | `MAIL_FROM`, `MAIL_FROM_NAME` | `akven.socks@gmail.com`, `AK&VEN` | Who the emails come from; replies go there too |
 | `PUBLIC_URL` | `http://localhost:8081` | The shop's own address, for the order links in emails |
+| `LLM_MAX_CALLS_PER_DAY` | 500 | How many chat messages a day the language model answers for the whole shop; after that the rules answer |
 | `MAIL_KEEP_DAYS` | 90 | Emails hold names and addresses, so they are deleted after this many days |
 | `AKVEN_DEMO_EXPOSE_PROPOSAL` | `false` | When `true`, the chat also shows the assistant's raw proposal next to the validated discount (for demonstrations) |
 
@@ -90,9 +91,9 @@ sends a strict Content-Security-Policy (only this site's own scripts, styles, im
 
 | What | Command | Notes |
 |---|---|---|
-| Backend, in-memory database | `cd backend && mvn verify` | 285 tests: 274 against H2 (no Postgres needed) and 11 PostgreSQL ones that are skipped there, plus a coverage check that fails the build below 80% line coverage. Report: `backend/target/site/jacoco/index.html` |
+| Backend, in-memory database | `cd backend && mvn verify` | 300 tests: 289 against H2 (no Postgres needed) and 11 PostgreSQL ones that are skipped there, plus a coverage check that fails the build below 80% line coverage. Report: `backend/target/site/jacoco/index.html` |
 | Backend, real PostgreSQL | `AKVEN_PG_URL=jdbc:postgresql://localhost:5432/akven_it mvn test -Dtest=PostgresIntegrationTest` | Needs an **empty** database. Checks Flyway, schema validation, database constraints, and the last-pair and double-click races over real HTTP |
-| Frontend | `cd frontend && npx tsc --noEmit && npm test && npm run build` | Type check, 217 component and logic tests (including contrast and translation checks), production build |
+| Frontend | `cd frontend && npx tsc --noEmit && npm test && npm run build` | Type check, 227 component and logic tests (including contrast and translation checks), production build |
 | Whole system in a browser | `cd frontend && npm run e2e` | Needs the backend running on a fresh demo database. Walks the owner's, the staff's and the customer's journeys in a real browser, switches the site to Russian and Kyrgyz, and runs accessibility rules on every public page and owner screen |
 
 Current backend line coverage is 96.1% overall (JaCoCo, measured on 10 November 2026).

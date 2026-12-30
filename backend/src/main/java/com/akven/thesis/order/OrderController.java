@@ -50,7 +50,8 @@ public class OrderController {
             throw new BusinessRuleException("Missing or invalid Idempotency-Key header.");
         }
         String customer = user(auth);
-        if (customer == null) limiter.checkout(http.getRemoteAddr());
+        // A reservation holds socks for free, so an account is limited too, or one could empty the shelf order by order.
+        limiter.checkout(customer == null ? http.getRemoteAddr() : "account:" + customer);
         OrderService.CheckoutResult result = service.checkout(customer, key, body);
         return ResponseEntity.status(result.replayed() ? HttpStatus.OK : HttpStatus.CREATED).body(result.order());
     }

@@ -97,7 +97,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
   return (
     <div className={`av-langs ${className ?? ""}`} role="group" aria-label={t("lang.label")}>
       {LANGS.map((l) => (
-        <button key={l.code} type="button" lang={l.code} aria-pressed={lang === l.code} aria-label={l.name} onClick={() => setLang(l.code)}>
+        <button key={l.code} type="button" lang={l.code} aria-pressed={lang === l.code} aria-label={`${l.short}, ${l.name}`} onClick={() => setLang(l.code)}>
           {l.short}
         </button>
       ))}

@@ -20,12 +20,11 @@ public class RegistrationLimiter {
         this.window = new LoginAttemptService(maxPerHour, Duration.ofHours(1), Clock.systemUTC());
     }
 
-    /** Seconds until this address may create another account, or 0 when it may now. */
-    public long secondsUntilAllowed(String clientAddress) {
-        return window.secondsUntilAllowed(clientAddress);
-    }
-
-    public void recordRegistration(String clientAddress) {
-        window.recordFailure(clientAddress);
+    /**
+     * Counts one attempt and returns 0, or refuses and returns the seconds to wait. Every attempt counts, also one for an
+     * email that is taken: otherwise the form would tell a script, without limit, who has an account.
+     */
+    public long take(String clientAddress) {
+        return window.take(clientAddress);
     }
 }

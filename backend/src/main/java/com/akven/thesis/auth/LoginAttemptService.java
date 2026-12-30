@@ -69,6 +69,52 @@ public class LoginAttemptService {
         }
     }
 
+    /**
+     * Takes one attempt before the password is checked, and returns 0, or refuses and returns the seconds to wait.
+     * Counting first matters: with "check, then count the failure", a hundred requests sent at the same moment would
+     * all be checked before the first failure was counted.
+     */
+    public long take(String key) {
+        if (failures.size() > SWEEP_AT) {
+            for (String k : failures.keySet()) prune(k);
+        }
+        long[] wait = {0};
+        failures.compute(key, (k, seen) -> {
+            Deque<Instant> recent = seen == null ? new ArrayDeque<>() : seen;
+            synchronized (recent) {
+                Instant now = clock.instant();
+                while (!recent.isEmpty() && recent.peekFirst().isBefore(now.minus(window))) recent.pollFirst();
+                if (recent.size() >= maxFailures) wait[0] = Math.max(1, Duration.between(now, recent.peekFirst().plus(window)).toSeconds());
+                else recent.addLast(now);
+            }
+            return recent;
+        });
+        return wait[0];
+    }
+
+    /** Gives one taken attempt back: it was not a failure. */
+    public void giveBack(String key) {
+        failures.computeIfPresent(key, (k, recent) -> {
+            synchronized (recent) {
+                recent.pollLast();
+                return recent.isEmpty() ? null : recent;
+            }
+        });
+    }
+
+    /** How many attempts are counted against this key now. */
+    public int counted(String key) {
+        Deque<Instant> recent = prune(key);
+        if (recent == null) return 0;
+        synchronized (recent) {
+            return recent.size();
+        }
+    }
+
+    int max() {
+        return maxFailures;
+    }
+
     int remembered() {
         return failures.size();
     }

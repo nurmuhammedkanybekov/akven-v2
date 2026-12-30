@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 import { setAccessToken, setUnauthorizedHandler } from "../api/client";
-import { login as loginRequest, register as registerRequest } from "../api/endpoints";
+import { login as loginRequest, logout, register as registerRequest } from "../api/endpoints";
 import type { Role } from "../api/types";
 
 interface Session { token: string; email: string; role: Role }
@@ -42,9 +42,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return restored;
   });
 
-  const signOut = useCallback(() => { setAccessToken(null); store(null); setSession(null); }, []);
+  const forget = useCallback(() => { setAccessToken(null); store(null); setSession(null); }, []);
+  // The request takes the token along before it is forgotten here. Offline, it still ends in this browser.
+  const signOut = useCallback(() => { if (readStored()) logout().catch(() => {}); forget(); }, [forget]);
   // An expired or revoked token (401) signs the visitor out everywhere at once.
-  setUnauthorizedHandler(signOut);
+  setUnauthorizedHandler(forget);
 
   const start = useCallback((r: { token: string; email: string; role: Session["role"] }) => {
     const next = { token: r.token, email: r.email, role: r.role };

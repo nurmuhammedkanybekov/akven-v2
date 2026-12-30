@@ -12,6 +12,10 @@ public enum EmailKind {
     ORDER_LINK,
     /** A wholesale request that gave an email address as the way to answer. */
     WHOLESALE_RECEIVED,
+    /** A link to set a new password. Its text is a key to the account: never shown in the admin, erased once handled. */
+    PASSWORD_RESET,
+    /** The password was changed through such a link. */
+    PASSWORD_CHANGED,
     /** To the owners: a sale has left one or more socks at or below the "few left" level. */
     LOW_STOCK
 }

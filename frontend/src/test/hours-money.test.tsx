@@ -52,7 +52,7 @@ describe("prices in som", () => {
   it("shows dollars in English until the visitor picks som, then remembers it", async () => {
     render(<I18nProvider><CurrencySwitch /><Price amount={7.5} /></I18nProvider>);
     expect(await screen.findByText("$7.50")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Kyrgyz som" }));
+    await userEvent.click(screen.getByRole("button", { name: /Kyrgyz som/ }));
     expect(await screen.findByText("660 som")).toBeInTheDocument();
     expect(localStorage.getItem("akven-currency")).toBe("KGS");
   });

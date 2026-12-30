@@ -68,6 +68,7 @@ public class AccountService {
         requireAssignable(r.role());
         String email = r.email().trim().toLowerCase(Locale.ROOT);
         if (users.findByEmail(email).isPresent()) throw new ConflictException("There is already an account with this email.");
+        PasswordRules.check(r.password(), email);
         User user = new User(email, encoder.encode(r.password()), r.role());
         user.setDisplayName(blankToNull(r.displayName()));
         AccountView view = AccountView.of(users.saveAndFlush(user));
@@ -93,6 +94,7 @@ public class AccountService {
     @PreAuthorize("hasRole('SUPER_ADMIN')")
     public void resetPassword(String actorEmail, UUID id, String password) {
         User user = teamMember(id);
+        PasswordRules.check(password, user.getEmail());
         user.changePassword(encoder.encode(password));
         users.saveAndFlush(user);
         audit.record(actorEmail, "ACCOUNT_PASSWORD_RESET", "USER", id, null, Map.of("email", user.getEmail()));
@@ -103,6 +105,7 @@ public class AccountService {
     @PreAuthorize("hasRole('ADMIN')")
     public void resetCustomerPassword(String actorEmail, UUID id, String password) {
         User user = customer(id);
+        PasswordRules.check(password, user.getEmail());
         user.changePassword(encoder.encode(password));
         users.saveAndFlush(user);
         audit.record(actorEmail, "CUSTOMER_PASSWORD_RESET", "USER", id, null, Map.of("email", user.getEmail()));

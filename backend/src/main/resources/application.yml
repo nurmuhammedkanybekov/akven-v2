@@ -82,7 +82,10 @@ akven:
   auth:
     max-failed-logins: ${AUTH_MAX_FAILED_LOGINS:5}
     lockout-minutes: ${AUTH_LOCKOUT_MINUTES:15}
-    max-registrations-per-hour: ${AUTH_MAX_REGISTRATIONS_PER_HOUR:30}   # per client address
+    max-registrations-per-hour: ${AUTH_MAX_REGISTRATIONS_PER_HOUR:30}   # attempts, per client address
+    max-failed-logins-per-address: ${AUTH_MAX_FAILED_LOGINS_PER_ADDRESS:30}   # all accounts together, in the lockout time
+    reset-link-minutes: 30            # a password reset link works once and this long
+    max-reset-requests-per-hour: 5    # per client address
   media:
     dir: ${MEDIA_DIR:./data/media}   # uploaded product photos live in <dir>/uploads; back this up
   cors:
@@ -94,6 +97,7 @@ akven:
     api-key: ${LLM_API_KEY:}                 # never commit a key: environment variable or an ignored .env file only
     base-url: ${LLM_BASE_URL:https://generativelanguage.googleapis.com/v1beta/openai}   # any OpenAI-compatible API (Ollama: http://localhost:11434/v1)
     model: ${LLM_MODEL:gemini-3.5-flash-lite}
+    max-calls-per-day: ${LLM_MAX_CALLS_PER_DAY:500}   # the whole shop's chat; after that the rules answer
   # The shop's own address, for the links in emails ("Your order: <public-url>/orders/...").
   public-url: ${PUBLIC_URL:http://localhost:8081}
   mail:

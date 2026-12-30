@@ -175,6 +175,23 @@ public class Notifier {
                 List.of(t.text(l, "greeting", v), "", t.text(l, "expired.body", v)));
     }
 
+    /** The link to set a new password. The token sits after the "#", so it never reaches a server's access log. */
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void passwordReset(String to, String lang, String token, long minutes) {
+        String l = lang(lang);
+        List<String> body = List.of(t.text(l, "reset.body", Map.of("n", minutes)), "", publicUrl + "/reset-password#t=" + token, "",
+                t.text(l, "reset.notYou"), "", t.text(l, "signature"));
+        emails.save(new OutboundEmail(EmailKind.PASSWORD_RESET, to, l, t.text(l, "reset.subject"), String.join("\n", body), null));
+    }
+
+    /** News of a changed password, so that someone who did not change it finds out. */
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void passwordChanged(String to, String lang) {
+        String l = lang(lang);
+        List<String> body = List.of(t.text(l, "resetDone.body"), "", t.text(l, "questions"), "", t.text(l, "signature"));
+        emails.save(new OutboundEmail(EmailKind.PASSWORD_CHANGED, to, l, t.text(l, "resetDone.subject"), String.join("\n", body), null));
+    }
+
     /** "We got it": only the reference and the number of pairs, so the form cannot carry someone else's words to a stranger. */
     @Transactional
     public void wholesaleReceived(String to, String lang, String reference, int pairs) {
