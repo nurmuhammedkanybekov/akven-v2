@@ -108,8 +108,8 @@ export function CatalogPage({ category }: { category?: Category }) {
             </p>
           )}
           <div className="av-row">
-            <Link className="av-shelfhead__finder" to="/finder">{t("fd.cta")}</Link>
-            <Link className="av-shelfhead__finder" to="/make">{t("make.cta")}</Link>
+            <Link className="av-shelfhead__finder" to="/finder"><span className="av-wide">{t("fd.cta")}</span><span className="av-slim">{t("fd.short")}</span></Link>
+            <Link className="av-shelfhead__finder" to="/make"><span className="av-wide">{t("make.cta")}</span><span className="av-slim">{t("make.name")}</span></Link>
           </div>
         </div>
       </div>

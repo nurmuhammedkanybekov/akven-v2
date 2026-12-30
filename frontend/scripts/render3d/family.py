@@ -18,7 +18,7 @@ if sys.argv[1] == "--finish":                      # --finish wide.png tall.png 
     cut = lambda im: im.crop((0, 0, im.width, round(im.width * 980 / 2560)))                     # the picture ends with the carpet
     wide = cut(wide); wide.save(to + "/family.webp", quality=82, method=6)
     wide.resize((1440, round(1440 * wide.height / wide.width)), Image.LANCZOS).save(to + "/family-1440.webp", quality=84, method=6)
-    tall.crop((0, 0, 1200, 826)).save(to + "/family-phone.webp", quality=82, method=6)
+    tall.crop((0, 0, 1200, 1200)).save(to + "/family-phone.webp", quality=82, method=6)
     for name, one in zip(("him", "her", "kids"), who.split()):                                   # everything but this person, as a mask
         a = cut(one).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.1)); im = Image.new("RGBA", a.size, (0, 0, 0, 0)); im.putalpha(a.point(lambda v: 255 - v))
         im.save(to + f"/not-{name}.webp", quality=70, alpha_quality=70, method=6)
@@ -188,7 +188,7 @@ def shyrdak(w=2600, h=1500):
         stroke(np.c_[cx + s * (X * c - Y * q), cy + s * (X * q + Y * c)], s * .13)
     bd = 150; cell = 560
     for i in range(4):
-        for j in range(2):
+        for j in range((h - 380) // cell):
             cx, cy = 180 + cell * (i + .5), 190 + cell * (j + .5)
             for k in range(4):
                 for m in (1, -1): horn(cx + 112 * math.sin(k * math.pi / 2), cy - 112 * math.cos(k * math.pi / 2), 128, k * math.pi / 2, m)
@@ -207,10 +207,11 @@ def textured(name, A, H, bump, rough):
     m = bpy.data.materials.new(name); m.use_nodes = True; n = m.node_tree; b = n.nodes["Principled BSDF"]; t = n.nodes.new("ShaderNodeTexImage"); t.image = image(name, A); n.links.new(t.outputs[0], b.inputs["Base Color"])
     k = n.nodes.new("ShaderNodeTexImage"); k.image = image(name + "h", H, False); bp = n.nodes.new("ShaderNodeBump"); bp.inputs["Distance"].default_value = bump; n.links.new(k.outputs[0], bp.inputs["Height"]); n.links.new(bp.outputs[0], b.inputs["Normal"])
     b.inputs["Roughness"].default_value = rough; return m
-def slab(name, x0, x1, y0, y1, z0, z1, mat, bevel=.02):
+def slab(name, x0, x1, y0, y1, z0, z1, mat, bevel=.02, own=False):
     bpy.ops.mesh.primitive_cube_add(size=1, location=((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)); o = bpy.context.object; o.name = name; o.scale = (x1 - x0, y1 - y0, z1 - z0); bpy.ops.object.transform_apply(scale=True)
     me = o.data; uv = me.uv_layers[0]
-    for l in me.loops: c = me.vertices[l.vertex_index].co; uv.data[l.index].uv = ((c.x / (x1 - x0)) + .5, (c.y / (y1 - y0)) + .5)
+    ox, oy = ((x0 + x1) / 2, (y0 + y1) / 2) if own else (0, 0)      # own: the pattern is laid from the slab's middle, not the room's
+    for l in me.loops: c = me.vertices[l.vertex_index].co; uv.data[l.index].uv = (((c.x - ox) / (x1 - x0)) + .5, ((c.y - oy) / (y1 - y0)) + .5)
     if bevel: q = o.modifiers.new("b", "BEVEL"); q.width = bevel; q.segments = 3
     me.materials.append(mat); return o
 def oak(w=3000, h=1500, planks=10):
@@ -240,18 +241,21 @@ def main():
     q = (8, 5) if W > 1500 else (6, 4)
     def pair(n, design, size, x, y, gap, yaws, cuff, seed, **k):
         for side, yw in ((1, yaws[0]), (-1, yaws[1])): sock(f"{n}{side}", design, size, (x + side * gap / 2, y), D(F + yw), side, cuff, seed=seed + (side > 0) * 7, q=q, **k)
-    pair("dad", oimo, 1.0, -30, 3, 17, (17, -12), 28.4, 11)
-    pair("mum", cable, .88, 3, 5, 12, (10, -14), 42, 31, wale=.31, course=.25)
-    pair("son", stripes, .72, 30, 0, 11, (18, -9), 25, 51, girth=1.0)
-    pair("baby", dots, .50, 50.5, -6, 9, (24, -18), 13, 71, girth=1.12, plump=1.06, wale=.27, course=.21)
+    # where each person stands: a line for the wide picture, closer together for a phone; and how far up the clothes go
+    (dx, dy), (mx, my), (sx, sy), (bx, by) = ((-30, 3), (3, 5), (30, 0), (50.5, -6)) if VIEW == "wide" else ((-26, 4), (1, 5), (23, 0), (40, -7)); up = 0 if VIEW == "wide" else 45
+    pair("dad", oimo, 1.0, dx, dy, 17, (17, -12), 28.4, 11)
+    pair("mum", cable, .88, mx, my, 12, (10, -14), 42, 31, wale=.31, course=.25)
+    pair("son", stripes, .72, sx, sy, 11, (18, -9), 25, 51, girth=1.0)
+    pair("baby", dots, .50, bx, by, 9, (24, -18), 13, 71, girth=1.12, plump=1.06, wale=.27, course=.21)
     ro = fabric('romper', '#d9cbb2', 26, .5); ch, li, je, be = fabric("chino", "#4a4a4c", 34, .5), fabric("skirt", "#a58d70", 30, .5), fabric("jeans", "#76889c", 40, .6), fabric("baby", "#8b8f8a", 30, .5)
     for sd in (1, -1):
-        tube(f"dadt{sd}", ch, (-30 + sd * 8.6, 6.0), 27.3, 95, 8.0, 0, 100 + sd, turn=3.4, crease=1)
-        tube(f"sont{sd}", je, (30 + sd * 5.6, 2.2), 16.5, 90, 5.7, 0, 120 + sd, turn=2.6, drag=.9)
-        tube(f"babyt{sd}", be, (50.5 + sd * 4.7, -4.6), 10.2, 32, 4.4, 0, 140 + sd, turn=1.6, drag=.4)
-    tube("romper", ro, (50.5, -4.4), 23.0, 75, 10.8, 6, 183, squash=.86, flare=.14)
-    tube("skirt", li, (3, 7), 31, 95, 15.5, 13, 160, squash=.72, flare=.16)
-    A, H = shyrdak(); slab("rug", -8.6, 8.4, -4.2, 5.6, 0, .11, textured("felt", A, H, .03, 1), .04)
+        tube(f"dadt{sd}", ch, (dx + sd * 8.6, dy + 3.0), 27.3, 95 + up, 8.0, 0, 100 + sd, turn=3.4, crease=1)
+        tube(f"sont{sd}", je, (sx + sd * 5.6, sy + 2.2), 16.5, 90 + up, 5.7, 0, 120 + sd, turn=2.6, drag=.9)
+        tube(f"babyt{sd}", be, (bx + sd * 4.7, by + 1.4), 10.2, 32, 4.4, 0, 140 + sd, turn=1.6, drag=.4)
+    tube("romper", ro, (bx, by + 1.6), 23.0, 75 + up, 10.8, 6, 183, squash=.86, flare=.14)
+    tube("skirt", li, (mx, my + 2), 31, 95 + up, 15.5, 13, 160, squash=.72, flare=.16)
+    front = -4.2 if VIEW == "wide" else -11.5                    # phones look down on the carpet, so it runs on to the viewer
+    A, H = shyrdak(2600, 1500 if VIEW == "wide" else 2620); slab("rug", -8.6, 8.4, front, 5.6, 0, .11, textured("felt", A, H, .03, 1), .04, own=VIEW != "wide")
     A, H = oak(); slab("floor", -20, 20, -20, 9.2, -.2, 0, textured("oak", A, H, .02, .42), 0)
     slab("wall", -30, 30, 9.2, 9.6, -.2, 30, plain("plaster", "#e4d9c6", .95, 9), 0); slab("skirting", -30, 30, 9.0, 9.2, 0, 1.15, plain("paint", "#efe8da", .5), .03)
     # the sun through a window on the left, and the soft light of the room
@@ -268,7 +272,8 @@ def main():
     key = bpy.data.lights.new("key", "AREA"); key.shape = "RECTANGLE"; key.size = 10; key.size_y = 8; key.energy = 900; key.color = (1, .95, .88); ko = bpy.data.objects.new("key", key); s.collection.objects.link(ko); ko.location = (-11, -13, 9); ko.rotation_euler = (Vector((0, 1, 1)) - ko.location).to_track_quat("-Z", "Y").to_euler()
     cam = bpy.data.cameras.new("cam"); co = bpy.data.objects.new("cam", cam); s.collection.objects.link(co); s.camera = co; cam.sensor_width = 36
     if VIEW == "wide": co.location = (.9, -30, 11.5); tgt = Vector((.9, 0, .05)); cam.lens = 78; res = (W, round(W * .56))
-    else: co.location = (.9, -30, 11.5); tgt = Vector((.9, 0, -2.3)); cam.lens = 91; cam.sensor_fit = 'HORIZONTAL'; res = (W, round(W * 1.45))
+    else:
+        co.location = (.35, -27, 13); tgt = Vector((.35, .9, 0)); cam.lens = 92; cam.sensor_fit = 'HORIZONTAL'; res = (W, round(W * 1.14))
     co.rotation_euler = (tgt - co.location).to_track_quat("-Z", "Y").to_euler()
     cam.dof.use_dof = True; cam.dof.focus_distance = (Vector((0, -1, 1)) - co.location).length; cam.dof.aperture_fstop = .16
     s.render.resolution_x, s.render.resolution_y = res; s.cycles.samples = SPP; s.cycles.use_adaptive_sampling = True; s.cycles.adaptive_threshold = .02; s.cycles.use_denoising = True; s.cycles.max_bounces = 6; s.cycles.sample_clamp_indirect = 4

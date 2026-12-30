@@ -62,23 +62,23 @@ export function AdminOrders() {
       {list.data && list.data.items.length === 0 && <div className="av-empty"><h2>{status === "PAID" ? t("a.orders.nothingWaiting") : t("a.orders.none")}</h2></div>}
       {list.data && list.data.items.length > 0 && (
         <div className="av-tablewrap">
-          <table className="av-table">
+          <table className="av-table av-table--cards">
             <caption className="av-visually-hidden">{t("a.nav.orders")}</caption>
             <thead><tr><th scope="col">{t("a.orders.order")}</th><th scope="col">{t("a.orders.customer")}</th><th scope="col">{t("a.orders.way")}</th><th scope="col">{t("a.orders.items")}</th><th scope="col">{t("a.orders.total")}</th><th scope="col">{t("a.status")}</th></tr></thead>
             <tbody>
               {list.data.items.map((o) => (
                 <tr key={o.id}>
                   <td><Link to={`/admin/orders/${o.id}`}><strong>{o.reference}</strong></Link><br /><span className="av-small av-muted">{formatDateTime(o.createdAt)}</span></td>
-                  <td><strong>{o.fulfillment.contactName}</strong>{o.guest && <> <Badge tone="warning">{t("a.orders.guest")}</Badge></>}<br /><span className="av-small av-muted">{o.customerEmail}</span></td>
-                  <td className="av-small"><span aria-hidden="true">{WAY_ICON[wayOf(o)]} </span>{t(WAY_KEY[wayOf(o)])}{o.fulfillment.delivery?.zone && <><br /><span className="av-muted">{o.fulfillment.delivery.zone}</span></>}</td>
-                  <td>
+                  <td data-label={t("a.orders.customer")}><strong>{o.fulfillment.contactName}</strong>{o.guest && <> <Badge tone="warning">{t("a.orders.guest")}</Badge></>}<br /><span className="av-small av-muted">{o.customerEmail}</span></td>
+                  <td className="av-small" data-label={t("a.orders.way")}><span aria-hidden="true">{WAY_ICON[wayOf(o)]} </span>{t(WAY_KEY[wayOf(o)])}{o.fulfillment.delivery?.zone && <><br /><span className="av-muted">{o.fulfillment.delivery.zone}</span></>}</td>
+                  <td data-label={t("a.orders.items")}>
                     <div className="av-orderthumbs">
                       {o.items.slice(0, 4).map((i) => <span key={i.sku} className="av-orderthumbs__img" title={`${i.quantity} × ${i.productName}`}><ProductImage image={i.imageUrl ? { url: i.imageUrl, alt: "" } : null} /></span>)}
                     </div>
                     <span className="av-small av-muted">{t("bag.pairs", { n: o.items.reduce((n, i) => n + i.quantity, 0) })} · {o.items.map((i) => i.productName).slice(0, 2).join(", ")}{o.items.length > 2 ? "…" : ""}</span>
                   </td>
-                  <td className="av-price">{formatPrice(o.total)}</td>
-                  <td><OrderStatusBadge status={o.status} /></td>
+                  <td className="av-price" data-label={t("a.orders.total")}>{formatPrice(o.total)}</td>
+                  <td data-label={t("a.status")}><OrderStatusBadge status={o.status} /></td>
                 </tr>
               ))}
             </tbody>

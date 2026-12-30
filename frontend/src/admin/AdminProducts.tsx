@@ -88,7 +88,7 @@ export function AdminProducts() {
       )}
       {list.data && list.data.items.length > 0 && (
         <div className="av-tablewrap">
-          <table className="av-table">
+          <table className="av-table av-table--cards">
             <caption className="av-visually-hidden">{t("a.nav.products")}</caption>
             <thead><tr><th scope="col">{t("a.products.product")}</th><th scope="col">{t("a.products.where")}</th><th scope="col">{t("a.products.options")}</th><th scope="col">{t("a.products.prices")}</th><th scope="col">{t("a.status")}</th></tr></thead>
             <tbody>
@@ -110,10 +110,10 @@ export function AdminProducts() {
                         </span>
                       </Link>
                     </td>
-                    <td>{t(CATEGORY_KEY[p.category])}<br /><span className="av-small av-muted">{[p.section?.name, p.cut?.name].filter(Boolean).join(" · ") || t("a.products.noSection")}</span></td>
-                    <td>{t("a.products.optionCount", { n: active.length })}<br /><span className="av-small av-muted">{t("a.products.inStock", { n: stock })}</span></td>
-                    <td className="av-price">{priceRange(p, t, formatPrice)}</td>
-                    <td>{p.active ? <Badge tone="success">{t("a.status.inShop")}</Badge> : <Badge tone="danger">{t("a.status.removed")}</Badge>}</td>
+                    <td data-label={t("a.products.where")}>{t(CATEGORY_KEY[p.category])}<br /><span className="av-small av-muted">{[p.section?.name, p.cut?.name].filter(Boolean).join(" · ") || t("a.products.noSection")}</span></td>
+                    <td data-label={t("a.products.options")}>{t("a.products.optionCount", { n: active.length })}<br /><span className="av-small av-muted">{t("a.products.inStock", { n: stock })}</span></td>
+                    <td className="av-price" data-label={t("a.products.prices")}>{priceRange(p, t, formatPrice)}</td>
+                    <td data-label={t("a.status")}>{p.active ? <Badge tone="success">{t("a.status.inShop")}</Badge> : <Badge tone="danger">{t("a.status.removed")}</Badge>}</td>
                   </tr>
                 );
               })}

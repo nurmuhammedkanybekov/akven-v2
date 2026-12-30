@@ -1,3 +1,4 @@
+import { useId, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Logo } from "../brand/Logo";
 import { LanguageSwitch, useT } from "../i18n/I18n";
@@ -9,6 +10,19 @@ import { ArrowUpIcon } from "./icons";
 import { OpenNow } from "./OpenNow";
 
 const PROMISES = [1, 2, 3, 4] as const;
+
+/** A list of links. On a phone (CSS) it folds under its heading, so the footer is one screen, not three. */
+function LinkGroup({ title, children }: { title: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <nav className={`av-footer__col${open ? " is-open" : ""}`} aria-label={title}>
+      <span className="av-footer__head">{title}</span>
+      <button type="button" className="av-footer__fold" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>{title}</button>
+      <div className="av-footer__links" id={id}>{children}</div>
+    </nav>
+  );
+}
 
 /**
  * The footer answers what a visitor still wants to know at the bottom of a page: is the stall open and where is it,
@@ -52,29 +66,24 @@ export function Footer() {
         </ul>
 
         <div className="av-footer__grid">
-          <nav className="av-footer__col" aria-label={t("foot.shop")}>
-            <span className="av-footer__head">{t("foot.shop")}</span>
+          <LinkGroup title={t("foot.shop")}>
             <Link to="/men">{t("nav.men")}</Link><Link to="/women">{t("nav.women")}</Link>
             <Link to="/kids">{t("nav.kids")}</Link><Link to="/gifts">{t("nav.gifts")}</Link><Link to="/family">{t("nav.family")}</Link>
             <Link to="/shop">{t("foot.all")}</Link>
-          </nav>
-          <nav className="av-footer__col" aria-label={t("foot.help")}>
-            <span className="av-footer__head">{t("foot.help")}</span>
+          </LinkGroup>
+          <LinkGroup title={t("foot.help")}>
             <Link to="/sizes">{t("nav.findSize")}</Link><Link to="/finder">{t("fd.eyebrow")}</Link><Link to="/make">{t("make.name")}</Link><Link to="/visit#pickup">{t("foot.pickup")}</Link>
             <Link to="/visit">{t("foot.visit")}</Link><Link to="/story">{t("nav.story")}</Link>
-          </nav>
-          <nav className="av-footer__col" aria-label={t("foot.business")}>
-            <span className="av-footer__head">{t("foot.business")}</span>
+          </LinkGroup>
+          <LinkGroup title={t("foot.business")}>
             <Link to="/wholesale">{t("foot.wholesale")}</Link><Link to="/wholesale#gifts">{t("foot.gifts")}</Link>
             <Link to="/wholesale#quote">{t("quote.cta")}</Link>
-          </nav>
-          <nav className="av-footer__col" aria-label={t("foot.account")}>
-            <span className="av-footer__head">{t("foot.account")}</span>
+          </LinkGroup>
+          <LinkGroup title={t("foot.account")}>
             <Link to={session ? "/account" : "/login"}>{session ? t("nav.account") : t("nav.signin")}</Link>
             <Link to="/orders">{t("foot.orders")}</Link><Link to="/saved">{t("nav.savedTitle")}</Link>
-            <Link to="/privacy">{t("foot.privacy")}</Link>
-          </nav>
-          <div className="av-footer__col">
+          </LinkGroup>
+          <div className="av-footer__col av-footer__col--contacts">
             <span className="av-footer__head">{t("foot.follow")}</span>
             {(info?.contacts ?? []).map((c) => (
               <a key={c.id} className="av-footer__contact" href={c.url} target={c.url.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">

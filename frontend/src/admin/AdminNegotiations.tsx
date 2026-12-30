@@ -25,7 +25,7 @@ export function AdminNegotiations() {
       {list.data && list.data.items.length === 0 && <div className="av-empty"><h2>{t("a.ng.none")}</h2></div>}
       {list.data && list.data.items.length > 0 && (
         <div className="av-tablewrap">
-          <table className="av-table">
+          <table className="av-table av-table--cards">
             <caption className="av-visually-hidden">{t("a.nav.negotiations")}</caption>
             <thead><tr><th scope="col">{t("a.ng.when")}</th><th scope="col">{t("a.orders.customer")}</th><th scope="col">{t("a.ng.item")}</th><th scope="col">{t("a.ng.proposed")}</th><th scope="col">{t("a.ng.validated")}</th><th scope="col"><span className="av-visually-hidden">{t("a.ng.conversation")}</span></th></tr></thead>
             <tbody>
@@ -33,10 +33,10 @@ export function AdminNegotiations() {
                 <Fragment key={n.id}>
                   <tr>
                     <td className="av-small">{formatDateTime(n.createdAt)}</td>
-                    <td>{n.customerEmail}</td>
-                    <td>{n.productName}<br /><span className="av-small av-muted">{n.sku}</span></td>
-                    <td><Badge tone="ai">{n.proposedDiscountPct ?? 0}%</Badge></td>
-                    <td><Badge tone="success">{n.validatedDiscountPct ?? 0}%</Badge>{n.clamped && <> <Badge tone="accent">{t("a.ng.capped")}</Badge></>}</td>
+                    <td data-label={t("a.orders.customer")}>{n.customerEmail}</td>
+                    <td data-label={t("a.ng.item")}>{n.productName}<br /><span className="av-small av-muted">{n.sku}</span></td>
+                    <td data-label={t("a.ng.proposed")}><Badge tone="ai">{n.proposedDiscountPct ?? 0}%</Badge></td>
+                    <td data-label={t("a.ng.validated")}><Badge tone="success">{n.validatedDiscountPct ?? 0}%</Badge>{n.clamped && <> <Badge tone="accent">{t("a.ng.capped")}</Badge></>}</td>
                     <td><button type="button" className="av-tabbtn" aria-expanded={open === n.id} onClick={() => setOpen(open === n.id ? null : n.id)}>{open === n.id ? t("a.ng.hide") : t("a.ng.read")}</button></td>
                   </tr>
                   {open === n.id && <tr><td colSpan={6}><Conversation id={n.id} fallback={n.transcript} /></td></tr>}

@@ -59,7 +59,7 @@ export function RouteMap({ onVisitPage = false }: { onVisitPage?: boolean }) {
                     className={r === OURS.row && c === OURS.col ? "av-route__ours" : "av-route__box"} />
                 )))}
                 <path d={`M-10 ${OURS.row * 30 - 5}H250`} className="av-route__passage" />
-                <text x="-6" y={OURS.row * 30 - 10} className="av-route__label av-route__label--small">{t("visit.passage")} {passage}</text>
+                <text x="-18" y={OURS.row * 30 - 14} textAnchor="end" className="av-route__label av-route__label--small">{t("visit.passage")} {passage}</text>
                 <path d={`M50 80V${OURS.row * 30 - 5}H${OURS.col * 27 + 11}V${OURS.row * 30}`} className="av-route__path av-route__path--late" pathLength={1} />
                 <circle cx={OURS.col * 27 + 11} cy={OURS.row * 30 + 10} r="16" className="av-route__pulse" />
                 <text x={OURS.col * 27 - 6} y={OURS.row * 30 + 46} className="av-route__label av-route__label--gold">{container}</text>

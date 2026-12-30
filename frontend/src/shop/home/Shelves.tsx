@@ -13,7 +13,7 @@ const SHELVES = [
 export function Shelves() {
   const { t } = useT();
   return (
-    <section className="av-front-block" aria-labelledby="cats-title">
+    <section className="av-front-block av-front-block--shelves" aria-labelledby="cats-title">
       <div className="av-container">
         <h2 id="cats-title">{t("cats2.title")}</h2>
         <div className="av-shelves">

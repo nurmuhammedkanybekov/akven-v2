@@ -26,7 +26,7 @@ export function UpClose() {
       <div className="av-container av-close">
         <div ref={box} className="av-close__stage" aria-hidden="true" onPointerMove={move} onPointerDown={move} onPointerLeave={() => setGlass(null)}>
           <img src={PICTURE} alt="" width={640} height={800} loading="lazy" decoding="async" className="av-close__sock" />
-          <span className="av-close__hint">{t("close.hint")}</span>
+          <span className="av-close__hint"><span className="av-mouse">{t("close.hint")}</span><span className="av-touch">{t("close.hintTouch")}</span></span>
           {glass && (
             <span className="av-close__glass" style={{ left: glass.x, top: glass.y }}>
               <span className="av-close__zoom" style={{ width: glass.w, height: glass.h, transform: `translate(${-glass.x * ZOOM + 90}px, ${-glass.y * ZOOM + 90}px) scale(${ZOOM})` }}>

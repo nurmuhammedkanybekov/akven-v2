@@ -116,7 +116,7 @@ export function AdminDelivery() {
               <h2 className="av-formtitle">{kind === "COURIER" ? "🚕" : "🚌"} {title} <span className="av-small av-muted">· {zones.length}</span></h2>
               {zones.length === 0 ? <p className="av-small">{t("a.dz.noneOfKind")}</p> : (
                 <div className="av-tablewrap">
-                  <table className="av-table av-dztable">
+                  <table className="av-table av-table--cards av-dztable">
                     <thead><tr>
                       <th scope="col">{t("a.dz.name")}</th><th scope="col">{t("a.dz.fee")}</th><th scope="col">{t("a.dz.freeFromShort")}</th>
                       <th scope="col">{t("a.dz.daysShort")}</th><th scope="col">{t("a.dz.shownShort")}</th><th scope="col"><span className="av-visually-hidden">{t("a.cu.actions")}</span></th>
@@ -128,10 +128,10 @@ export function AdminDelivery() {
                             <td><strong>{FLAG[z.country]} {z.name}</strong>
                               {z.payOnReceipt && <> <Badge tone="accent">{t("a.dz.payOnReceiptShort")}</Badge></>}
                               {z.note && <><br /><span className="av-small av-muted av-dztable__note">{z.note}</span></>}</td>
-                            <td className="av-num">{Number(z.fee) === 0 ? t("co.free") : money(Number(z.fee))}</td>
-                            <td className="av-num">{z.freeFrom != null ? money(Number(z.freeFrom)) : "—"}</td>
-                            <td className="av-small">{days(z)}</td>
-                            <td>{z.active ? <Badge tone="success">{t("a.dz.shown")}</Badge> : <Badge>{t("a.dz.hidden")}</Badge>}</td>
+                            <td className="av-num" data-label={t("a.dz.fee")}>{Number(z.fee) === 0 ? t("co.free") : money(Number(z.fee))}</td>
+                            <td className="av-num" data-label={t("a.dz.freeFromShort")}>{z.freeFrom != null ? money(Number(z.freeFrom)) : "—"}</td>
+                            <td className="av-small" data-label={t("a.dz.daysShort")}>{days(z)}</td>
+                            <td data-label={t("a.dz.shownShort")}>{z.active ? <Badge tone="success">{t("a.dz.shown")}</Badge> : <Badge>{t("a.dz.hidden")}</Badge>}</td>
                             <td><Button size="sm" variant={open === z.id ? "secondary" : "ghost"} aria-expanded={open === z.id} onClick={() => setOpen(open === z.id ? null : z.id)}>{open === z.id ? t("a.ng.hide") : t("a.dz.edit")}</Button></td>
                           </tr>
                           {open === z.id && <tr className="av-dztable__form"><td colSpan={6}>

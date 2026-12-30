@@ -44,8 +44,8 @@ export function GiftCalendar() {
               <p>{t("gift.lead")}</p>
             </div>
             <div className="av-countdown">
-              <span className="av-countdown__n av-num">{next.days}</span>
-              <span className="av-countdown__label">{next.days === 0 ? t("gift.today", { name: t(next.key) }) : t("gift.until", { name: t(next.key) })}</span>
+              {next.days > 1 && <span className="av-countdown__n">{next.days}</span>}
+              <span className="av-countdown__label">{next.days === 0 ? t("gift.today", { name: t(next.key) }) : next.days === 1 ? t("season.tomorrow", { name: t(next.key) }) : t("gift.until", { name: t(next.key) })}</span>
             </div>
           </div>
           <ol className="av-dates" tabIndex={0}>

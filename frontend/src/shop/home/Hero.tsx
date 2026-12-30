@@ -27,8 +27,10 @@ function Season() {
  * picture and the outlines of the people come from one 3D scene (scripts/render3d/family.py).
  */
 export function Hero() {
-  const { t } = useT();
+  const { t, lang } = useT();
   const [who, setWho] = useState<Who | null>(null);
+  // On a phone each line is set as wide as the screen, so its size follows from its length.
+  const letters = { "--fit": lang === "en" ? 1.9 : 1.78, "--lead": t("hero7.lead").length, "--who": WHO.reduce((n, w) => n + t(`hero7.${w}`).length, 4) } as React.CSSProperties;
   // A finger has no hover: a tap simply opens the shelf.
   const light = (w: Who) => ({
     onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType !== "touch") setWho(w); },
@@ -38,7 +40,7 @@ export function Hero() {
     <section className="av-front" aria-labelledby="hero-title" data-who={who ?? undefined}>
       <div className="av-front__stage">
         <picture>
-          <source media="(max-width: 767px)" srcSet="/media/scenes/family-phone.webp" width={1200} height={826} />
+          <source media="(max-width: 767px)" srcSet="/media/scenes/family-phone.webp" width={1200} height={1200} />
           <img
             src="/media/scenes/family.webp" srcSet="/media/scenes/family-1440.webp 1440w, /media/scenes/family.webp 2560w" sizes="100vw"
             alt={t("hero6.pic")} width={2560} height={980} decoding="async" {...{ fetchpriority: "high" }}
@@ -49,7 +51,7 @@ export function Hero() {
         {WHO.map((w) => <Link key={w} to={SHELF[w]} className={`av-front__person av-front__person--${w}`} aria-hidden="true" tabIndex={-1} {...light(w)} />)}
       </div>
       <div className="av-container av-front__copy">
-        <h1 id="hero-title">
+        <h1 id="hero-title" style={letters}>
           <span className="av-front__lead">{t("hero7.lead")}</span>{" "}
           <span className="av-front__who">
             {WHO.map((w, i) => (

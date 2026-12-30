@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { CurrencySwitch } from "../shop/useMoney";
 import { Link, NavLink, Navigate, Outlet, useLocation } from "react-router-dom";
 import { Logo } from "../brand/Logo";
@@ -17,6 +18,9 @@ export function AdminLayout() {
   const { theme, toggle } = useTheme();
   const { t } = useT();
   const location = useLocation();
+  // On a phone the menu is folded behind one button, and closes when a page is chosen.
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [location.pathname]);
   if (!session) return <Navigate to={`/login?next=${encodeURIComponent(location.pathname)}`} replace />;
   if (!isStaff) {
     return (
@@ -31,9 +35,14 @@ export function AdminLayout() {
   return (
     <div className="av-admin">
       <a className="av-skip-link" href="#admin-main">{t("skip")}</a>
-      <aside className="av-admin__side">
-        <Link to="/admin" aria-label={t("a.home")}><Logo height={22} /></Link>
-        <nav className="av-admin__nav" aria-label={t("a.menu")}>
+      <aside className={`av-admin__side${open ? " is-open" : ""}`}>
+        <div className="av-admin__bar">
+          <Link to="/admin" aria-label={t("a.home")}><Logo height={22} /></Link>
+          <button type="button" className="av-admin__toggle" aria-expanded={open} aria-controls="admin-menu" aria-label={t(open ? "nav.close" : "nav.open")} onClick={() => setOpen(!open)}>
+            <i aria-hidden="true" /><i aria-hidden="true" />
+          </button>
+        </div>
+        <nav id="admin-menu" className="av-admin__nav" aria-label={t("a.menu")}>
           <span className="av-admin__group">{t("a.group.shop")}</span>
           <NavLink to="/admin" end>{t("a.nav.products")}</NavLink>
           <NavLink to="/admin/orders">{t("a.nav.orders")}</NavLink>

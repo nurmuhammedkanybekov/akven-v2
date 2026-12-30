@@ -12,6 +12,9 @@ import { Price } from "./Price";
 import { ProductImage, stageFor } from "./ProductImage";
 import { QuickView } from "./QuickView";
 
+/** Colour dots beside the price; the rest are counted, so the price and the dots always share one line. */
+const MAX_DOTS = 4;
+
 /**
  * Catalog grid card: photo on a soft tint, colour dots, honest sold-out state. The whole card is one link.
  * tint (1-6) varies the backdrop from card to card, the way Bombas lays out its shelves. "Quick view" opens the
@@ -47,7 +50,8 @@ export function ProductCard({ product, to, tint }: { product: ProductSummary; to
           </span>
           {product.colors.length > 1 && (
             <span className="av-dots" aria-label={t("card.colours", { n: product.colors.length })}>
-              {product.colors.map((c) => <span key={c} className="av-dot" style={{ background: c }} />)}
+              {product.colors.slice(0, MAX_DOTS).map((c) => <span key={c} className="av-dot" style={{ background: c }} />)}
+              {product.colors.length > MAX_DOTS && <span className="av-dots__more">+{product.colors.length - MAX_DOTS}</span>}
             </span>
           )}
         </span>

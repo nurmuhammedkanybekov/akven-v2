@@ -18,7 +18,8 @@ export function DemoNote() {
   useNoIndex();
   return (
     <p className="av-ann__text av-ann__text--demo" role="note">
-      <span className="av-ann__run"><span className="av-ann__long">{t("demo.how")} </span>{t("demo.ribbon")}</span>
+      <span className="av-ann__run av-ann__long">{t("demo.how")} {t("demo.ribbon")}</span>
+      <span className="av-ann__short">{t("demo.short")}</span>
     </p>
   );
 }

@@ -27,6 +27,9 @@ function Closed({ c, n, side, i }: { c: string; n: string; side: "l" | "r"; i: n
   return <span className={`av-yard__box av-yard__box--${side}`} data-n={n} style={{ "--c": c, "--d": i } as React.CSSProperties} />;
 }
 
+/** The container's number never breaks at its hyphen. */
+const whole = (text: string) => text.split("70-E").flatMap((part, i) => i ? [<span key={i} className="av-nowrap">70-E</span>, part] : [part]);
+
 /** 0 before a, 1 after b, eased in between. */
 const ease = (p: number, a: number, b: number) => { const x = Math.min(1, Math.max(0, (p - a) / (b - a))); return x * x * (3 - 2 * x); };
 
@@ -96,7 +99,7 @@ export function DordoiStory({ short = false }: { short?: boolean }) {
         </div>
 
         <div className="av-container av-dordoi__intro">
-          <h2 id="dordoi-title">{t("dordoi.title")}</h2>
+          <h2 id="dordoi-title">{whole(t("dordoi.title"))}</h2>
           <p>{t("dordoi.lead")}</p>
         </div>
 
@@ -137,9 +140,8 @@ export function DordoiStory({ short = false }: { short?: boolean }) {
         </div>
 
         <div className="av-container av-dordoi__end">
-          <p className="av-dordoi__where">{t("dordoi.where")}</p>
+          <p className="av-dordoi__where">{whole(t("dordoi.where"))}</p>
           <div className="av-row">
-            <Button to="/story" variant="accent">{t("hero.story")}</Button>
             <Button to="/visit" variant="secondary" className="av-btn--onnavy">{t("dordoi.visit")}</Button>
           </div>
           {stall && <OpenNow point={stall} />}
