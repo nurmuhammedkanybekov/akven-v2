@@ -21,3 +21,8 @@ export function formatDay(isoDate: string, lang = pageLang()): string {
   const [y, m, d] = isoDate.split("-").map(Number);
   return formatDate(new Date(Date.UTC(y, m - 1, d)), lang, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }
+
+/** The day of a moment in time ("2026-10-28T21:30:00Z") without the hour, for tables where the hour only takes space. */
+export function formatDayOf(iso: string, lang = pageLang()): string {
+  return formatDate(new Date(iso), lang, { day: "numeric", month: "short", year: "numeric" });
+}

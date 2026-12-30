@@ -11,7 +11,7 @@ import { useToast } from "../components/Toast";
 import { useAsync } from "../hooks/useAsync";
 import { useMoney } from "../shop/useMoney";
 import { useT } from "../i18n/I18n";
-import { formatDateTime } from "../lib/format";
+import { formatDateTime, formatDayOf } from "../lib/format";
 import { NewPasswordDialog } from "./AdminAccounts";
 import { OwnersOnly } from "./OwnersOnly";
 
@@ -70,7 +70,7 @@ function CustomerList() {
       {list.data && list.data.items.length === 0 && <p className="av-small">{query ? t("a.cu.noMatch") : t("a.cu.none")}</p>}
       {list.data && list.data.items.length > 0 && (
         <div className="av-tablewrap">
-          <table className="av-table av-table--cards">
+          <table className="av-table av-table--cards av-custtable">
             <thead><tr><th scope="col">{t("a.customers.name")}</th><th scope="col">{t("a.customers.orders")}</th><th scope="col">{t("a.customers.spent")}</th><th scope="col">{t("a.customers.last")}</th><th scope="col">{t("a.cu.since")}</th><th scope="col">{t("a.cu.trusted")}</th><th scope="col"><span className="av-visually-hidden">{t("a.cu.actions")}</span></th></tr></thead>
             <tbody>
               {list.data.items.map((c) => {
@@ -84,8 +84,8 @@ function CustomerList() {
                     </td>
                     <td className="av-num" data-label={t("a.customers.orders")}>{c.orders ?? 0}</td>
                     <td className="av-num av-price" data-label={t("a.customers.spent")}>{c.orders ? money(c.spent ?? 0) : "—"}</td>
-                    <td className="av-small" data-label={t("a.customers.last")}>{c.lastOrderAt ? formatDateTime(c.lastOrderAt) : <span className="av-muted">{t("a.customers.never")}</span>}</td>
-                    <td className="av-small" data-label={t("a.cu.since")}>{formatDateTime(c.createdAt)}</td>
+                    <td className="av-small" data-label={t("a.customers.last")}>{c.lastOrderAt ? <time dateTime={c.lastOrderAt} title={formatDateTime(c.lastOrderAt)}>{formatDayOf(c.lastOrderAt)}</time> : <span className="av-muted">{t("a.customers.never")}</span>}</td>
+                    <td className="av-small" data-label={t("a.cu.since")}><time dateTime={c.createdAt} title={formatDateTime(c.createdAt)}>{formatDayOf(c.createdAt)}</time></td>
                     <td data-label={t("a.cu.trusted")}><Switch checked={trusted} onChange={(yes) => void trust(c, yes)} label={t("a.cu.trustedFor", { email: c.email })} hideLabel /></td>
                     <td className="av-admin__rowactions">
                       <Button size="sm" variant="ghost" onClick={() => setResetting(c)}>{t("a.cu.newPassword")}</Button>

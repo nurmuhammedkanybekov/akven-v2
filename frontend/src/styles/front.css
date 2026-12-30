@@ -660,15 +660,10 @@ img[data-stage] { background: var(--pic); }
   .av-whole3__fan .av-hung:not(:nth-child(2)) { display: none; }
   .av-whole3__who li > :not(.av-whole3__fan) { grid-column: 2; }
   /* The gift box: steps under one another without a frame around each. */
-  .av-giftstep { padding: var(--space-5) 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
   .av-giftb__done .av-btn { width: 100%; }
   .av-casebuild__shelf { grid-template-columns: minmax(0, 1fr); }
   .av-quote__form { padding: 0; border: 0; background: none; box-shadow: none; }
   /* Open every day at the same hours: one line says it, and the days stand in one row with today marked. */
-  .av-week--same { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 0; }
-  .av-week--same li { display: grid; justify-items: center; text-align: center; padding: var(--space-2) 0; border: 0; border-top: 2px solid var(--line); }
-  .av-week--same li.is-today { border-top-color: var(--validated); }
-  .av-week--same li > span:last-child, .av-week--same em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .av-sizes__table :is(th, td), .av-sizes__table tbody th { padding: 10px 6px; font-size: 0.8125rem; letter-spacing: 0; }
   .av-sizes__table :is(th, td):first-child { padding-left: 10px; }
   .av-sizes__table thead th { letter-spacing: 0; text-transform: none; font-size: 0.8125rem; white-space: normal; vertical-align: bottom; }
@@ -684,3 +679,54 @@ img[data-stage] { background: var(--pic); }
   .av-card-wrap .av-quick { right: 10px; left: auto; bottom: 10px; display: grid; place-items: center; width: 40px; min-width: 0; height: 40px; min-height: 0; padding: 0; border-radius: 50%; font-size: 0; }
   .av-card-wrap .av-quick::before { content: ""; position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; background: linear-gradient(currentColor, currentColor) center / 14px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 14px no-repeat; }
 }
+
+/* ---- Third look: laptops ---- */
+.av-week--same { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 0; }
+.av-week--same li { display: grid; justify-items: center; text-align: center; padding: var(--space-2) 0; border: 0; border-top: 2px solid var(--line); }
+.av-week--same li.is-today { border-top-color: var(--validated); }
+.av-week--same li > span:last-child, .av-week--same em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.av-giftstep { padding: var(--space-5) 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+
+/* A card under the mouse stays where it is: the heart and "Quick view" lie on top of it and did not move with it. */
+@media (hover: hover) {
+  .av-card:hover { transform: none; }
+  .av-card:hover .av-card__media { box-shadow: none; }
+  .av-card:hover .av-card__media img { transform: scale(1.03); }
+}
+.av-ways { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); }
+.av-paybtns { display: grid; gap: var(--space-3); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.av-paybtns .av-btn { width: 100%; }
+.av-paybtns .av-btn:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+.av-fillbox h2 { font-size: var(--text-h2); }
+.av-reviews__summary { padding: 0; border: 0; background: none; }
+.av-fam p, .av-crafts__head .av-lead { text-wrap: balance; }
+.av-close__copy .av-btn { justify-self: start; }
+@media (max-width: 539px) { .av-paybtns { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 900px) {
+  .av-fitroom--page .av-fitroom__head { grid-template-columns: minmax(0, 1fr); max-width: none; row-gap: var(--space-4); }
+  .av-letter__paper { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--space-7); }
+  .av-letter__paper h2 { grid-row: 1 / span 9; }
+  .av-letter__paper p { grid-column: 2; max-width: 42rem; }
+  .av-visitpage .av-route { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-9, 6rem); align-items: start; }
+  .av-fitroom--page h1 { font-size: var(--text-h1); }
+  .av-quiz__answers { max-width: none; }
+  .av-sizes__hero .av-measure { justify-self: end; }
+  .av-account__grid { grid-auto-flow: dense; }
+  .av-account__card[aria-labelledby="acc-details"] { grid-row: span 2; }
+}
+.av-contact-cards:not(.av-contact-cards--compact) { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+/* Admin on a laptop */
+.av-admin .av-dash__card, .av-admin .av-card-form { align-content: start; }
+.av-admin__search .av-input { width: 100%; }
+@media (min-width: 900px) { .av-admin__tools .av-admin__search, .av-admin__tools .av-admin__search .av-input { width: 21rem; max-width: none; } }
+@media (min-width: 900px) {
+  .av-custtable .av-custcell { display: table-cell; position: relative; min-width: 0; padding-left: 60px; vertical-align: middle; overflow-wrap: anywhere; }
+  .av-custtable .av-custcell__avatar { position: absolute; left: var(--space-3); top: calc(50% - 18px); }
+  .av-custtable th { white-space: normal; vertical-align: bottom; }
+  .av-custtable .av-custcell > span:last-child { display: block; min-width: 9rem; }
+  .av-custtable :is(th, td) { padding-inline: var(--space-3); }
+  .av-custtable .av-admin__rowactions .av-btn { display: flex; margin: 0 0 0 auto; }
+}
+.av-tiles4 li { align-content: start; }
+@media (min-width: 1340px) { .av-custtable time { white-space: nowrap; } }
+@media (min-width: 900px) and (max-width: 1339px) { .av-custtable :is(th, td) { padding-inline: var(--space-2); } }

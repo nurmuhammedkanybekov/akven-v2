@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthProvider } from "../auth/AuthContext";
 import { CartProvider, useCart } from "../cart/CartContext";
 import { BagDrawer } from "../components/BagDrawer";
+import { ProductCard } from "../components/ProductCard";
 import { SearchOverlay } from "../components/SearchOverlay";
 import { Stars } from "../components/Stars";
 import { resetSavedCache, useSaved, useSavedSync } from "../shop/useSaved";
@@ -102,5 +103,20 @@ describe("saved socks in the account", () => {
     act(() => result.current.remove("local-sock"));
     expect(calls).toEqual(expect.arrayContaining([
       { url: "/api/saved/merge", method: "POST" }, { url: "/api/saved/new-sock", method: "PUT" }, { url: "/api/saved/local-sock", method: "DELETE" }]));
+  });
+});
+
+describe("the second picture of a card", () => {
+  const picture = (url: string) => ({ url, alt: "" });
+  const shown = (hover: string) => {
+    const product = { ...card("argyle-crew", "Argyle Crew"), image: picture("/media/products/argyle-crew-1.webp"), hoverImage: picture(hover) };
+    const { container, unmount } = render(<MemoryRouter><ProductCard product={product as never} to="/products/argyle-crew" /></MemoryRouter>);
+    const found = container.querySelector(".av-card__hover") !== null;
+    unmount();
+    return found;
+  };
+  it("shows a photo the owners uploaded, but not our own close-up, which cuts the sock in half", () => {
+    expect(shown("/media/uploads/2f0c.webp")).toBe(true);
+    expect(shown("/media/products/argyle-crew-2.webp")).toBe(false);
   });
 });

@@ -27,6 +27,8 @@ export function ProductCard({ product, to, tint }: { product: ProductSummary; to
   const perPair = product.category !== "BUNDLES" && product.minPairPrice != null && product.minPrice != null
     && product.minPairPrice < product.minPrice - 0.005 ? product.minPairPrice : null;
   const saved = useSaved();
+  // Our own second pictures are close-ups for the product page: on a card they cut the sock in half. A photo the owners upload still shows.
+  const hover = product.hoverImage?.url.startsWith("/media/products/") ? null : product.hoverImage;
   const soldOut = !product.inStock;
   const isSaved = saved.has(product.slug);
   const [quick, setQuick] = useState(false);
@@ -35,8 +37,8 @@ export function ProductCard({ product, to, tint }: { product: ProductSummary; to
     <Link className={`av-card${soldOut ? " av-card--soldout" : ""}`} to={to}>
       <div className="av-card__media" style={tint ? { background: `var(--tint-${tint})` } : undefined}>
         <ProductImage image={product.image} />
-        {product.hoverImage && (
-          <img className="av-card__hover" data-stage={stageFor(product.hoverImage.url)} src={product.hoverImage.url} alt="" width={800} height={1000} loading="lazy" decoding="async" />
+        {hover && (
+          <img className="av-card__hover" data-stage={stageFor(hover.url)} src={hover.url} alt="" width={800} height={1000} loading="lazy" decoding="async" />
         )}
         {soldOut && <span className="av-card__badge"><Badge tone="danger">{t("card.soldOut")}</Badge></span>}
       </div>

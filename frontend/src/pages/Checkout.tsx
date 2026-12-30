@@ -176,7 +176,7 @@ export function CheckoutPage() {
 
           <fieldset className="av-option">
             <legend className="av-label">{t("co.how")}</legend>
-            <div className="av-row" role="radiogroup" aria-label={t("co.how")}>
+            <div className="av-ways" role="radiogroup" aria-label={t("co.how")}>
               <label className="av-radiocard"><input type="radio" name="fulfilment" checked={method === "PICKUP"} onChange={() => setMethod("PICKUP")} /><span><strong>{t("co.pickup")}</strong><br /><span className="av-small">{t("co.pickupS")}</span></span></label>
               {kinds.length === 0 && (
                 <label className="av-radiocard"><input type="radio" name="fulfilment" checked={method === "DELIVERY"} onChange={() => setMethod("DELIVERY")} /><span><strong>{t("co.delivery")}</strong><br /><span className="av-small">{t("co.deliveryS")}</span></span></label>
@@ -233,7 +233,7 @@ export function CheckoutPage() {
           {!online && !payLater ? (
             <Alert>{t("co.noPayments")} <Link to="/cart">{t("co.noPaymentsBag")}</Link></Alert>
           ) : (
-          <div className="av-row">
+          <div className="av-paybtns">
             {payLater && <Button size="lg" type="button" loading={busy && !sheet} onClick={() => choose("PAY_AT_HANDOVER")} disabled={!quote?.canCheckout || offline || busy || noDelivery}>{t(method === "DELIVERY" ? "co.payLaterDelivery" : "co.payLater")}</Button>}
             {online && <Button size="lg" type="button" variant={payLater ? "secondary" : "primary"} onClick={() => choose("APPLE_PAY")} disabled={!quote?.canCheckout || offline || busy || noDelivery}>{t("co.apple")}{payments === "SIMULATED" ? ` (${t("pay.demoTag")})` : ""}</Button>}
             {online && <Button size="lg" type="button" variant="secondary" onClick={() => choose("GOOGLE_PAY")} disabled={!quote?.canCheckout || offline || busy || noDelivery}>{t("co.google")}{payments === "SIMULATED" ? ` (${t("pay.demoTag")})` : ""}</Button>}
