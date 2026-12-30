@@ -1,3 +1,5 @@
+import { formatDate, pageLang } from "./dates";
+
 /** Formats an amount in one currency. Prices are stored in US dollars; the shop converts them with the owners' rates (see useMoney). */
 export function formatPrice(amount: number, currency = "USD", locale = "en"): string {
   return new Intl.NumberFormat(locale, { style: "currency", currency }).format(amount);
@@ -10,12 +12,12 @@ export function discountedPrice(list: number, discountPct: number): number {
 }
 
 /** "30 Sep 2026, 18:16" in the visitor's own time zone. */
-export function formatDateTime(iso: string, locale = "en-GB"): string {
-  return new Date(iso).toLocaleString(locale, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+export function formatDateTime(iso: string, lang = pageLang()): string {
+  return formatDate(new Date(iso), lang, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
 /** A calendar date ("2026-10-28") as "28 Oct 2026", read as a date, not shifted by the visitor's time zone. */
-export function formatDay(isoDate: string, locale = "en-GB"): string {
+export function formatDay(isoDate: string, lang = pageLang()): string {
   const [y, m, d] = isoDate.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  return formatDate(new Date(Date.UTC(y, m - 1, d)), lang, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }

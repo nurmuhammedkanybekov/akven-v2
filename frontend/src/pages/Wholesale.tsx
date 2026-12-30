@@ -242,7 +242,7 @@ export function WholesalePage() {
           <p className="av-lead">{t("quote.giftsLead")}</p>
         </header>
         {boxes.data && boxes.data.items.length > 0 && (
-          <div className="av-grid-products">
+          <div className="av-grid-products av-rail">
             {boxes.data.items.map((p, i) => <ProductCard key={p.slug} product={p} to={`/products/${p.slug}`} tint={((i + 1) % 6) + 1} />)}
           </div>
         )}

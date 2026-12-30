@@ -1,3 +1,4 @@
+import { formatDate } from "../lib/dates";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { adminAnswerStockRequest, adminDaily, adminEvaluation, adminNegotiationStats, adminStockRequests, adminSummary, downloadOrdersCsv } from "../api/endpoints";
@@ -47,7 +48,6 @@ export function AdminDashboard() {
   );
 }
 
-const LOCALES = { en: "en-GB", ru: "ru-RU", ky: "ky-KG" } as const;
 
 /**
  * Sales per day (revenue in the visitor's currency, with orders and pairs in the tip), and for the owners the orders as
@@ -133,7 +133,7 @@ function ShopNow({ s }: { s: ShopSummary }) {
                     <td><Link to={`/admin/products/${l.productId}`}>{l.productName}</Link><br /><span className="av-small av-muted">{l.sku}</span></td>
                     <td>{[l.color, l.size].filter(Boolean).join(" · ")}</td>
                     <td className="av-num">{l.available === 0 ? <Badge tone="danger">{t("a.db.out")}</Badge> : l.available}</td>
-                    <td className="av-num">{l.incoming > 0 ? (l.restockEta ? t("a.db.comingOn", { n: l.incoming, date: formatDay(l.restockEta, LOCALES[lang]) }) : l.incoming) : "—"}</td>
+                    <td className="av-num">{l.incoming > 0 ? (l.restockEta ? t("a.db.comingOn", { n: l.incoming, date: formatDay(l.restockEta, lang) }) : l.incoming) : "—"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -171,7 +171,7 @@ function Insights({ s }: { s: ShopSummary }) {
   const i = s.insights!;
   const total = Math.max(1, s.sales.orders);
   const pct = (n: number) => `${Math.round((n / total) * 100)}%`;
-  const dayName = (d: number) => new Date(2024, 0, 1 + d).toLocaleDateString(LOCALES[lang], { weekday: "short" });   // 1 Jan 2024 was a Monday
+  const dayName = (d: number) => formatDate(new Date(2024, 0, 1 + d), lang, { weekday: "short" });   // 1 Jan 2024 was a Monday
   return (
     <>
       <ul className="av-tiles4 av-tiles4--soft" aria-label={t("a.db.insights")}>

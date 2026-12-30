@@ -1,3 +1,4 @@
+import { formatDateTime } from "../lib/format";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { adminStockHistory } from "../api/endpoints";
@@ -23,7 +24,6 @@ export function StockHistory({ variantId, refresh }: { variantId: string; refres
     return () => { alive = false; };
   }, [open, variantId, refresh]);
 
-  const when = new Intl.DateTimeFormat(lang === "ky" ? "ky-KG" : lang === "ru" ? "ru-RU" : "en-GB", { dateStyle: "medium", timeStyle: "short" });
   return (
     <details className="av-stockhist" onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}>
       <summary>{t("a.v.history")}</summary>
@@ -37,7 +37,7 @@ export function StockHistory({ variantId, refresh }: { variantId: string; refres
             <tbody>
               {rows.map((m) => (
                 <tr key={m.id}>
-                  <td>{when.format(new Date(m.at))}</td>
+                  <td>{formatDateTime(m.at, lang)}</td>
                   <td className={m.delta > 0 ? "av-stockhist__in" : "av-stockhist__out"}>{m.delta > 0 ? `+${m.delta}` : `−${-m.delta}`}</td>
                   <td>{t(`a.stock.${m.reason}` as MessageKey)}</td>
                   <td className="av-price">{m.stockAfter}</td>

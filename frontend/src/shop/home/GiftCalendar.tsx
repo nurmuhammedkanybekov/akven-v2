@@ -1,3 +1,4 @@
+import { formatDate } from "../../lib/dates";
 import { Button } from "../../components/Button";
 import { useT } from "../../i18n/I18n";
 import type { MessageKey } from "../../i18n/en";
@@ -32,7 +33,6 @@ export function GiftCalendar() {
   const { t, lang } = useT();
   const days = upcomingHolidays();
   const next = days[0];
-  const fmt = new Intl.DateTimeFormat(lang === "en" ? "en-GB" : lang === "ru" ? "ru-RU" : "ky-KG", { day: "numeric", month: "long", timeZone: "UTC" });
 
   return (
     <section className="av-block" aria-labelledby="gift-title" data-reveal>
@@ -51,7 +51,7 @@ export function GiftCalendar() {
           <ol className="av-dates" tabIndex={0}>
             {days.map((h, i) => (
               <li key={h.key} className={i === 0 ? "is-next" : undefined}>
-                <span className="av-dates__day">{fmt.format(h.date)}</span>
+                <span className="av-dates__day">{formatDate(h.date, lang, { day: "numeric", month: "long", timeZone: "UTC" })}</span>
                 <strong>{t(h.key)}</strong>
                 <span className="av-dates__left av-num">{t("gift.inDays", { n: h.days })}</span>
               </li>

@@ -100,7 +100,7 @@ export function GiftPage() {
               ))}
             </div>
             {picks.loading && !picks.data ? <Skeleton height={220} /> : (
-              <div className="av-grid-products av-giftb__picks">
+              <div className="av-grid-products av-rail av-giftb__picks">
                 {(picks.data?.items ?? []).map((p, i) => <ProductCard key={p.slug} product={p} to={`/products/${p.slug}`} tint={(i % 6) + 1} />)}
               </div>
             )}

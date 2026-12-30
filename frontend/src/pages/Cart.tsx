@@ -196,7 +196,7 @@ function FillTheBox({ pairsToGo, pct, inBag }: { pairsToGo: number; pct: number;
   return (
     <section className="av-fillbox" aria-labelledby="fill-title">
       <h2 id="fill-title">{pairsToGo > 0 && pct > 0 ? t("fill.title", { n: pairsToGo, pct }) : t("fill.titlePlain")}</h2>
-      <div className="av-grid-products av-fillbox__grid">
+      <div className="av-grid-products av-rail av-fillbox__grid">
         {items.map((p, i) => <ProductCard key={p.slug} product={p} to={`/products/${p.slug}`} tint={(i % 6) + 1} />)}
       </div>
     </section>

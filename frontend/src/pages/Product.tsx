@@ -297,7 +297,7 @@ function MatchFamily({ product }: { product: ProductDetail }) {
         <h2 id="match-title">{t("pdp.match")}</h2>
         <p className="av-small">{t("pdp.matchS")}</p>
       </header>
-      <div className="av-grid-products">{items.slice(0, 4).map((p, i) => <ProductCard key={p.slug} product={p} to={`/products/${p.slug}`} tint={((i + 1) % 6) + 1} />)}</div>
+      <div className="av-grid-products av-rail">{items.slice(0, 4).map((p, i) => <ProductCard key={p.slug} product={p} to={`/products/${p.slug}`} tint={((i + 1) % 6) + 1} />)}</div>
     </section>
   );
 }
@@ -311,7 +311,7 @@ function MoreLikeThis({ product }: { product: ProductDetail }) {
   return (
     <section className="av-block" aria-labelledby="more-title">
       <header className="av-block__head"><h2 id="more-title">{t("pdp.more")}</h2></header>
-      <div className="av-grid-products">{items.map((p, i) => <ProductCard key={p.slug} product={p} to={`/products/${p.slug}`} tint={((i + 3) % 6) + 1} />)}</div>
+      <div className="av-grid-products av-rail">{items.map((p, i) => <ProductCard key={p.slug} product={p} to={`/products/${p.slug}`} tint={((i + 3) % 6) + 1} />)}</div>
     </section>
   );
 }

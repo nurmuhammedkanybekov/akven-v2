@@ -1,3 +1,4 @@
+import { formatDate, type DateLang } from "../lib/dates";
 import { useState } from "react";
 import { adminAuditLog } from "../api/endpoints";
 import type { AuditArea, AuditLine } from "../api/types";
@@ -52,8 +53,7 @@ function changes(before: Json | null, after: Json | null): Array<{ key: string; 
   }
   return out;
 }
-const LOCALE = { en: "en-GB", ru: "ru-RU", ky: "ky-KG" } as const;
-const day = (iso: string, lang: keyof typeof LOCALE) => new Date(iso).toLocaleDateString(LOCALE[lang], { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const day = (iso: string, lang: DateLang) => formatDate(new Date(iso), lang, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 const time = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
 function AuditList() {

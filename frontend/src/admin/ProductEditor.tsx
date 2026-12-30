@@ -1,3 +1,4 @@
+import { formatDateTime } from "../lib/format";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ApiError } from "../api/client";
@@ -201,7 +202,7 @@ export function ProductEditor() {
               {!history ? <div className="av-row"><Button variant="secondary" size="sm" onClick={showHistory}>{t("a.pe.showHistory")}</Button></div> : (
                 <ul className="av-history">
                   {history.length === 0 && <li className="av-small">{t("a.pe.noHistory")}</li>}
-                  {history.map((h) => <li key={h.id}><span>{actionLabel(h.action, t)}</span><time className="av-small av-muted" dateTime={h.createdAt}>{new Date(h.createdAt).toLocaleString()}</time></li>)}
+                  {history.map((h) => <li key={h.id}><span>{actionLabel(h.action, t)}</span><time className="av-small av-muted" dateTime={h.createdAt}>{formatDateTime(h.createdAt)}</time></li>)}
                 </ul>
               )}
             </section>

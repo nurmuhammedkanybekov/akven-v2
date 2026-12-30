@@ -75,7 +75,8 @@ const I18nContext = createContext<I18nValue>({ lang: "en", setLang: () => {}, t:
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(savedLang);
   activeLang = lang;
-  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  // Before the children draw, because dates read it (lib/dates.ts).
+  document.documentElement.lang = lang;
   const setLang = useCallback((l: Lang) => {
     try { localStorage.setItem(KEY, l); } catch { /* the choice just will not persist */ }
     if (DICTS[l]) setLangState(l); else void loadLang(l).then(() => setLangState(l));

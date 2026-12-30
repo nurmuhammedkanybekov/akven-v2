@@ -145,7 +145,7 @@ function SockRow({ p, open, onToggle, lines, onSet }: { p: ProductSummary; open:
           <span className="av-small av-muted">{p.minPrice != null && t("case.from", { price: money(Number(p.minPairPrice ?? p.minPrice)) })}{p.section && ` · ${p.section.name}`}</span>
           <span className="av-prodcell__dots" aria-hidden="true">{p.colors.slice(0, 8).map((c) => <i key={c} style={{ background: c }} />)}</span></span>
         {inCase > 0 && <span className="av-casebuild__badge">{t("bag.pairs", { n: inCase })}</span>}
-        <span aria-hidden="true" className="av-casebuild__chev">{open ? "▴" : "▾"}</span>
+        <span aria-hidden="true" className="av-casebuild__chev">+</span>
       </button>
       {open && (
         <div className="av-casebuild__variants">

@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Price } from "../components/Price";
 import { I18nProvider } from "../i18n/I18n";
+import { formatDateTime, formatDay } from "../lib/format";
 import { openStatus, weekdayNames } from "../lib/hours";
 import { CurrencySwitch, toSom } from "../shop/useMoney";
 
@@ -37,6 +38,15 @@ describe("opening hours, in Bishkek time", () => {
   it("names the days in the visitor's language, Monday first", () => {
     expect(weekdayNames("en")[0]).toBe("Monday");
     expect(weekdayNames("ru")[6]).toMatch(/^Воскресенье$/i);
+    // Chrome has no Kyrgyz and would write "Mon"; the names are our own.
+    expect(weekdayNames("ky", "short")).toEqual(["Дүй", "Шей", "Шар", "Бей", "Жума", "Ишм", "Жек"]);
+  });
+
+  it("writes dates in the language of the page", () => {
+    expect(formatDay("2026-12-30", "ky")).toBe("30-дек 2026");
+    expect(formatDay("2026-12-30", "ru")).toMatch(/^30 дек/);
+    expect(formatDay("2026-12-30", "en")).toBe("30 Dec 2026");
+    expect(formatDateTime("2026-12-30T08:05:00", "ky")).toBe("30-дек 2026, 08:05");
   });
 });
 

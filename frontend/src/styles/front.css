@@ -636,3 +636,51 @@ img[data-stage] { background: var(--pic); }
   .av-table--cards td:last-child .av-btn--ghost { margin: 0 var(--space-5) 0 0; padding-inline: 0; text-decoration: underline; text-underline-offset: 4px; }
 }
 @media (max-width: 479px) { .av-tiles4 strong { font-size: clamp(1.25rem, 6.4vw, 1.75rem); letter-spacing: -0.02em; } }
+
+/* ---------- Second look: smaller things that repeat on every page ---------- */
+/* One arrow for every list to choose from, a clear step away from the edge (each browser draws its own otherwise). */
+.av-select { appearance: none; padding-right: 2.5rem; text-overflow: ellipsis; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%237b8192' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 4 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.9rem center; background-size: 12px; }
+.av-family__field .av-select { padding: 0 1.5rem 0 10px; background-position: right 0.5rem center; }
+.av-whole3__copy h1 { max-width: 18em; text-wrap: balance; }
+.av-casebuild__chev { width: 1.25rem; text-align: center; font-size: 1.375rem; font-weight: 300; line-height: 1; color: var(--ink-2); transition: transform 0.3s var(--ease-out); }
+.av-casebuild__sock.is-open .av-casebuild__chev { transform: rotate(45deg); }
+.av-quote__contact legend { margin-bottom: var(--space-2); }
+.av-fr__matchbadge { left: 4px; right: auto; bottom: 4px; max-width: calc(100% - 8px); padding: 2px 6px; border-radius: 3px; background: var(--paper); color: var(--validated); font-size: 0.6875rem; font-weight: 500; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.av-giftstep__n { background: none; border: 1px solid var(--line-strong); color: var(--text); font-weight: 400; }
+.av-narrow .av-page__head + .av-lead, .av-narrow .av-lead { margin-bottom: var(--space-4); }
+@media (max-width: 719px) {
+  /* Rows of suggestions move sideways instead of making the page twice as long; the next sock looks in from the edge. */
+  .av-grid-products.av-rail { display: grid; grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: 42%; gap: var(--space-4); margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .av-grid-products.av-rail::-webkit-scrollbar { display: none; }
+  .av-rail > * { scroll-snap-align: start; min-width: 0; }
+  /* Who buys wholesale: a small picture beside the words. */
+  .av-whole3__who { gap: 0; }
+  .av-whole3__who li { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 4px var(--space-4); padding: var(--space-4) 0; border-top: 1px solid var(--line); }
+  .av-whole3__fan { grid-row: 1 / span 4; height: 8rem; margin: 0; border-radius: var(--radius-sm); }
+  .av-whole3__fan .av-hung:not(:nth-child(2)) { display: none; }
+  .av-whole3__who li > :not(.av-whole3__fan) { grid-column: 2; }
+  /* The gift box: steps under one another without a frame around each. */
+  .av-giftstep { padding: var(--space-5) 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+  .av-giftb__done .av-btn { width: 100%; }
+  .av-casebuild__shelf { grid-template-columns: minmax(0, 1fr); }
+  .av-quote__form { padding: 0; border: 0; background: none; box-shadow: none; }
+  /* Open every day at the same hours: one line says it, and the days stand in one row with today marked. */
+  .av-week--same { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 0; }
+  .av-week--same li { display: grid; justify-items: center; text-align: center; padding: var(--space-2) 0; border: 0; border-top: 2px solid var(--line); }
+  .av-week--same li.is-today { border-top-color: var(--validated); }
+  .av-week--same li > span:last-child, .av-week--same em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .av-sizes__table :is(th, td), .av-sizes__table tbody th { padding: 10px 6px; font-size: 0.8125rem; letter-spacing: 0; }
+  .av-sizes__table :is(th, td):first-child { padding-left: 10px; }
+  .av-sizes__table thead th { letter-spacing: 0; text-transform: none; font-size: 0.8125rem; white-space: normal; vertical-align: bottom; }
+}
+@media (max-width: 359px) { .av-week--same { font-size: 0.8125rem; letter-spacing: -0.02em; } }
+/* The family's section goes dark with the page instead of shining in the middle of it. */
+:root[data-theme="dark"] .av-fam { background: var(--surface-2); }
+:root[data-theme="dark"] .av-fam :is(h2, p, strong, span:not([aria-hidden]), a) { color: var(--text); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .av-fam { background: var(--surface-2); } :root:not([data-theme="light"]) .av-fam :is(h2, p, strong, span:not([aria-hidden]), a) { color: var(--text); } }
+.av-ladder2__pct[data-on="true"] { color: var(--paper); }
+/* On a phone "Quick view" is a small plus under the heart, so it never covers the sock. Its name stays for screen readers. */
+@media (max-width: 719px) {
+  .av-card-wrap .av-quick { right: 10px; left: auto; bottom: 10px; display: grid; place-items: center; width: 40px; min-width: 0; height: 40px; min-height: 0; padding: 0; border-radius: 50%; font-size: 0; }
+  .av-card-wrap .av-quick::before { content: ""; position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; background: linear-gradient(currentColor, currentColor) center / 14px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 14px no-repeat; }
+}

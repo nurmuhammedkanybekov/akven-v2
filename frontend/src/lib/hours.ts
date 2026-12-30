@@ -1,3 +1,4 @@
+import { formatDate, type DateLang } from "./dates";
 import type { PickupPoint } from "../api/types";
 
 /**
@@ -48,11 +49,11 @@ export function openStatus(p: Pick<PickupPoint, "opensAt" | "closesAt" | "openDa
   return { kind: "unknown" };
 }
 
-/** Monday ... Sunday in the visitor's language ("пн", "дүй" ...), from the browser itself. */
-export function weekdayNames(lang: string, style: "long" | "short" = "long"): string[] {
+/** Monday ... Sunday in the visitor's language ("Пн", "Дүй" ...). */
+export function weekdayNames(lang: DateLang, style: "long" | "short" = "long"): string[] {
   const monday = new Date(Date.UTC(2024, 0, 1)); // a Monday
   return Array.from({ length: 7 }, (_, i) => {
-    const name = new Date(monday.getTime() + i * 86_400_000).toLocaleDateString(lang, { weekday: style, timeZone: "UTC" });
+    const name = formatDate(new Date(monday.getTime() + i * 86_400_000), lang, { weekday: style, timeZone: "UTC" });
     return name.charAt(0).toUpperCase() + name.slice(1);
   });
 }

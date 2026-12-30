@@ -76,7 +76,7 @@ export function VisitPage() {
               {point.openDays === EVERY_DAY && (
                 <p className="av-visit-card__big">{t("hours.everyDay")} <strong>{shortTime(point.opensAt)}–{shortTime(point.closesAt)}</strong></p>
               )}
-              <ul className="av-week av-week--tags">
+              <ul className={`av-week av-week--tags${point.openDays === EVERY_DAY ? " av-week--same" : ""}`}>
                 {weekdayNames(lang, "short").map((name, d) => {
                   const today = bishkekNow(new Date()).day === d;
                   return (

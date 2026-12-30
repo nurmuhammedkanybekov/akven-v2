@@ -48,7 +48,8 @@ export function TwoNames({ page = false }: { page?: boolean }) {
           </figure>
         </div>
         <p className="av-names__horn">{t("names.horn")}</p>
-        <p className="av-names__lead">{t("story.lead")}</p>
+        {/* On the story page the letter right below says the same, so it is not said twice. */}
+        {!page && <p className="av-names__lead">{t("story.lead")}</p>}
         {!page && <Button to="/story" variant="secondary">{t("names.cta")}</Button>}
       </div>
     </section>
