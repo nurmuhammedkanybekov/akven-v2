@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { useNoIndex } from "../hooks/usePageMeta";
 import { useT } from "../i18n/I18n";
 import { useShopInfo } from "../shop/useShopInfo";
@@ -19,7 +18,7 @@ export function DemoNote() {
   useNoIndex();
   return (
     <p className="av-ann__text av-ann__text--demo" role="note">
-      <span className="av-ann__run">{t("demo.ribbon")} <Link to="/visit">{t("demo.ribbonLink")}</Link></span>
+      <span className="av-ann__run"><span className="av-ann__long">{t("demo.how")} </span>{t("demo.ribbon")}</span>
     </p>
   );
 }

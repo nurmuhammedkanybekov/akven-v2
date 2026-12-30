@@ -1,19 +1,28 @@
 """
 The first picture of the shop: a family standing in its socks on a shyrdak, in the light of a window. The socks are
 knitted stitch by stitch (geometry, not a texture), with loose fibres; the clothes are draped by a cloth simulation.
-  python family.py out.png [width] [samples] [wide|tall]
+  python family.py out.png [width] [samples] [wide|tall] [mask]
+
+"mask" draws who stands where instead: dad red, mum green, the children blue. The page uses it to light up one of them.
   python family.py --finish wide.png tall.png public/media/scenes     the shop's WebP files, a little richer in colour
 """
 import sys, math, time, warnings, numpy as np, bpy
 from scipy.interpolate import PchipInterpolator
 from scipy import ndimage as nd
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
-if sys.argv[1] == "--finish":
+if sys.argv[1] == "--finish":                      # --finish wide.png tall.png mask.png folder
     wide, tall = (ImageEnhance.Color(ImageEnhance.Contrast(Image.open(p).convert("RGB")).enhance(1.09)).enhance(1.07) for p in sys.argv[2:4])
+    who, to = Image.open(sys.argv[4]).convert("RGB"), sys.argv[5]
     m = Image.new("L", (24, 20), 0); ImageDraw.Draw(m).ellipse([3, 3, 21, 17], fill=255)         # two folds of the tunic touch here
     if wide.width == 2560: wide.paste(wide.crop((2091, 350, 2115, 370)), (2094, 371), m.filter(ImageFilter.GaussianBlur(2)))
-    wide.save(sys.argv[4] + "/family.webp", quality=80, method=6); tall.save(sys.argv[4] + "/family-phone.webp", quality=80, method=6)
-    wide.resize((1440, round(1440 * wide.height / wide.width)), Image.LANCZOS).save(sys.argv[4] + "/family-1440.webp", quality=82, method=6); sys.exit()
+    cut = lambda im: im.crop((0, 0, im.width, round(im.width * 980 / 2560)))                     # the picture ends with the carpet
+    wide = cut(wide); wide.save(to + "/family.webp", quality=82, method=6)
+    wide.resize((1440, round(1440 * wide.height / wide.width)), Image.LANCZOS).save(to + "/family-1440.webp", quality=84, method=6)
+    tall.crop((0, 0, 1200, 826)).save(to + "/family-phone.webp", quality=82, method=6)
+    for name, one in zip(("him", "her", "kids"), who.split()):                                   # everything but this person, as a mask
+        a = cut(one).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.1)); im = Image.new("RGBA", a.size, (0, 0, 0, 0)); im.putalpha(a.point(lambda v: 255 - v))
+        im.save(to + f"/not-{name}.webp", quality=70, alpha_quality=70, method=6)
+    sys.exit()
 warnings.filterwarnings("ignore")
 OUT = sys.argv[1]; W = int(sys.argv[2]) if len(sys.argv) > 2 else 900; SPP = int(sys.argv[3]) if len(sys.argv) > 3 else 24
 VIEW = sys.argv[4] if len(sys.argv) > 4 else "wide"
@@ -215,6 +224,16 @@ def plain(name, hexc, rough=.9, bump=None):
     if bump: t = n.nodes.new("ShaderNodeTexNoise"); t.inputs["Scale"].default_value = bump; t.inputs["Detail"].default_value = 8; p = n.nodes.new("ShaderNodeBump"); p.inputs["Distance"].default_value = .02; p.inputs["Strength"].default_value = .25; n.links.new(t.outputs[0], p.inputs["Height"]); n.links.new(p.outputs[0], b.inputs["Normal"])
     return m
 
+def who_is_where(s, cam):
+    paint = {}
+    for k, c in {"dad": (1, 0, 0), "mum": (0, 1, 0), "kid": (0, 0, 1), "rest": (0, 0, 0)}.items():
+        m = bpy.data.materials.new("who-" + k); m.use_nodes = True; n = m.node_tree; n.nodes.clear(); e = n.nodes.new("ShaderNodeEmission"); e.inputs[0].default_value = (*c, 1); n.links.new(e.outputs[0], n.nodes.new("ShaderNodeOutputMaterial").inputs[0]); paint[k] = m
+    for o in s.objects:
+        if not hasattr(o.data, "materials"): continue
+        k = "dad" if o.name.startswith("dad") else "mum" if o.name.startswith("mum") or o.name == "skirt" else "kid" if o.name.startswith(("son", "baby", "romper")) else "rest"
+        o.data.materials.clear(); o.data.materials.append(paint[k])
+    s.world.node_tree.nodes["Background"].inputs[1].default_value = 0; s.cycles.max_bounces = 0; s.cycles.use_denoising = False; s.view_settings.view_transform = "Raw"; s.view_settings.look = "None"; s.view_settings.exposure = 0
+
 def main():
     t0 = time.time(); bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.render.engine = "CYCLES"; s.cycles.device = "CPU"
     D = math.radians; F = -90                                 # the feet point at the camera (-y)
@@ -257,5 +276,6 @@ def main():
     import os
     if os.environ.get('CROP'): s.render.use_border = s.render.use_crop_to_border = True; s.render.border_min_x, s.render.border_max_x, s.render.border_min_y, s.render.border_max_y = map(float, os.environ['CROP'].split(','))
     s.render.image_settings.file_format = "PNG"; s.render.filepath = OUT; print("built %.0fs" % (time.time() - t0), flush=True)
+    if sys.argv[-1] == "mask": who_is_where(s, cam)
     import os; s.render.filepath = os.path.abspath(OUT); bpy.ops.render.render(write_still=True); print("done %.0fs" % (time.time() - t0), flush=True)
 main()

@@ -4,8 +4,9 @@ import { DemoNote, useDemoMode } from "./DemoRibbon";
 import { Logo } from "../brand/Logo";
 import { LanguageSwitch, useT } from "../i18n/I18n";
 import type { MessageKey } from "../i18n/en";
-import { BagIcon, CloseIcon, HeartIcon, MenuIcon, PinIcon, SearchIcon, UserIcon } from "./icons";
+import { BagIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon } from "./icons";
 import { CurrencySwitch } from "../shop/useMoney";
+import { Preferences } from "./Preferences";
 import { SearchOverlay } from "./SearchOverlay";
 
 const NAV: Array<{ to: string; key: MessageKey }> = [
@@ -57,6 +58,7 @@ export function Header({ cartCount = 0, savedCount = 0, accountTo = "/login", ac
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const logoRef = useRef<HTMLAnchorElement>(null);
+  const actionsRef = useRef<HTMLDivElement>(null);
   // The menu links must never be cut off: when they do not fit beside the logo (a long language, a narrow window),
   // the header switches to the menu button instead.
   // 0: the links as designed, 1: a little tighter, 2: the menu button.
@@ -83,7 +85,7 @@ export function Header({ cartCount = 0, savedCount = 0, accountTo = "/login", ac
       const tightW = links.reduce((w, a) => w + a.scrollWidth, 0) + tgap * Math.max(0, links.length - 1);
       if (!tight) nav.classList.remove("is-tight");
       if (compact) bar.classList.add("is-compact");
-      const room = (bar.clientWidth - logo.offsetWidth - 2 * (parseFloat(getComputedStyle(bar).columnGap) || 0)) / 2;
+      const room = bar.clientWidth - logo.offsetWidth - (actionsRef.current?.offsetWidth ?? 0) - 2 * (parseFloat(getComputedStyle(bar).columnGap) || 0);
       setFit(full <= room - 2 ? 0 : tightW <= room - 2 ? 1 : 2);
     };
     const ro = new ResizeObserver(() => check());
@@ -124,11 +126,10 @@ export function Header({ cartCount = 0, savedCount = 0, accountTo = "/login", ac
       <div className="av-ann">
         <div className="av-container av-ann__bar">
           {demo ? <DemoNote /> : <AnnText key={msg} text={t(MESSAGES[msg])} />}
-          <div className="av-ann__langs">
-            <CurrencySwitch />
-            <span className="av-ann__sep" aria-hidden="true" />
-            <LanguageSwitch />
-            {extra && <><span className="av-ann__sep" aria-hidden="true" />{extra}</>}
+          <div className="av-ann__side">
+            <NavLink to="/wholesale">{t("nav.wholesale")}</NavLink>
+            <NavLink to="/visit">{t("nav.visit")}</NavLink>
+            <Preferences extra={extra} />
           </div>
         </div>
       </div>
@@ -139,13 +140,11 @@ export function Header({ cartCount = 0, savedCount = 0, accountTo = "/login", ac
                     aria-label={open ? t("nav.close") : t("nav.open")} onClick={() => setOpen(!open)}>
               {open ? <CloseIcon /> : <MenuIcon />}
             </button>
+            <Link ref={logoRef} to="/" className="av-header__logo" aria-label={t("nav.home")}><Logo height={32} write /></Link>
             <nav ref={navRef} className={`av-nav${fit === 1 ? " is-tight" : ""}`} aria-label={t("nav.main")}>
               {NAV.map((n) => <NavLink key={n.to} to={n.to}>{t(n.key)}</NavLink>)}
             </nav>
-            <Link ref={logoRef} to="/" className="av-header__logo" aria-label={t("nav.home")}><Logo height={38} write /></Link>
-            <div className="av-header__actions">
-              <NavLink className="av-header__biz" to="/wholesale">{t("nav.wholesale")}</NavLink>
-              <Link className="av-icon-btn av-hide-md" to="/visit" aria-label={t("nav.visit")} title={t("nav.visit")}><PinIcon /></Link>
+            <div ref={actionsRef} className="av-header__actions">
               <button type="button" className="av-icon-btn" aria-label={t("nav.search")} aria-keyshortcuts="/" onClick={() => setSearching(true)}><SearchIcon /></button>
               <Link className="av-icon-btn av-hide-md" to="/saved" aria-label={t("nav.saved", { n: savedCount })}>
                 <HeartIcon />
@@ -170,7 +169,8 @@ export function Header({ cartCount = 0, savedCount = 0, accountTo = "/login", ac
           <NavLink to="/sizes" style={{ "--i": NAV.length } as React.CSSProperties}>{t("nav.findSize")}</NavLink>
           <NavLink to="/family" style={{ "--i": NAV.length + 1 } as React.CSSProperties}>{t("nav.family")}</NavLink>
           <NavLink to="/wholesale" style={{ "--i": NAV.length + 2 } as React.CSSProperties}>{t("nav.wholesale")}</NavLink>
-          <NavLink to="/saved" style={{ "--i": NAV.length + 3 } as React.CSSProperties}>{t("nav.savedTitle")}</NavLink>
+          <NavLink to="/visit" style={{ "--i": NAV.length + 3 } as React.CSSProperties}>{t("nav.visit")}</NavLink>
+          <NavLink to="/saved" style={{ "--i": NAV.length + 4 } as React.CSSProperties}>{t("nav.savedTitle")}</NavLink>
         </div>
         <div className="av-mobile-nav__langs">
           <LanguageSwitch />

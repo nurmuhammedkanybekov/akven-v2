@@ -179,12 +179,9 @@
 /* The top bar's message, clear of the switches on both sides. */
 .av-ann__bar { justify-content: center; }
 .av-ann__text { flex: 1; min-width: 0; margin: 0 15rem 0 0; padding: 0; overflow: hidden; white-space: nowrap; text-align: center; }
-@media (min-width: 1280px) { .av-ann__text { margin-inline: 16rem; } }
-@media (max-width: 799px) { .av-ann__text { margin-right: 11rem; text-align: left; letter-spacing: 0.02em; } }
 .av-ann__run { display: inline-block; }
 /* Narrow phones: the switches live in the menu, so the message gets the whole bar. */
 @media (max-width: 560px) {
-  .av-ann__langs { display: none; }
   .av-ann__text { margin: 0; text-align: center; }
 }
 
@@ -687,11 +684,9 @@
   .av-ann__bar { min-height: 44px; padding-block: 4px; }
   .av-ann__text { font-size: 0.6875rem; letter-spacing: 0.02em; text-align: center; }
 }
-@media (max-width: 560px) { .av-ann__text { margin: 0; text-align: center; } }
 /* Between phone and wide desktop the switches sit beside the message instead of over its end, so a long Kyrgyz
    switch row ("EN РУС КЫР · $ СОМ ₽") can never cover the text. */
 @media (min-width: 561px) and (max-width: 1279px) {
-  .av-ann__langs { position: static; flex: none; }
   .av-ann__text { margin: 0; }
 }
 .av-casebuild__hint { flex-basis: 100%; margin: 0; color: var(--ink-2); }
@@ -922,7 +917,6 @@ img[data-stage] { transition: opacity 0.45s var(--ease-out); }
 p { text-wrap: pretty; }
 
 /* Demo mode: the announcement bar says so (DemoNote). The tag is gold on the dark bar, the link underlined. */
-.av-ann__text--demo a { color: inherit; font-weight: 500; text-underline-offset: 3px; white-space: nowrap; }
 
 /* Owners: a variant's stock history (the ledger), opened on demand. */
 .av-stockhist { margin-top: var(--space-3); }

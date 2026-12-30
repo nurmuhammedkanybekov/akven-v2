@@ -17,7 +17,6 @@ async function renderWith(payments: "SIMULATED" | "NONE") {
 it("in demo mode, every page says that card payment is not live yet and asks search engines not to list it", async () => {
   await renderWith("SIMULATED");
   expect(await screen.findByRole("note")).toHaveTextContent(/Card payments are not live yet/);
-  expect(screen.getByRole("link", { name: "Find us" })).toHaveAttribute("href", "/visit");
   // The tag is set in an effect that React runs just after the note is drawn, so wait for it rather than check once.
   await waitFor(() => expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute("content", "noindex"));
 });

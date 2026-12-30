@@ -412,14 +412,14 @@ try {
     await page.getByRole("button", { name: "Кыргызча" }).first().click();
     await page.getByRole("heading", { level: 1, name: /Корей байпактары/ }).waitFor();
     await page.getByRole("button", { name: "English" }).first().click();
-    await page.getByRole("heading", { level: 1, name: /Korean socks\s*for the whole family/ }).waitFor();
+    await page.getByRole("heading", { level: 1, name: /Korean socks\s*for him, for her, for kids/ }).waitFor();
   });
 
   await step("the home page opens on the socks; the shelves, the Dordoi scene, the gift sets with the collection box and calendar work; the fitting room and the stall notes have their own pages", async () => {
     await page.goto(`${BASE}/`);
-    await page.getByRole("heading", { name: /Korean socks\s*for the whole family/ }).waitFor();
-    await page.getByRole("heading", { level: 1, name: "Korean socks for the whole family." }).waitFor();
-    assert.equal(await page.locator(".av-front").getByRole("link", { name: "Women" }).getAttribute("href"), "/women");
+    await page.getByRole("heading", { name: /Korean socks\s*for him, for her, for kids/ }).waitFor();
+    await page.getByRole("heading", { level: 1, name: "Korean socks for him, for her, for kids" }).waitFor();
+    assert.equal(await page.locator(".av-front").getByRole("link", { name: "for her" }).getAttribute("href"), "/women");
     await page.getByRole("link", { name: /For her/ }).waitFor();
     await page.getByRole("heading", { name: /Bestsellers|New on the shelf/ }).waitFor();
     await page.getByRole("group", { name: "Show socks for" }).getByRole("button", { name: "Women" }).click();

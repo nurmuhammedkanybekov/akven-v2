@@ -151,13 +151,8 @@
 .av-ann { background: var(--black-deep); color: var(--on-black); font-size: 0.75rem; letter-spacing: 0.08em; overflow: hidden; }
 .av-ann__bar { display: flex; align-items: center; justify-content: center; gap: var(--space-4); min-height: 36px; position: relative; }
 .av-ann__text { text-align: center; animation: av-ann-in 0.6s var(--ease) both; padding-right: 7.5rem; }
-@media (min-width: 800px) { .av-ann__text { padding-right: 13rem; } }
-@media (min-width: 1280px) { .av-ann__text { padding-right: 0; } }
 @keyframes av-ann-in { from { transform: translateY(110%); } to { transform: none; } }
-.av-ann__langs { position: absolute; right: var(--gutter); display: flex; align-items: center; gap: var(--space-2); }
-.av-ann__sep { width: 1px; height: 1rem; background: color-mix(in srgb, currentColor 35%, transparent); }
 /* On a phone the bar keeps only the languages; the currency switch is in the menu. */
-@media (max-width: 799px) { .av-ann__langs > .av-langs:first-child, .av-ann__sep { display: none; } }
 
 .av-langs { display: flex; gap: 2px; }
 .av-langs button { border: 0; background: transparent; color: inherit; cursor: pointer; padding: 6px 8px; border-radius: var(--radius-sm); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; opacity: 0.72; }
@@ -183,9 +178,6 @@
 .av-header__bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; min-height: 72px; gap: var(--space-3); transition: min-height var(--dur) var(--ease); }
 .av-header__logo { color: var(--ink); justify-self: center; grid-column: 2; grid-row: 1; padding-inline: var(--space-4); --logo-amp: var(--accent); display: flex; }
 .av-header__logo svg { transition: height var(--dur) var(--ease); }
-.av-header__biz { display: none; margin-right: var(--space-3); font-size: 0.875rem; font-weight: 500; text-decoration: none; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; white-space: nowrap; transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease); }
-.av-header__biz:hover, .av-header__biz[aria-current="page"] { border-color: var(--ink); }
-@media (min-width: 1180px) { .av-header__biz { display: inline-flex; } }
 .av-nav { display: none; gap: clamp(var(--space-3), 1.4vw, var(--space-5)); grid-column: 1; grid-row: 1; min-width: 0; overflow: hidden; }
 .av-nav a { position: relative; text-decoration: none; font-size: 0.9375rem; font-weight: 500; letter-spacing: -0.01em; padding: 26px 0; white-space: nowrap; }
 .av-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 18px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform 0.35s var(--ease); }

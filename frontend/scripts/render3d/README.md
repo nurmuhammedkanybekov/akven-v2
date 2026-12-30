@@ -32,7 +32,8 @@ stitches, loose fibres and window light, seen through a camera. It takes 5 to 10
 ```bash
 python scripts/render3d/family.py wide.png 2560 72        # computers
 python scripts/render3d/family.py tall.png 1200 72 tall   # phones
-python scripts/render3d/family.py --finish wide.png tall.png public/media/scenes
+python scripts/render3d/family.py mask.png 1440 16 wide mask      # who stands where, for the light on one person
+python scripts/render3d/family.py --finish wide.png tall.png mask.png public/media/scenes
 ```
 
 The rest takes about half an hour on four cores. `0/1` is the part to render: `0/2` and `1/2` in two terminals share the work.

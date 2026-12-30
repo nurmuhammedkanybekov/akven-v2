@@ -1,42 +1,66 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Button } from "../../components/Button";
 import { useT } from "../../i18n/I18n";
 import { upcomingHolidays } from "./GiftCalendar";
 
-/** The next gift holiday, when it is within six weeks: one quiet link beside the shelves. */
+const WHO = ["him", "her", "kids"] as const;
+type Who = (typeof WHO)[number];
+const SHELF: Record<Who, string> = { him: "/men", her: "/women", kids: "/kids" };
+
+/** The next gift holiday, when it is within six weeks. */
 function Season() {
   const { t } = useT();
   const next = upcomingHolidays()[0];
   if (!next || next.days > 42) return null;
+  const name = t(next.key);
   return (
-    <Link to="/gifts" className="av-front__season">
-      {next.days === 0 ? t("season.today", { name: t(next.key) }) : t("season.in", { name: t(next.key), n: next.days })}
-    </Link>
+    <p className="av-front__season">
+      {next.days === 0 ? t("season.today", { name }) : next.days === 1 ? t("season.tomorrow", { name }) : t("season.in", { name, n: next.days })}
+      <Link to="/gifts">{t("nav.gifts")}</Link>
+    </p>
   );
 }
 
 /**
- * The first screen: a family standing in its Korean socks on a Kyrgyz shyrdak, with the headline and the three shelves
- * on the floor in front of them. The picture is a 3D render (scripts/render3d/family.py); phones get their own framing.
+ * The first screen: a family standing in its Korean socks on a Kyrgyz shyrdak, and one sentence whose words are the way
+ * into the shop. Pointing at a word, or at a person, leaves that person in the light while the others step back. The
+ * picture and the outlines of the people come from one 3D scene (scripts/render3d/family.py).
  */
 export function Hero() {
   const { t } = useT();
+  const [who, setWho] = useState<Who | null>(null);
+  // A finger has no hover: a tap simply opens the shelf.
+  const light = (w: Who) => ({
+    onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType !== "touch") setWho(w); },
+    onPointerLeave: () => setWho(null),
+  });
   return (
-    <section className="av-front" aria-labelledby="hero-title">
-      <picture>
-        <source media="(max-width: 767px)" srcSet="/media/scenes/family-phone.webp" width={1200} height={1740} />
-        <img
-          src="/media/scenes/family.webp" srcSet="/media/scenes/family-1440.webp 1440w, /media/scenes/family.webp 2560w" sizes="100vw"
-          alt={t("hero6.pic")} width={2560} height={1434} decoding="async" {...{ fetchpriority: "high" }}
-        />
-      </picture>
+    <section className="av-front" aria-labelledby="hero-title" data-who={who ?? undefined}>
+      <div className="av-front__stage">
+        <picture>
+          <source media="(max-width: 767px)" srcSet="/media/scenes/family-phone.webp" width={1200} height={826} />
+          <img
+            src="/media/scenes/family.webp" srcSet="/media/scenes/family-1440.webp 1440w, /media/scenes/family.webp 2560w" sizes="100vw"
+            alt={t("hero6.pic")} width={2560} height={980} decoding="async" {...{ fetchpriority: "high" }}
+          />
+        </picture>
+        {WHO.map((w) => <span key={w} className={`av-front__veil av-front__veil--${w}`} aria-hidden="true" />)}
+        {/* The people are links too. The same links stand in the sentence, so the keyboard and screen readers skip these. */}
+        {WHO.map((w) => <Link key={w} to={SHELF[w]} className={`av-front__person av-front__person--${w}`} aria-hidden="true" tabIndex={-1} {...light(w)} />)}
+      </div>
       <div className="av-container av-front__copy">
-        <h1 id="hero-title">{t("hero6.title1")} {t("hero6.title2")}</h1>
-        <div className="av-row">
-          <Button to="/women">{t("nav.women")}</Button>
-          <Button to="/men">{t("nav.men")}</Button>
-          <Button to="/kids">{t("nav.kids")}</Button>
-        </div>
+        <h1 id="hero-title">
+          <span className="av-front__lead">{t("hero7.lead")}</span>{" "}
+          <span className="av-front__who">
+            {WHO.map((w, i) => (
+              <span key={w}>
+                {i > 0 && " "}
+                <Link to={SHELF[w]} data-w={w} {...light(w)} onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) setWho(w); }} onBlur={() => setWho(null)}>{t(`hero7.${w}`)}</Link>
+                {i < WHO.length - 1 && ","}
+              </span>
+            ))}
+          </span>
+        </h1>
         <Season />
       </div>
     </section>
