@@ -19,8 +19,11 @@
 #   openssl enc -d -aes-256-cbc -pbkdf2 -pass file:<key file> -in backups/<file>.enc -out <file>
 set -eu
 
+# Customer data: only this user may open the folder and the files, also in the moments before they are encrypted.
+umask 077
 stamp=$(date +%Y-%m-%d-%H%M)
 mkdir -p backups
+chmod 700 backups
 
 docker compose exec -T db pg_dump -U akven -d akven --no-owner | gzip > "backups/akven-$stamp.sql.gz"
 docker compose run --rm --no-deps --user 0 -v "$PWD/backups:/backups" --entrypoint sh backend \

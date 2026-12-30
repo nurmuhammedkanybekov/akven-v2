@@ -9,8 +9,7 @@ backend/target/
 .vscode/
 
 # Uploaded product photos (runtime data, not source)
-backend/data/
-/data/
+data/
 
 # Frontend (Node)
 frontend/node_modules/
@@ -20,6 +19,11 @@ frontend/dist/
 .env
 .env.*
 !*.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.enc
 
 # OS
 .DS_Store
