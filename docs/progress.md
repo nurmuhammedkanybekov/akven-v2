@@ -12,7 +12,7 @@ Where the project stands against the supervisor's milestones. Last updated 27 No
 
 ## The final system in numbers
 
-- 300 backend tests (11 on real PostgreSQL), 96% line coverage; 233 frontend tests; a 29-step browser journey in three
+- 300 backend tests (11 on real PostgreSQL), 96% line coverage; 234 frontend tests; a 29-step browser journey in three
   languages, plus a customer journey in WebKit and Firefox.
 - 115 API endpoints, 26 database tables, 26 schema migrations and 20 demo-data migrations.
 - The shop and the administration in English, Russian and Kyrgyz.

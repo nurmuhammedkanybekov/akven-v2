@@ -38,7 +38,8 @@ export function NegotiationChat({ sku, quantity, disabled, onAccept }: Props) {
   const end = useRef<HTMLDivElement>(null);
 
   useEffect(() => { setTurns([]); setConversation(null); setError(null); }, [sku]);
-  useEffect(() => { end.current?.scrollIntoView?.({ block: "nearest" }); }, [turns]);
+  // Only once something was said: an untouched chat further down must not pull the page to itself when it opens.
+  useEffect(() => { if (turns.length > 0) end.current?.scrollIntoView?.({ block: "nearest" }); }, [turns]);
 
   if (!session) {
     return (

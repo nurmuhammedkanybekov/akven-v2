@@ -39,6 +39,21 @@ describe("NegotiationChat", () => {
     expect(onAccept).toHaveBeenCalledWith(offer, 2);
   });
 
+  it("leaves the page where it is until something was said", async () => {
+    negotiate.mockResolvedValue(offer);
+    const scroll = vi.fn();
+    const before = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = scroll;
+    try {
+      setup();
+      expect(scroll).not.toHaveBeenCalled();
+      await userEvent.type(screen.getByLabelText("Your message"), "hello");
+      await userEvent.click(screen.getByRole("button", { name: "Send" }));
+      await screen.findByText(/Best I can do/);
+      expect(scroll).toHaveBeenCalled();
+    } finally { Element.prototype.scrollIntoView = before; }
+  });
+
   it("keeps one conversation going, so the assistant remembers what was said", async () => {
     negotiate.mockResolvedValue(offer);
     setup();
