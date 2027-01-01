@@ -804,11 +804,7 @@
 .av-crafts__head h2, .av-crafts__head p { margin: 0; }
 .av-crafts__row { display: grid; grid-template-columns: minmax(0, 15rem) minmax(8rem, 1fr) minmax(0, 15rem); gap: var(--space-4); align-items: center; width: 100%; max-width: 62rem; }
 .av-crafts__cloth { display: grid; gap: var(--space-2); margin: 0; justify-items: center; }
-.av-crafts__cloth svg { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 22px 40px -30px rgb(15 25 48 / 0.6); }
-.av-crafts__bojagi { transform: rotate(-3deg); }
-.av-crafts__shyrdak { transform: rotate(2.5deg); }
-.av-crafts__seams { fill: none; stroke: #f7f1e3; stroke-width: 1.6; stroke-dasharray: 3 2; opacity: 0.9; }
-.av-crafts__horn { fill: none; stroke: #efe2c4; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.av-crafts__cloth img { width: 100%; height: auto; filter: drop-shadow(0 14px 16px rgb(40 28 14 / 0.28)); }
 .av-crafts__cloth figcaption { display: grid; gap: 2px; font-size: var(--text-small); color: var(--ink-2); }
 .av-crafts__word { font-family: var(--font-display); font-size: 1.5rem; color: var(--ink); }
 .av-crafts__route { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 6px; }
@@ -819,18 +815,12 @@
 .av-crafts__track path { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 @keyframes av-fly-x { from { left: 0; } to { left: 100%; } }
 @keyframes av-fly-y { 0% { transform: translateY(0) rotate(-20deg); } 50% { transform: translateY(-42px) rotate(0deg); } 100% { transform: translateY(0) rotate(12deg); } }
-.reveal .av-crafts:not(.is-in) .av-crafts__bojagi rect { opacity: 0; }
-.reveal .av-crafts.is-in .av-crafts__bojagi rect { animation: av-patch 0.5s calc(0.2s + var(--i, 0) * 0.07s) var(--ease-out) both; transform-box: fill-box; transform-origin: center; }
-@keyframes av-patch { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
-.reveal .av-crafts:not(.is-in) .av-crafts__horn { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
-.reveal .av-crafts.is-in .av-crafts__horn { stroke-dasharray: 1 1; animation: av-pen-in 1.4s calc(1.4s + var(--i, 0) * 0.25s) cubic-bezier(0.55, 0.1, 0.3, 1) both; }
 .av-crafts__socks { margin: 0; font-size: 1.05rem; color: var(--ink-2); }
 .av-crafts__socks [lang] { font-family: var(--font-display); font-size: 1.35rem; color: var(--ink); }
 @media (max-width: 640px) {
   .av-crafts__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .av-crafts__route { grid-column: 1 / -1; grid-row: 2; }
 }
-@media (prefers-reduced-motion: reduce) { .av-crafts__bojagi rect, .av-crafts__horn { animation: none !important; } }
 
 /* ---------- the ground every product picture stands on ----------
    A calm studio ground: one soft colour per sock (oat, blush, sage, mist, sand or lilac, chosen per product by

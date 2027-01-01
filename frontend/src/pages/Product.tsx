@@ -201,25 +201,7 @@ function ProductView({ product }: { product: ProductDetail }) {
             <li><StackIcon /><span>{t("pdp.p3")}</span></li>
           </ul>
 
-          {current && pricing && pricing.tiers.length > 0 && current.availableQty > 0 && (
-            <PriceLadder pricing={pricing} variant={current} onAdd={(packs) => {
-              flyToBag(document.querySelector(".av-pdp__main img"));
-              cart.add({ sku: current.sku, productSlug: product.slug, productName: product.name, variantLabel: label(current),
-                colorHex: current.colorHex, imageUrl: images[0]?.url ?? null, unitPrice: current.price }, Math.min(packs, current.availableQty), current.availableQty);
-            }} />
-          )}
           <FamilyFits category={product.category} />
-          <SizeFinder />
-
-          {current && current.availableQty > 0 && (
-            <NegotiationChat sku={current.sku} quantity={Math.min(quantity, current.availableQty)} onAccept={(offer, offeredQty) => {
-              const qty = Math.min(offeredQty, current.availableQty);
-              cart.add({ sku: current.sku, productSlug: product.slug, productName: product.name, variantLabel: label(current),
-                colorHex: current.colorHex, imageUrl: images[0]?.url ?? null, unitPrice: offer.offerPrice, negotiationSessionId: offer.sessionId }, qty, current.availableQty);
-              toast(t("pdp.addedAt", { pct: offer.validatedDiscountPct }));
-            }} />
-          )}
-
           {current && current.availableQty > 0 && typeof document !== "undefined" && createPortal(
             <div className={`av-stickybuy${buyHidden ? " is-on" : ""}`} aria-hidden={!buyHidden}>
               <span className="av-stickybuy__img"><ProductImage image={images[0] ? { ...images[0], alt: "" } : null} /></span>
@@ -231,6 +213,7 @@ function ProductView({ product }: { product: ProductDetail }) {
           )}
 
           <div className="av-accordion">
+            <SizeFinder />
             <details open>
               <summary>{t("pdp.details")}</summary>
               <dl className="av-specs">
@@ -249,6 +232,25 @@ function ProductView({ product }: { product: ProductDetail }) {
           </div>
         </div>
       </div>
+      {current && current.availableQty > 0 && (
+        <div className="av-pdp__more">
+        {current && pricing && pricing.tiers.length > 0 && current.availableQty > 0 && (
+          <PriceLadder pricing={pricing} variant={current} onAdd={(packs) => {
+            flyToBag(document.querySelector(".av-pdp__main img"));
+            cart.add({ sku: current.sku, productSlug: product.slug, productName: product.name, variantLabel: label(current),
+              colorHex: current.colorHex, imageUrl: images[0]?.url ?? null, unitPrice: current.price }, Math.min(packs, current.availableQty), current.availableQty);
+          }} />
+        )}
+        {current && current.availableQty > 0 && (
+          <NegotiationChat sku={current.sku} quantity={Math.min(quantity, current.availableQty)} onAccept={(offer, offeredQty) => {
+            const qty = Math.min(offeredQty, current.availableQty);
+            cart.add({ sku: current.sku, productSlug: product.slug, productName: product.name, variantLabel: label(current),
+              colorHex: current.colorHex, imageUrl: images[0]?.url ?? null, unitPrice: offer.offerPrice, negotiationSessionId: offer.sessionId }, qty, current.availableQty);
+            toast(t("pdp.addedAt", { pct: offer.validatedDiscountPct }));
+          }} />
+        )}
+        </div>
+      )}
       <MatchFamily product={product} />
       <Reviews slug={product.slug} />
       <MoreLikeThis product={product} />

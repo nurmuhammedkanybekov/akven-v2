@@ -203,7 +203,7 @@ Key design decisions (explained in [`docs/architecture.md`](docs/architecture.md
 |---|---|---|
 | Backend | `cd backend && mvn verify` | 300 tests (11 of them on real PostgreSQL), **96% line coverage**; the build fails below 80% |
 | Backend on PostgreSQL | see [`docs/development.md`](docs/development.md) | Migrations, constraints, and the last-pair and double-payment races over real HTTP |
-| Frontend | `cd frontend && npm test && npm run build` | 232 tests, including translation completeness and WCAG AA colour contrast |
+| Frontend | `cd frontend && npm test && npm run build` | 233 tests, including translation completeness and WCAG AA colour contrast |
 | End-to-end | `cd frontend && npm run e2e` | 29 steps in a real browser: the work of the owner, staff, customers (with and without an account) and the super admin, in three languages, with accessibility checks on every page |
 | Other browsers | `cd frontend && npm run e2e:browsers` (in CI) | The customer journey in WebKit (Safari) and Firefox, on a phone and a laptop |
 

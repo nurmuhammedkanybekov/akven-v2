@@ -18,6 +18,7 @@ export function StoryPage() {
   return (
     <>
       <TwoNames page />
+      <img className="av-storypic" src="/media/scenes/shelf.webp" srcSet="/media/scenes/shelf-1440.webp 1440w, /media/scenes/shelf.webp 2560w" sizes="100vw" alt="" width={2560} height={669} decoding="async" />
       <StoryLetter />
       <StoryJourney />
       <TwoCrafts story />
@@ -32,7 +33,7 @@ export function StoryPage() {
             <div className="av-row"><Button to="/visit">{t("story.cta")}</Button><Button to="/shop" variant="secondary">{t("best.all")}</Button></div>
           </div>
           <div className="av-story2__side">
-            <img className="av-story2__pic" src="/media/scenes/hero.webp" alt="" width={1619} height={1164} loading="lazy" decoding="async" />
+            <img className="av-story2__pic" src="/media/scenes/window-phone.webp" alt="" width={1200} height={900} loading="lazy" decoding="async" />
             <dl className="av-story2__facts">
               <div><dt>{t("story.started")}</dt><dd>{t("story.startedV")}</dd></div>
               <div><dt>{t("story.made")}</dt><dd>{t("story.madeV")}</dd></div>

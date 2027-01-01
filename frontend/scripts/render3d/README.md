@@ -36,5 +36,18 @@ python scripts/render3d/family.py mask.png 1440 16 wide mask      # who stands w
 python scripts/render3d/family.py --finish wide.png tall.png mask.png public/media/scenes
 ```
 
+The shelf on the home page and on Our Story, and the socks by the window, come from `shelf.py`, which borrows the yarn,
+the wood and the light from `family.py`. `band.png` is the paper band with the logo; keep it next to the output. The two
+cloths on Our Story, a bojagi and a shyrdak, come from `crafts.py`; `shyrdak.png` is the pattern of the felt.
+
+```bash
+cp scripts/render3d/band.png .
+python scripts/render3d/shelf.py close.png 2560 56 close   # the socks by the window
+python scripts/render3d/shelf.py wide.png 2560 56 wide     # the shelf, computers
+python scripts/render3d/shelf.py tall.png 1200 56 tall     # the shelf, phones
+python scripts/render3d/shelf.py --finish close.png wide.png tall.png public/media/scenes
+python scripts/render3d/crafts.py scripts/render3d/shyrdak.png public/media/scenes 900 24   # then delete the two .png files
+```
+
 The rest takes about half an hour on four cores. `0/1` is the part to render: `0/2` and `1/2` in two terminals share the work.
 Finished templates are skipped, so an interrupted run continues. A new product only needs steps 1 and 4.

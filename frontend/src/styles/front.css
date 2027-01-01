@@ -74,18 +74,38 @@
 }
 
 /* the shelves */
-.av-shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); margin-top: var(--space-5); }
-@media (min-width: 640px) { .av-shelves { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.av-shelfcard { display: grid; color: inherit; text-decoration: none; }
-.av-shelfcard__pic { display: block; aspect-ratio: 4 / 5; border-radius: var(--radius-sm); overflow: hidden; background: #e8e4dc; }
-.av-shelfcard__pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-slow) var(--ease-out); }
-.av-shelfcard__name { margin-top: var(--space-3); font-weight: 500; font-size: 1.0625rem; }
-@media (hover: hover) { .av-shelfcard:hover .av-shelfcard__pic img { transform: scale(1.03); } }
+/* the shelf with the six sections: one picture, a link over each compartment */
+.av-shelfhead2 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3) var(--space-6); margin-bottom: var(--space-5); }
+.av-shelfhead2 h2 { margin: 0; }
+.av-shelfhead2 nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
+.av-shelfhead2 a { color: var(--text); text-underline-offset: 4px; }
+.av-shelf6 { position: relative; }
+.av-shelf6 img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); }
+.av-shelf6 ul { position: absolute; inset: 0; display: grid; margin: 0; list-style: none; }
+.av-shelf6__go { position: relative; display: grid; align-content: end; height: 100%; color: inherit; text-decoration: none; }
+.av-shelf6__go:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.av-shelf6 strong { font-weight: 500; font-size: 1.0625rem; }
+@media (min-width: 768px) {
+  .av-shelf6 { padding-bottom: 5.25rem; }
+  .av-shelf6 ul { grid-template-columns: repeat(6, minmax(0, 27fr)); column-gap: 1.084%; padding: 0 1.084%; }
+  .av-shelf6__go { align-content: start; gap: 2px; }
+  .av-shelf6__go::before { content: ""; display: block; aspect-ratio: 27 / 45.8; margin-bottom: var(--space-3); }
+  .av-shelf6__go > span { font-size: var(--text-small); line-height: 1.4; color: var(--ink-2); }
+}
+@media (max-width: 767px) {
+  .av-shelfhead2 { gap: var(--space-2); margin-bottom: var(--space-3); }
+  .av-shelfhead2 nav { gap: 0 var(--space-5); }
+  .av-shelf6 { margin-inline: calc(var(--gutter) * -1); }
+  .av-shelf6 img { border-radius: 0; }
+  .av-shelf6 ul { grid-template: repeat(3, minmax(0, 31fr)) / repeat(2, minmax(0, 27fr)); column-gap: 3.18%; row-gap: 1.9%; padding: 3.18%; }
+  .av-shelf6__go { align-content: start; justify-items: center; padding-top: 7%; color: #1f2126; }
+  .av-shelf6__go > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 
 /* product pictures: one plain ground, square corners like a catalogue */
 img[data-stage] { background: var(--pic); }
 .av-card__media { border-radius: var(--radius-sm); background: var(--pic); }
-:root[data-theme="dark"] :is(.av-card__media, img[data-stage], .av-shelfcard__pic) { background: #dcdcda; }
+:root[data-theme="dark"] :is(.av-card__media, img[data-stage]) { background: #dcdcda; }
 .av-home .av-sand { background: none; }
 
 /* make up a sock */
@@ -141,14 +161,22 @@ img[data-stage] { background: var(--pic); }
 .av-voices blockquote { margin: 0; max-width: 32ch; font-size: clamp(1.35rem, 1.2rem + 0.8vw, 1.9rem); line-height: 1.4; letter-spacing: -0.015em; }
 .av-voices p { margin: 0; color: var(--ink-2); }
 
-/* the family and the stall */
-.av-fam { margin-top: clamp(4rem, 8vw, 7.5rem); background: #efece6; color: #1f2126; }
-.av-fam__in { display: grid; justify-items: center; text-align: center; gap: var(--space-5); padding-block: clamp(4rem, 9vw, 8rem); }
-.av-fam h2 { font-size: var(--text-display); color: inherit; max-width: 20ch; }
-.av-fam p { margin: 0; max-width: 52ch; line-height: 1.7; color: #4a4e58; }
-.av-fam__where { display: grid; justify-items: center; gap: 4px; font-size: var(--text-small); }
+/* the family and the stall: the words stand on the sunny wall beside the socks */
+.av-fam { position: relative; margin-top: clamp(4rem, 8vw, 7.5rem); overflow: hidden; }
+.av-fam img { display: block; width: 100%; height: auto; }
+.av-fam__in { display: grid; align-content: center; justify-items: start; gap: var(--space-4); }
+.av-fam h2 { font-size: var(--text-h1, var(--text-h2)); color: inherit; max-width: 16ch; }
+.av-fam p { margin: 0; line-height: 1.65; }
+.av-fam__where { display: grid; justify-items: start; gap: 4px; font-size: var(--text-small); }
 .av-fam a { color: inherit; text-underline-offset: 4px; }
-.av-fam .av-row { justify-content: center; gap: var(--space-5); }
+.av-fam .av-row { gap: var(--space-5); }
+@media (min-width: 768px) {
+  .av-fam { color: #1f2126; }
+  .av-fam img { min-height: 30rem; max-height: 46rem; object-fit: cover; object-position: 0 60%; }
+  .av-fam__in { position: absolute; inset: 0; padding-left: 67.5%; padding-bottom: 7%; }
+  .av-fam p { color: #35322c; }
+}
+@media (max-width: 767px) { .av-fam__in { padding-top: var(--space-5); } .av-fam p { color: var(--ink-2); } }
 
 /* three notes in words */
 .av-homenotes { display: grid; gap: var(--space-6); }
@@ -159,10 +187,10 @@ img[data-stage] { background: var(--pic); }
 @media (min-width: 800px) { .av-homenotes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-7); } }
 .av-story2__pic { width: 100%; height: auto; background: var(--stone); }
 
-.av-fam .av-open { padding: 0; background: none; color: #4a4e58; }
+.av-fam .av-open { padding: 0; background: none; color: inherit; }
 .av-fam .av-open strong { color: inherit; }
-.av-fam .av-open--open i { color: var(--success); }
-.av-fam .av-open--closed i { color: var(--danger); }
+.av-fam .av-open--open i { color: #24603c; }
+.av-fam .av-open--closed i { color: #8c2f26; }
 
 /* the footer: the address, the ways to the shop, the links */
 .av-footer { margin-top: clamp(4rem, 8vw, 7rem); padding-block: clamp(2.5rem, 5vw, 4rem) var(--space-5); background: var(--black-deep); color: var(--on-black-2); --logo-amp: var(--accent); }
@@ -496,9 +524,6 @@ img[data-stage] { background: var(--pic); }
   .av-front__who > span { display: inline; }
   .av-front__who a { padding-block: 0.36em; background-position: 0 78%; }
   .av-front__season { margin: var(--space-2) 0 0; }
-  .av-front-block--shelves { padding-top: var(--space-6); }
-  .av-front-block--shelves h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .av-front-block--shelves .av-shelves { margin-top: 0; }
 }
 @media (max-width: 859px) {
   /* filters, the count and the order in one row; the opened filters under it */
@@ -542,7 +567,7 @@ img[data-stage] { background: var(--pic); }
   .av-names__glyph { height: 15vw; }
   .av-names__part--amp .av-names__glyph { height: 13vw; }
   .av-names__part figcaption { font-size: var(--text-micro); letter-spacing: 0.04em; }
-  .av-crafts__cloth svg { width: 90%; }
+  .av-crafts__cloth img { width: 90%; }
   .av-dordoi .av-yard__tag { right: 12%; }
   .av-story2__side { padding: var(--space-4); }
 
@@ -558,7 +583,7 @@ img[data-stage] { background: var(--pic); }
   .av-measure { width: 170px; }
 
   /* links in the text are easy to hit */
-  :is(.av-shelfhead__finder, .av-homenotes a, .av-fam a, .av-footer__go a, .av-whole3__more) { display: inline-flex; align-items: center; min-height: 44px; }
+  :is(.av-shelfhead__finder, .av-homenotes a, .av-shelfhead2 nav a, .av-fam a, .av-footer__go a, .av-whole3__more) { display: inline-flex; align-items: center; min-height: 44px; }
   .av-front__season a { position: relative; }
   .av-front__season a::after { content: ""; position: absolute; inset: -12px -8px; }
   .av-homenotes > div { gap: var(--space-2); }
@@ -670,9 +695,6 @@ img[data-stage] { background: var(--pic); }
 }
 @media (max-width: 359px) { .av-week--same { font-size: 0.8125rem; letter-spacing: -0.02em; } }
 /* The family's section goes dark with the page instead of shining in the middle of it. */
-:root[data-theme="dark"] .av-fam { background: var(--surface-2); }
-:root[data-theme="dark"] .av-fam :is(h2, p, strong, span:not([aria-hidden]), a) { color: var(--text); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .av-fam { background: var(--surface-2); } :root:not([data-theme="light"]) .av-fam :is(h2, p, strong, span:not([aria-hidden]), a) { color: var(--text); } }
 .av-ladder2__pct[data-on="true"] { color: var(--paper); }
 /* On a phone "Quick view" is a small plus under the heart, so it never covers the sock. Its name stays for screen readers. */
 @media (max-width: 719px) {
@@ -730,3 +752,35 @@ img[data-stage] { background: var(--pic); }
 .av-tiles4 li { align-content: start; }
 @media (min-width: 1340px) { .av-custtable time { white-space: nowrap; } }
 @media (min-width: 900px) and (max-width: 1339px) { .av-custtable :is(th, td) { padding-inline: var(--space-2); } }
+
+/* Fourth look: pictures with something to say, shorter columns */
+/* the product page: a larger sock, a buying column as long as the picture, and the tools for more pairs side by side under both */
+.av-pdp__more { display: grid; gap: var(--space-5); align-items: start; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.av-pdp__more > section { margin: 0; padding: clamp(1.25rem, 2.5vw, 2rem); border-radius: var(--radius-sm); align-content: start; }
+.av-pdp__info .av-accordion .av-finder { border-block: 0; border-bottom: 1px solid var(--line); }
+.av-pdp__info .av-accordion .av-finder[open] > :not(summary) { margin-bottom: 0; }
+@media (min-width: 1024px) {
+  .av-pdp { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(2.5rem, 4.5vw, 4.5rem); }
+  .av-pdp__more { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); }
+  .av-pdp__more > section:only-child { grid-column: 1 / -1; }
+}
+
+/* our story: a heading on the left and the words on the right, all the way down; pictures run across the page */
+.av-storypic { display: block; width: 100%; height: auto; min-height: 15rem; object-fit: cover; margin-top: clamp(2.5rem, 6vw, 5rem); }
+@media (min-width: 1000px) {
+  .av-tl .av-container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--space-7); }
+  .av-tl .av-tl__list { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
+  .av-tl .av-tl__list li { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--space-5); align-items: baseline; padding-block: var(--space-4); }
+  .av-tl .av-tl__list li:last-child { border-bottom: 1px solid var(--line-strong); }
+  .av-tl .av-tl__list p { margin: 0; }
+}
+/* the address is said once: the passage's name above, the way there below */
+.av-dordoi.is-still .av-dordoi__where { display: none; }
+/* the name tag hangs inside the doors */
+.av-dordoi .av-yard__tag { right: 11%; top: 54%; }
+@media (min-width: 1000px) {
+  .av-journey .av-container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--space-7); }
+  .av-journey .av-journey__route { margin: 0; }
+  .av-journey .av-journey__stops { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-7); }
+  .av-journey .av-journey__stops li { padding-top: 0; }
+}
