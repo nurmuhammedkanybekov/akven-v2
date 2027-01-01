@@ -98,7 +98,7 @@
   .av-shelf6 { margin-inline: calc(var(--gutter) * -1); }
   .av-shelf6 img { border-radius: 0; }
   .av-shelf6 ul { grid-template: repeat(3, minmax(0, 31fr)) / repeat(2, minmax(0, 27fr)); column-gap: 3.18%; row-gap: 1.9%; padding: 3.18%; }
-  .av-shelf6__go { align-content: start; justify-items: center; padding-top: 7%; color: #1f2126; }
+  .av-shelf6__go { align-content: start; justify-items: center; padding-top: 3.5%; color: #1f2126; }
   .av-shelf6__go > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
