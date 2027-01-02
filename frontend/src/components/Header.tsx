@@ -144,7 +144,7 @@ export function Header({ cartCount = 0, savedCount = 0, accountTo = "/login", ac
 
   return (
     <>
-      <div className="av-ann">
+      <div className="av-ann" role="region" aria-label={t("ann.label")}>
         <div className="av-container av-ann__bar">
           {demo ? <DemoNote /> : <AnnText key={msg} text={t(MESSAGES[msg])} />}
           <div className="av-ann__side">

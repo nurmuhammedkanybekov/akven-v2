@@ -200,6 +200,7 @@ const shop = {
   "route.city": "Bishkek centre",
   "route.bazaar": "Dordoi Bazaar",
   "route.junhai": "Dordoi-Junhai",
+  "ann.label": "Shop notice",
   "ann.1": "Order online, collect at Dordoi · container 70-E",
   "ann.2": "Mix any socks: more pairs, lower price",
   "ann.3": "Delivery to Kyrgyzstan, Kazakhstan, Uzbekistan and Russia",

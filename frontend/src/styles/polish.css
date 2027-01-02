@@ -125,3 +125,6 @@
 .av-stepper input:focus { outline: 2px solid var(--focus); outline-offset: -4px; }
 .av-qv__info > .av-badge { justify-self: start; }
 .av-qv__titlerow h2, .av-qv__titlerow h3 { color: var(--ink); }
+:root[data-theme="dark"] .av-look { background: #dcdcda; }
+/* The scroll position is worked out from the new size, so the size may not change gradually (the reduced-motion rule gives everything a 0.01 ms transition). */
+.av-look__stage, .av-look__stage img { transition: none !important; }

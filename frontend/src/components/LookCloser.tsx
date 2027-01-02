@@ -39,7 +39,7 @@ export function LookCloser({ url, alt, name, onClose }: { url: string; alt: stri
       <div ref={stage} role="button" tabIndex={0} aria-pressed={!!close} aria-label={t("pdp.zoom")} className={`av-look__stage${close ? " is-close" : ""}`}
         onClick={(e) => setClose(close ? null : at(e))} onPointerMove={follow}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setClose(close ? null : { x: 0.5, y: 0.5 }); } }}>
-        <img src={src} alt={alt} width={1200} height={1500} onError={() => setSrc(url)} />
+        <img src={src} alt={alt} width={1200} height={1500} onLoad={() => { if (close) look(close.x, close.y); }} onError={() => setSrc(url)} />
       </div>
       <button type="button" className="av-icon-btn av-look__close" aria-label={t("pdp.zoomClose")} onClick={onClose}><CloseIcon /></button>
       <p className="av-look__name" aria-hidden="true">{name}</p>
