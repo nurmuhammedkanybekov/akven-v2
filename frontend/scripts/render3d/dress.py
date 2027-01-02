@@ -36,7 +36,7 @@ def stitch_colours(c, x, y, cut, fluffy):
     return np.stack([nd.map_coordinates(c[..., j], at, order=1, mode="nearest") for j in range(3)], 1)
 
 
-def dress(npz, socks, gain=1.13, smooth=False):
+def dress(npz, socks, gain=1.13, smooth=False, width=None):
     """socks: one entry per sock in the picture (cloth, cut, main and accent colour, or a flat colour for a box). smooth: a clean outline, for a picture shown large."""
     L, M = npz["light"].astype(np.float32), npz["map"]
     hit, ids = M[..., 3] > .5, M[..., 2]
@@ -68,7 +68,8 @@ def dress(npz, socks, gain=1.13, smooth=False):
     else:
         c = np.where(hit[..., None], c, np.array([.23, .17, .11])); a = np.where(hit[..., None], a, np.maximum(a * .62 * fade, 0))
     im = Image.fromarray((np.dstack([c, a]) * 255 + .5).astype(np.uint8), "RGBA")
-    return im if im.width <= WIDTH else im.resize((WIDTH, WIDTH * im.height // im.width), Image.LANCZOS)
+    width = width or WIDTH
+    return im if im.width <= width else im.resize((width, width * im.height // im.width), Image.LANCZOS)
 
 
 def key(x):
@@ -88,7 +89,8 @@ def template(path):
 
 
 def picture(args):
-    j, tpl, out = args
+    """Both pictures of a product. large: the sharp ones for the product page, 1200 px wide, from the large templates."""
+    j, tpl, out, large = args
     s = [ready(x) for x in j["socks"]]
     if j["box"]:
         s.append({"flat": {"0": j["box"]["colour"], ".25": "#f4eee2", ".5": j["box"]["ribbon"], ".75": "#c9a24b"}})
@@ -97,7 +99,9 @@ def picture(args):
         views = [(v, f"{tpl}/{key(j['socks'][0])}@{v}.npz", s * 2) for v in (1, 2)]
     n = 0
     for v, path, socks in views:
-        if os.path.exists(path): dress(template(path), socks).save(f"{out}/{j['name']}-{v}.webp", quality=72, alpha_quality=100, method=5); n += 1
+        if large and os.path.exists(path) and not os.path.exists(f"{out}/{j['name']}-{v}.avif"):
+            dress(template(path), socks, width=1200).save(f"{out}/{j['name']}-{v}.avif", quality=46, speed=7); n += 1
+        elif not large and os.path.exists(path): dress(template(path), socks).save(f"{out}/{j['name']}-{v}.webp", quality=72, alpha_quality=100, method=5); n += 1
     return n
 
 
@@ -162,7 +166,8 @@ if __name__ == "__main__":
         jobs = [j for j in jobs if os.path.exists(f"{tpl}/{key(j['socks'][0])}@3.npz")]
         with ProcessPoolExecutor(4) as ex: done = sorted(ex.map(hung, [(j, tpl, out) for j in jobs], chunksize=6))
         json.dump({n: [w, h, c] for n, w, h, c in done}, open(f"{out}/wall.json", "w"), separators=(",", ":")); print(len(done), "socks on the wall"); sys.exit()
+    large = "--large" in sys.argv; sys.argv = [a for a in sys.argv if a != "--large"]
     jobs, tpl, out = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]
     if len(sys.argv) > 4: jobs = [j for j in jobs if any(w in j["name"] for w in sys.argv[4].split(","))]
     os.makedirs(out, exist_ok=True); jobs.sort(key=lambda j: "" if j["box"] else key(j["socks"][0]))
-    with ProcessPoolExecutor(4) as ex: print(sum(ex.map(picture, [(j, tpl, out) for j in jobs], chunksize=6)), "pictures")
+    with ProcessPoolExecutor(4) as ex: print(sum(ex.map(picture, [(j, tpl, out, large) for j in jobs], chunksize=6)), "pictures")

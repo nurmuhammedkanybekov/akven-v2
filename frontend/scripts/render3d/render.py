@@ -199,11 +199,13 @@ def hang(x,out,res=(520,980),samples=20):
     s,cam=scene(res,samples); objs=add(s,x["cut"],x["relief"],3,1,(0,0,.05),-5,1,x["fluffy"],x["toes"],x["add"]); bpy.context.view_layer.update()
     P=np.vstack([np.array([o.matrix_world@v.co for v in o.data.vertices])[:,:2] for o in objs]); lo,hi=P.min(0),P.max(0)
     cam.ortho_scale=5.3; s.camera.location=((lo[0]+hi[0])/2+.06,hi[1]+.14-2.65,10); shoot(f"{key(x)}@3",s,cam,objs,out,samples)
+LARGE=dict(res=(1440,1800),samples=9)   # for the product page: more pixels, and the denoiser does with fewer samples
 if __name__=="__main__":
+    large=LARGE if "--large" in sys.argv else {}; sys.argv=[a for a in sys.argv if a!="--large"]   # large: the two product views only, into a folder of their own
     jobs,out=json.load(open(sys.argv[1])),sys.argv[2]; part,parts=(int(v) for v in sys.argv[3].split("/")); os.makedirs(out,exist_ok=True)
     only=sys.argv[4].split(",") if len(sys.argv)>4 else None
     kinds={key(j["socks"][0]):j["socks"][0] for j in jobs if not j["box"]}
     for i,(k,x) in enumerate(sorted(kinds.items())):
-        if i%parts==part and not os.path.exists(f"{out}/{k}@3.npz") and (not only or k in only): hang(x,out)
+        if not large and i%parts==part and not os.path.exists(f"{out}/{k}@3.npz") and (not only or k in only): hang(x,out)
         todo=[v for v in (1,2) if not os.path.exists(f"{out}/{k}@{v}.npz")]
-        if i%parts==part and todo and (not only or k in only): pair(x,out,tuple(todo))
+        if i%parts==part and todo and (not only or k in only): pair(x,out,tuple(todo),**large)

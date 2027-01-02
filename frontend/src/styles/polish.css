@@ -118,3 +118,10 @@
 }
 .av-fr__matchbadge { left: 6px; bottom: 6px; display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border-radius: 50%; background: var(--validated); color: var(--paper); }
 .av-fr__matchbadge svg { width: 14px; height: 14px; stroke-width: 2.4; }
+
+/* ---------- small corrections ---------- */
+
+.av-stepper input { box-sizing: border-box; width: 3rem; height: 2.5rem; padding: 0; border: 0; border-radius: 4px; background: none; color: inherit; text-align: center; font: inherit; font-variant-numeric: tabular-nums; font-weight: 500; }
+.av-stepper input:focus { outline: 2px solid var(--focus); outline-offset: -4px; }
+.av-qv__info > .av-badge { justify-self: start; }
+.av-qv__titlerow h2, .av-qv__titlerow h3 { color: var(--ink); }

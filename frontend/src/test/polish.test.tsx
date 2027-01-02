@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthProvider } from "../auth/AuthContext";
 import { CartProvider, useCart } from "../cart/CartContext";
 import { LookCloser, sharpOf } from "../components/LookCloser";
+import { QuantityStepper } from "../components/QuantityStepper";
 import { ThemeSwitch } from "../components/useTheme";
 import { ToastProvider, useToast } from "../components/Toast";
 import { growInto, plainClick } from "../lib/morph";
@@ -98,4 +99,14 @@ it("light and dark are two words, and the chosen one is marked", () => {
   expect(screen.getByRole("button", { name: "Light" })).toHaveAttribute("aria-pressed", "true");
   fireEvent.click(screen.getByRole("button", { name: "Dark" }));
   expect(set).toHaveBeenCalledWith("dark");
+});
+
+it("an amount can be typed, and is cut to what is on the shelf", () => {
+  const change = vi.fn();
+  render(<QuantityStepper value={2} max={60} onChange={change} label="Pairs" />);
+  const field = screen.getByRole("textbox", { name: "Pairs" });
+  const type = (v: string) => { fireEvent.change(field, { target: { value: v } }); fireEvent.blur(field); };
+  type("50"); type("900"); type("0"); type("abc");
+  expect(change.mock.calls.map(([n]) => n)).toEqual([50, 60, 1]);
+  expect(field).toHaveValue("2");
 });

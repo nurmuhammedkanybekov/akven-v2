@@ -11,6 +11,16 @@ and a real photograph replaces any of them in the admin (Products, Pictures).
 | 3 | `scenes.py`, `scenes.json` | The gift boxes with their own socks in them, and the large pair on the story page |
 | 4 | `dress.py` | Wraps each product's cloth around the rendered sock, one colour per stitch, and writes WebP files with a transparent ground |
 
+The product page shows a sharp copy of each picture, 1200 px wide with every stitch in it, and it can be opened on the
+whole screen. Those come from larger templates (about a minute each) and are written as AVIF, smaller than the WebP
+files in spite of four times the pixels:
+
+```bash
+python scripts/render3d/render.py /tmp/jobs.json /tmp/large 0/1 --large
+python scripts/render3d/scenes.py /tmp/jobs.json /tmp/large 0/1 --large
+python scripts/render3d/dress.py /tmp/jobs.json /tmp/large public/media/products/large --large
+```
+
 `--wall` writes the hanging socks and `wall.json` with each one's size. The repository keeps only the socks that pages use.
 
 Because the light is rendered once per kind and only the cloth changes, 1,332 pictures need about 100 renders.

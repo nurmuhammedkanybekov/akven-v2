@@ -588,7 +588,7 @@ const shop = {
   "gifts.lead": "Take a ready-made box for any holiday, or fill your own and add a handwritten card.",
   "storyp.more": "Before there was a website, there was only the stall at Dordoi. Akylbek and Venera still choose every sock themselves and check each new batch before it goes on the shelf. Their son built this website so that families who cannot come to Dordoi can order from home.",
   "search.label": "Search the shop",
-  "search.placeholder": "Search: argyle, wool, no-show…",
+  "search.placeholder": "What are you looking for?",
   "search.close": "Close search",
   "search.recent": "Recent searches",
   "search.try": "Try",

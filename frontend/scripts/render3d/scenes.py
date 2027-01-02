@@ -74,12 +74,13 @@ def scenes(jobs):
 
 
 if __name__ == "__main__":
+    large = R.LARGE if "--large" in sys.argv else {}; sys.argv = [a for a in sys.argv if a != "--large"]
     jobs, out = json.load(open(sys.argv[1])), sys.argv[2]; part, parts = (int(v) for v in sys.argv[3].split("/")); only = sys.argv[4].split(",") if len(sys.argv) > 4 else None
     todo = [("box", j) for j in jobs if j["box"]]
     J, row = scenes(jobs)
     S = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "scenes.json")))
-    todo = [("scene", x) for x in S] + todo
+    todo = ([] if large else [("scene", x) for x in S]) + todo
     for i, (kind, x) in enumerate(todo):
         if i % parts != part or (only and x["name"] not in only): continue
-        if kind == "box": gift(x, out)
+        if kind == "box": gift(x, out, **large)
         else: compose(x["name"], tuple(x["res"]), x["width"], x["centre"], [dict(sock=J[a["product"]], at=a["at"], rot=a["rot"], z=a["z"], scale=a.get("scale", 1)) for a in x["items"]], out)

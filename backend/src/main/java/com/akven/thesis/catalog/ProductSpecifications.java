@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.stream.Stream;
 
 /**
  * Builds the storefront query from a CatalogFilter. All variant-level conditions
@@ -58,10 +59,13 @@ final class ProductSpecifications {
                 // Only signs, no letters: nothing is called that. "Socks" alone, though, is every sock.
                 if (words.isEmpty() && f.q().codePoints().noneMatch(Character::isLetterOrDigit)) all.add(cb.disjunction());
                 words.forEach(w -> all.add(fits(w, false, root, query, cb)));
-                // The socks that are what was asked for come before those that only mention it in their description.
+                // First the socks called that, then those that are it (by shelf, height or colour), then those that only
+                // mention it in their description.
                 if (!words.isEmpty() && sort == CatalogSort.NEWEST && query.getResultType() == Product.class) {
                     Predicate exact = cb.and(words.stream().map(w -> fits(w, true, root, query, cb)).toArray(Predicate[]::new));
-                    query.orderBy(cb.asc(cb.selectCase().when(exact, 0).otherwise(1)), cb.desc(root.get("createdAt")), cb.asc(root.get("slug")));
+                    Predicate called = cb.and(words.stream().map(w -> cb.or(Stream.concat(Stream.of(w.typed()), w.texts().stream().limit(1))
+                            .map(text -> cb.like(words(root.get("name"), cb), "% " + escapeLike(text) + "%", '\\')).toArray(Predicate[]::new))).toArray(Predicate[]::new));
+                    query.orderBy(cb.asc(cb.selectCase().when(called, 0).when(exact, 1).otherwise(2)), cb.desc(root.get("createdAt")), cb.asc(root.get("slug")));
                 }
             }
             if (f.hasVariantConditions()) {
