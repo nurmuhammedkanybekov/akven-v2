@@ -32,3 +32,13 @@ export function ThemeToggle({ theme, onToggle, className = "av-icon-btn" }: { th
     </button>
   );
 }
+
+/** The same choice written out, beside language and currency: two words say more than a lone moon. */
+export function ThemeSwitch({ theme, setTheme }: { theme: Theme; setTheme: (next: Theme) => void }) {
+  const { t } = useT();
+  return (
+    <div className="av-langs" role="group" aria-label={t("theme.label")}>
+      {(["light", "dark"] as const).map((x) => <button key={x} type="button" aria-pressed={theme === x} onClick={() => setTheme(x)}>{t(`theme.${x}`)}</button>)}
+    </div>
+  );
+}

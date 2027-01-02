@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useParams, useSearchParams } from "react-router-dom";
 import { MAX_PER_LINE, useCart } from "../cart/CartContext";
 import { QuantityStepper } from "../components/QuantityStepper";
 import { useToast } from "../components/Toast";
@@ -16,10 +16,12 @@ import { SizeFinder } from "../components/SizeFinder";
 import { NotifyMe } from "../components/NotifyMe";
 import { ProductImage, stageFor } from "../components/ProductImage";
 import { ProductCard } from "../components/ProductCard";
-import { HeartIcon, PinIcon, StackIcon, TruckIcon } from "../components/icons";
+import { LookCloser, SharpImage } from "../components/LookCloser";
+import { ZoomIcon, HeartIcon, PinIcon, StackIcon, TruckIcon } from "../components/icons";
 import { useSaved } from "../shop/useSaved";
 import { rememberViewed } from "../shop/useViewed";
 import { useAsync } from "../hooks/useAsync";
+import { useSteadyImage } from "../hooks/useSteadyImage";
 import { LoadFailed } from "../components/LoadFailed";
 import { useJsonLd, usePageDescription } from "../hooks/usePageMeta";
 import { RecentlyViewed } from "../shop/RecentlyViewed";
@@ -29,6 +31,7 @@ import type { MessageKey } from "../i18n/en";
 import { usePricing, useShopInfo } from "../shop/useShopInfo";
 import { useVariantChoice } from "../shop/useVariantChoice";
 import { CATEGORY_PATH, productMeta } from "../lib/labels";
+import type { SockPreview } from "../lib/morph";
 import { NotFoundPage } from "./NotFound";
 import { flyToBag } from "../lib/flyToBag";
 import { Reviews } from "../components/Reviews";
@@ -43,11 +46,38 @@ import { FittingDialog } from "../shop/fitting/FittingDialog";
 
 export function ProductPage() {
   const { slug = "" } = useParams();
+  // Each sock starts afresh: nothing of the one before (its picture, the amount) stays on the page for a moment.
+  return <OneProduct key={slug} slug={slug} />;
+}
+
+/** While the sock loads: the picture and the name the shelf already had, in the places where they will stay. */
+function Arriving({ slug }: { slug: string }) {
+  const { t } = useT();
+  const given = (useLocation().state as { preview?: SockPreview } | null)?.preview;
+  const preview = given?.slug === slug ? given : null;
+  return (
+    <div className="av-container av-page" role="status" aria-label={t("crash.loading")}>
+      <div className="av-crumbs" aria-hidden="true">&nbsp;</div>
+      <div className="av-pdp">
+        <div className="av-pdp__gallery"><div className="av-pdp__main">{preview?.image ? <ProductImage image={{ url: preview.image, alt: "" }} eager /> : <Skeleton height="100%" />}</div></div>
+        <div className="av-pdp__info">
+          <span className="av-eyebrow">&nbsp;</span>
+          <div className="av-pdp__titlerow">{preview ? <p className="av-pdp__title">{preview.name}</p> : <Skeleton width="60%" height={44} />}</div>
+          <Skeleton width={110} height={28} />
+          <Skeleton height={96} />
+          <Skeleton height={56} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function OneProduct({ slug }: { slug: string }) {
   const product = useAsync(() => getProduct(slug), [slug]);
-  if (product.loading && !product.data) return <div className="av-container av-page"><Skeleton height={520} /></div>;
+  if (product.loading && !product.data) return <Arriving slug={slug} />;
   if (product.error instanceof ApiError && product.error.status === 404) return <NotFoundPage kind="product" />;
   if (product.error) return <div className="av-container av-page"><LoadFailed message="pdp.loadError" onRetry={product.reload} /></div>;
-  if (!product.data) return <div className="av-container av-page"><Skeleton height={420} /></div>;
+  if (!product.data) return <Arriving slug={slug} />;
   return <ProductView product={product.data} />;
 }
 
@@ -70,6 +100,7 @@ function ProductView({ product }: { product: ProductDetail }) {
   const cut = product.cut?.slug as SockCut | undefined;
   const canTry = !!cut && CUTS.includes(cut) && product.category !== "BUNDLES";
   const [imageIndex, setImageIndex] = useState(0);
+  const [looking, setLooking] = useState(false);
   // A new colour starts on its first picture.
   useEffect(() => { setImageIndex(0); }, [current?.color]);
   const [quantity, setQuantity] = useState(1);
@@ -92,7 +123,9 @@ function ProductView({ product }: { product: ProductDetail }) {
   }
   const toast = useToast();
 
+  const given = (useLocation().state as { preview?: SockPreview } | null)?.preview;
   const image = images[Math.min(imageIndex, images.length - 1)];
+  const onShow = useSteadyImage(image, given?.slug === product.slug ? given.image : null);
   const details: Array<[MessageKey, string | null]> = [["pdp.fabric", product.fabricComposition], ["pdp.quality", product.quality], ["pdp.madeIn", product.origin], ["pdp.care", product.care]];
 
   return (
@@ -104,6 +137,7 @@ function ProductView({ product }: { product: ProductDetail }) {
             minPrice, inStock: variants.some((v) => v.availableQty > 0), variantCount: variants.length, image: product.images[0] ?? null,
             colors: colors.map((c) => c.colorHex).filter((h): h is string => !!h) } }} />
       )}
+      {looking && image && <LookCloser url={image.url} alt={image.alt} name={product.name} onClose={() => setLooking(false)} />}
       <nav className="av-crumbs" aria-label={t("pdp.crumbs")}>
         <Link to={CATEGORY_PATH[product.category]}>{t(`nav.${product.category.toLowerCase()}` as MessageKey)}</Link>
         {product.section && <><span aria-hidden="true">/</span><Link to={`${CATEGORY_PATH[product.category]}?section=${product.section.slug}`}>{product.section.name}</Link></>}
@@ -111,7 +145,11 @@ function ProductView({ product }: { product: ProductDetail }) {
       <div className="av-pdp">
         <div className="av-pdp__gallery">
           <div className="av-pdp__main">
-            <ProductImage key={image?.url} image={image} eager />
+            <ProductImage image={onShow} eager />
+            {image && onShow?.url === image.url && <SharpImage key={`sharp-${image.url}`} url={image.url} />}
+            {image && (
+              <button type="button" className="av-pdp__open" aria-label={t("pdp.zoom")} onClick={() => setLooking(true)}><span aria-hidden="true"><ZoomIcon /></span></button>
+            )}
             {canTry && (
               <button type="button" className="av-pdp__try" onClick={() => setFitting(true)}>
                 <span className="av-pdp__tryicon" aria-hidden="true" />{t("fr.try")}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import type { ProductSummary } from "../api/types";
 import { useT } from "../i18n/I18n";
 import { useMoney } from "../shop/useMoney";
@@ -8,6 +8,7 @@ import { HeartIcon } from "./icons";
 import type { MessageKey } from "../i18n/en";
 import { productMeta } from "../lib/labels";
 import { Badge } from "./Badge";
+import { growInto, plainClick, type SockPreview } from "../lib/morph";
 import { Price } from "./Price";
 import { ProductImage, stageFor } from "./ProductImage";
 import { QuickView } from "./QuickView";
@@ -32,9 +33,16 @@ export function ProductCard({ product, to, tint }: { product: ProductSummary; to
   const soldOut = !product.inStock;
   const isSaved = saved.has(product.slug);
   const [quick, setQuick] = useState(false);
+  const navigate = useNavigate();
+  const preview: SockPreview = { slug: product.slug, name: product.name, image: product.image?.url ?? null };
+  const open = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!plainClick(e)) return;
+    e.preventDefault();
+    growInto(e.currentTarget.querySelector(".av-card__media"), ".av-pdp__main", () => navigate(to, { state: { preview } }));
+  };
   return (
     <div className="av-card-wrap">
-    <Link className={`av-card${soldOut ? " av-card--soldout" : ""}`} to={to}>
+    <Link className={`av-card${soldOut ? " av-card--soldout" : ""}`} to={to} state={{ preview }} onClick={open}>
       <div className="av-card__media" style={tint ? { background: `var(--tint-${tint})` } : undefined}>
         <ProductImage image={product.image} />
         {hover && (

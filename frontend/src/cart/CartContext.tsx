@@ -21,6 +21,8 @@ interface CartState {
   add: (line: Omit<CartLine, "quantity">, quantity: number, maxQuantity?: number) => void;
   setQuantity: (sku: string, quantity: number) => void;
   remove: (sku: string) => void;
+  /** Puts a removed line back where it was ("Undo"), without opening the bag drawer. */
+  restore: (line: CartLine, index: number) => void;
   clear: () => void;
 }
 
@@ -81,11 +83,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
       : current.map((l) => (l.sku === sku ? { ...l, quantity: Math.min(MAX_PER_LINE, Math.floor(quantity)) } : l)));
   }, [update]);
   const remove = useCallback((sku: string) => update((current) => current.filter((l) => l.sku !== sku)), [update]);
+  const restore = useCallback((line: CartLine, index: number) => update((current) =>
+    current.some((l) => l.sku === line.sku) ? current : [...current.slice(0, index), line, ...current.slice(index)]), [update]);
   const clear = useCallback(() => update(() => []), [update]);
 
   const value = useMemo<CartState>(() => ({
-    lines, add, setQuantity, remove, clear, lastAdded, count: lines.reduce((n, l) => n + l.quantity, 0),
-  }), [lines, add, setQuantity, remove, clear, lastAdded]);
+    lines, add, setQuantity, remove, restore, clear, lastAdded, count: lines.reduce((n, l) => n + l.quantity, 0),
+  }), [lines, add, setQuantity, remove, restore, clear, lastAdded]);
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
 

@@ -36,3 +36,11 @@ it("still shows a sold-out option when nothing of that colour is left", () => {
   act(() => result.current.pick({ color: "Navy", colorHex: "#1B2A4A" }));
   expect(result.current.current?.sku).toBe("NAVY-M");
 });
+
+it("opens in the colour of the picture on the shelf, and in another one only when that colour is sold out", () => {
+  const images = [{ url: "/a.webp", alt: "", color: null }, { url: "/navy.webp", alt: "", color: "Navy" }, { url: "/cream.webp", alt: "", color: "Cream" }] as ProductDetail["images"];
+  const open = (navyLeft: number) => renderHook(() => useVariantChoice({ ...product([variant("CREAM-L", "Cream", "L", 5), variant("NAVY-L", "Navy", "L", navyLeft)]), images }), { wrapper }).result.current;
+  expect(open(3).current?.sku).toBe("NAVY-L");
+  expect(open(3).images[0].url).toBe("/navy.webp");
+  expect(open(0).current?.sku).toBe("CREAM-L");
+});

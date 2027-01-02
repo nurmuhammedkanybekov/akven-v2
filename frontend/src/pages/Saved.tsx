@@ -9,6 +9,8 @@ import { Price } from "../components/Price";
 import { useToast } from "../components/Toast";
 import { useAsync } from "../hooks/useAsync";
 import { useT } from "../i18n/I18n";
+import { PopularRow } from "../shop/PopularRow";
+import { RecentlyViewed } from "../shop/RecentlyViewed";
 import { useSaved, type SavedItem } from "../shop/useSaved";
 
 /** How many socks a shared link can carry, and what a slug may look like: anything else in the link is ignored. */
@@ -50,11 +52,13 @@ export function SavedPage() {
       {shared.length > 0 && <SharedList slugs={shared} />}
       {saved.items.length === 0 ? (
         shared.length === 0 && (
-          <div className="av-empty">
+          <div className="av-empty av-nothing">
             <span className="av-empty__icon" aria-hidden="true"><HeartIcon /></span>
             <h2>{t("saved.empty")}</h2>
             <p className="av-lead">{t("saved.emptyS")}</p>
             <Button to="/shop">{t("cart.browse")}</Button>
+            <PopularRow />
+            <RecentlyViewed />
           </div>
         )
       ) : (

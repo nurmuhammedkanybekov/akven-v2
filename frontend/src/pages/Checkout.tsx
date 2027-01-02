@@ -8,6 +8,7 @@ import { useCart } from "../cart/CartContext";
 import { useQuote } from "../cart/useQuote";
 import { Alert, Skeleton } from "../components/Alert";
 import { useShopInfo } from "../shop/useShopInfo";
+import { focusFirstInvalid } from "../lib/formCheck";
 import { Button } from "../components/Button";
 import { Input, Textarea } from "../components/Field";
 import { WalletSheet } from "../components/WalletSheet";
@@ -101,6 +102,7 @@ export function CheckoutPage() {
   const days = (z: { daysMin: number | null; daysMax: number | null }) => z.daysMin == null ? t("co.daysAgreed")
     : z.daysMax == null || z.daysMax === z.daysMin ? t("co.day", { n: z.daysMin }) : t("co.days", { min: z.daysMin, max: z.daysMax });
 
+  const formRef = useRef<HTMLFormElement>(null);
   function validate(): boolean {
     const errs: Record<string, string> = {};
     if (guest && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email.trim())) errs.email = t("co.errEmail");
@@ -113,7 +115,7 @@ export function CheckoutPage() {
   function choose(how: PaymentMethod, e?: FormEvent) {
     e?.preventDefault();
     setError(null);
-    if (!validate()) return;
+    if (!validate()) { focusFirstInvalid(formRef.current); return; }
     if (how === "PAY_AT_HANDOVER") void pay(how, false);     // nothing to confirm in a wallet: the order is only reserved
     else setSheet(how);
   }
@@ -158,7 +160,7 @@ export function CheckoutPage() {
       {quote && !quote.canCheckout && <Alert tone="danger">{t("co.changed")} <Link to="/cart">{t("co.review")}</Link></Alert>}
 
       <div className="av-cart">
-        <form className="av-card-form" noValidate onSubmit={(e) => choose(payLater ? "PAY_AT_HANDOVER" : "APPLE_PAY", e)} aria-label={t("co.formLabel")}>
+        <form ref={formRef} className="av-card-form" noValidate onSubmit={(e) => choose(payLater ? "PAY_AT_HANDOVER" : "APPLE_PAY", e)} aria-label={t("co.formLabel")}>
           {guest && (
             <div className="av-guest">
               <p><strong>{t("co.guestTitle")}</strong> {t("co.guestLead")}</p>

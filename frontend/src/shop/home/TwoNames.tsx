@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, useState } from "react";
 import { LOGO } from "../../brand/logo.generated";
 import { Button } from "../../components/Button";
 import { useT } from "../../i18n/I18n";
@@ -29,6 +29,8 @@ function Part({ d, x, w, line, className }: { d: string; x: number; w: number; l
 export function TwoNames({ page = false }: { page?: boolean }) {
   const { t } = useT();
   const Heading = page ? "h1" : "h2";
+  // Point at Akylbek or Venera and the name leans towards the heart; press the heart and it beats once more.
+  const [beat, setBeat] = useState(0);
   return (
     <section className="av-block av-names" aria-labelledby="names-title" data-reveal>
       <div className="av-container av-names__inner">
@@ -39,7 +41,9 @@ export function TwoNames({ page = false }: { page?: boolean }) {
             <figcaption><strong>Akylbek</strong></figcaption>
           </figure>
           <figure className="av-names__part av-names__part--amp">
-            <Part {...P.amp} className="av-names__glyph" />
+            <button type="button" className="av-names__heart" aria-label={t("names.beat")} onClick={() => setBeat((n) => n + 1)}>
+              <span key={beat} className={beat ? "is-beat" : undefined}><Part {...P.amp} className="av-names__glyph" /></span>
+            </button>
             <figcaption>{t("names.together")}</figcaption>
           </figure>
           <figure className="av-names__part av-names__part--ven">

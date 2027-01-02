@@ -1,5 +1,8 @@
 package com.akven.thesis.catalog;
 
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Expression;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Subquery;
@@ -7,6 +10,7 @@ import org.springframework.data.jpa.domain.Specification;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
@@ -50,10 +54,15 @@ final class ProductSpecifications {
                 all.add(cb.equal(cb.lower(root.get("collection")), f.collection().toLowerCase(Locale.ROOT)));
             }
             if (f.q() != null) {
-                String like = "%" + escapeLike(f.q().toLowerCase(Locale.ROOT)) + "%";
-                all.add(cb.or(
-                        cb.like(cb.lower(root.get("name")), like, '\\'),
-                        cb.like(cb.lower(root.get("collection")), like, '\\')));
+                List<SearchWords.Word> words = SearchWords.parse(f.q());
+                // Only signs, no letters: nothing is called that. "Socks" alone, though, is every sock.
+                if (words.isEmpty() && f.q().codePoints().noneMatch(Character::isLetterOrDigit)) all.add(cb.disjunction());
+                words.forEach(w -> all.add(fits(w, false, root, query, cb)));
+                // The socks that are what was asked for come before those that only mention it in their description.
+                if (!words.isEmpty() && sort == CatalogSort.NEWEST && query.getResultType() == Product.class) {
+                    Predicate exact = cb.and(words.stream().map(w -> fits(w, true, root, query, cb)).toArray(Predicate[]::new));
+                    query.orderBy(cb.asc(cb.selectCase().when(exact, 0).otherwise(1)), cb.desc(root.get("createdAt")), cb.asc(root.get("slug")));
+                }
             }
             if (f.hasVariantConditions()) {
                 Subquery<Integer> sub = query.subquery(Integer.class);
@@ -71,6 +80,37 @@ final class ProductSpecifications {
             }
             return cb.and(all.toArray(new Predicate[0]));
         };
+    }
+
+    /** Whether a sock fits one word of the search: by its shelf, section or height, its texts, or the colour of a variant. */
+    private static Predicate fits(SearchWords.Word w, boolean named, Root<Product> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
+        List<Predicate> any = new ArrayList<>();
+        if (w.category() != null) any.add(cb.equal(root.get("category"), w.category()));
+        for (String slug : Arrays.asList(w.section(), w.cut())) {
+            if (slug == null) continue;
+            Subquery<Integer> term = query.subquery(Integer.class);
+            Root<CatalogTerm> t = term.from(CatalogTerm.class);
+            any.add(cb.exists(term.select(cb.literal(1)).where(cb.equal(t.get("slug"), slug),
+                    cb.or(cb.equal(root.get("section").get("id"), t.get("id")), cb.equal(root.get("cut").get("id"), t.get("id"))))));
+        }
+        for (String text : w.texts()) {
+            String begins = "% " + escapeLike(text) + "%";
+            any.add(cb.like(words(root.get("name"), cb), begins, '\\'));
+            any.add(cb.like(words(root.get("collection"), cb), begins, '\\'));
+            if (!named) any.add(cb.like(words(root.get("description"), cb), begins, '\\'));
+            // A word the dictionary does not know may also be the middle of a name.
+            if (!w.known()) any.add(cb.like(cb.lower(root.get("name")), "%" + escapeLike(text) + "%", '\\'));
+            Subquery<Integer> colour = query.subquery(Integer.class);
+            Root<Variant> v = colour.from(Variant.class);
+            any.add(cb.exists(colour.select(cb.literal(1)).where(cb.equal(v.get("product"), root), cb.isTrue(v.get("active")),
+                    cb.like(words(v.get("color"), cb), begins, '\\'))));
+        }
+        return cb.or(any.toArray(Predicate[]::new));
+    }
+
+    /** A text in small letters with a space before every word, so "% red%" finds "Red" and "pom-pom red" but not "ribbed". */
+    private static Expression<String> words(Expression<String> text, CriteriaBuilder cb) {
+        return cb.concat(" ", cb.function("replace", String.class, cb.lower(text), cb.literal("-"), cb.literal(" ")));
     }
 
     /** Stops user-typed % and _ from acting as wildcards. */

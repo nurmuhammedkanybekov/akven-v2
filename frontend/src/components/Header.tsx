@@ -18,6 +18,16 @@ const NAV: Array<{ to: string; key: MessageKey }> = [
   { to: "/story", key: "nav.story" },
 ];
 
+/** What the phone menu lists under the shelves, smaller: on a computer these stand in the top bar and the footer. */
+const MORE: Array<{ to: string; key: MessageKey }> = [
+  { to: "/sizes", key: "nav.findSize" },
+  { to: "/family", key: "nav.family" },
+  { to: "/wholesale", key: "nav.wholesale" },
+  { to: "/visit", key: "nav.visit" },
+  { to: "/saved", key: "nav.savedTitle" },
+  { to: "/orders/find", key: "find.title" },
+];
+
 const MESSAGES: MessageKey[] = ["ann.1", "ann.2", "ann.3"];
 
 interface HeaderProps {
@@ -58,6 +68,17 @@ export function Header({ cartCount = 0, savedCount = 0, accountTo = "/login", ac
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const logoRef = useRef<HTMLAnchorElement>(null);
+  // The heart in the logo beats when a sock goes into the bag or onto the saved list.
+  const had = useRef({ cartCount, savedCount });
+  useEffect(() => {
+    const more = cartCount > had.current.cartCount || savedCount > had.current.savedCount;
+    had.current = { cartCount, savedCount };
+    const logo = logoRef.current;
+    if (!more || !logo) return;
+    logo.classList.remove("is-beat");
+    void logo.offsetWidth;
+    logo.classList.add("is-beat");
+  }, [cartCount, savedCount]);
   const actionsRef = useRef<HTMLDivElement>(null);
   // The menu links must never be cut off: when they do not fit beside the logo (a long language, a narrow window),
   // the header switches to the menu button instead.
@@ -166,11 +187,9 @@ export function Header({ cartCount = 0, savedCount = 0, accountTo = "/login", ac
           {NAV.map((n, i) => (
             <NavLink key={n.to} to={n.to} style={{ "--i": i } as React.CSSProperties}>{t(n.key)}</NavLink>
           ))}
-          <NavLink to="/sizes" style={{ "--i": NAV.length } as React.CSSProperties}>{t("nav.findSize")}</NavLink>
-          <NavLink to="/family" style={{ "--i": NAV.length + 1 } as React.CSSProperties}>{t("nav.family")}</NavLink>
-          <NavLink to="/wholesale" style={{ "--i": NAV.length + 2 } as React.CSSProperties}>{t("nav.wholesale")}</NavLink>
-          <NavLink to="/visit" style={{ "--i": NAV.length + 3 } as React.CSSProperties}>{t("nav.visit")}</NavLink>
-          <NavLink to="/saved" style={{ "--i": NAV.length + 4 } as React.CSSProperties}>{t("nav.savedTitle")}</NavLink>
+        </div>
+        <div className="av-drawer__more">
+          {MORE.map((n) => <NavLink key={n.to} to={n.to}>{t(n.key)}</NavLink>)}
         </div>
         <div className="av-mobile-nav__langs">
           <LanguageSwitch />

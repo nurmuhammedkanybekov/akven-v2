@@ -21,6 +21,9 @@ export function stageFor(url: string): (typeof STAGES)[number] {
   return STAGES[(h >>> 0) % STAGES.length];
 }
 
+/** Pictures already shown in this visit: they are there at once the next time, without fading in again. */
+const shown = new Set<string>();
+
 /**
  * A product photo, or (until the owners have photographed the product) a calm branded placeholder. The real
  * image has explicit dimensions so the page never jumps while it loads; every frame is 4:5 and crops with cover, so a
@@ -29,7 +32,7 @@ export function stageFor(url: string): (typeof STAGES)[number] {
 export function ProductImage({ image, eager }: { image: ImageView | null | undefined; eager?: boolean }) {
   const { t } = useT();
   // The picture fades in over its paper or felt backdrop once it has arrived, instead of painting in strips.
-  const [ready, setReady] = useState<string | null>(null);
+  const [ready, setReady] = useState<string | null>(() => (image && shown.has(image.url) ? image.url : null));
   if (!image) {
     return (
       <div className="av-imgplaceholder" role="img" aria-label={t("img.soon")}>
@@ -39,9 +42,9 @@ export function ProductImage({ image, eager }: { image: ImageView | null | undef
     );
   }
   const url = image.url;
-  const done = () => setReady(url);
+  const done = () => { shown.add(url); setReady(url); };
   return (
-    <img src={url} alt={image.alt} width={800} height={1000} loading={eager ? "eager" : "lazy"} decoding="async"
+    <img src={url} alt={image.alt} width={800} height={1000} loading={eager ? "eager" : "lazy"} decoding={shown.has(url) ? "sync" : "async"}
       data-kind={imageKind(url)} data-stage={stageFor(url)} data-ready={ready === url ? "1" : "0"}
       ref={(el) => { if (el?.complete && el.naturalWidth > 0 && ready !== url) done(); }}
       onLoad={done} onError={done} />

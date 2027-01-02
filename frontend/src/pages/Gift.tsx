@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { listProducts } from "../api/endpoints";
 import type { Category, GiftBoxColour, GiftInput, GiftRibbon } from "../api/types";
@@ -38,8 +38,17 @@ export function GiftPage() {
   const set = (patch: Partial<GiftInput>) => setDraft((d) => ({ ...d, ...patch }));
   const pairs = cart.count;
 
+  const inside = useRef<HTMLFieldSetElement>(null);
+
   function done() {
     setGift(draft);
+    // A box with nothing in it: the choice is kept, and the page shows where the socks go instead of an empty bag.
+    if (pairs === 0) {
+      toast(t("gb.needSocks"));
+      setOpen(true);
+      inside.current?.scrollIntoView({ behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      return;
+    }
     toast(t("gb.added"));
     navigate("/cart");
   }
@@ -81,7 +90,7 @@ export function GiftPage() {
             </div>
           </fieldset>
 
-          <fieldset className="av-giftstep" onFocus={() => setOpen(true)}>
+          <fieldset ref={inside} className="av-giftstep" onFocus={() => setOpen(true)}>
             <legend><span className="av-giftstep__n">2</span>{t("gb.inside")}</legend>
             {cart.lines.length === 0 ? <p className="av-small">{t("gb.insideEmpty")}</p> : (
               <ul className="av-giftb__lines" aria-label={t("gb.inside")}>

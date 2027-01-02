@@ -7,6 +7,7 @@ import { useCart } from "../cart/CartContext";
 import { useQuote } from "../cart/useQuote";
 import { useT } from "../i18n/I18n";
 import { useMoney } from "../shop/useMoney";
+import { FreeDelivery } from "../shop/FreeDelivery";
 import { Button } from "./Button";
 import { CheckIcon, CloseIcon } from "./icons";
 import { PairMeter } from "./PairMeter";
@@ -115,6 +116,7 @@ export function BagDrawer() {
             </section>
           )}
           <div className="av-bagdrawer__actions">
+            {quote && <FreeDelivery total={quote.total} />}
             {quote && <p className="av-bagdrawer__total"><span>{t("cart.subtotal")}</span><strong className="av-price">{money(quote.total)}</strong></p>}
             {quote?.canCheckout && <Button to="/checkout" variant="accent" block>{t("cart.checkout")}</Button>}
             <Button to="/cart" block variant={quote?.canCheckout ? "secondary" : "primary"}>{t("bag.view", { n: cart.count })}</Button>

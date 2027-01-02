@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useT } from "../../i18n/I18n";
 import { upcomingHolidays } from "./GiftCalendar";
@@ -23,18 +23,23 @@ function Season() {
 
 /**
  * The first screen: a family standing in its Korean socks on a Kyrgyz shyrdak, and one sentence whose words are the way
- * into the shop. Pointing at a word, or at a person, leaves that person in the light while the others step back. The
- * picture and the outlines of the people come from one 3D scene (scripts/render3d/family.py).
+ * into the shop. Pointing at a word leaves that person in the light while the others step back; moving the pointer over the
+ * picture itself changes nothing, so it stays calm on the way to somewhere else. The picture and the outlines of the people come from one 3D scene (scripts/render3d/family.py).
  */
 export function Hero() {
   const { t, lang } = useT();
   const [who, setWho] = useState<Who | null>(null);
   // On a phone each line is set as wide as the screen, so its size follows from its length.
   const letters = { "--fit": lang === "en" ? 1.9 : 1.78, "--lead": t("hero7.lead").length, "--who": WHO.reduce((n, w) => n + t(`hero7.${w}`).length, 4) } as React.CSSProperties;
-  // A finger has no hover: a tap simply opens the shelf.
+  // A finger has no hover: a tap simply opens the shelf. Between two words the light waits a moment, so that going from
+  // "him" to "her" passes it on instead of switching everybody on and off again; and a pointer that only crosses a word
+  // on its way changes nothing.
+  const wait = useRef(0);
+  const turn = (to: Who | null, ms: number) => { window.clearTimeout(wait.current); wait.current = window.setTimeout(() => setWho(to), ms); };
+  useEffect(() => () => window.clearTimeout(wait.current), []);
   const light = (w: Who) => ({
-    onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType !== "touch") setWho(w); },
-    onPointerLeave: () => setWho(null),
+    onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType !== "touch") turn(w, who ? 0 : 70); },
+    onPointerLeave: () => turn(null, 160),
   });
   return (
     <section className="av-front" aria-labelledby="hero-title" data-who={who ?? undefined}>
@@ -48,7 +53,7 @@ export function Hero() {
         </picture>
         {WHO.map((w) => <span key={w} className={`av-front__veil av-front__veil--${w}`} aria-hidden="true" />)}
         {/* The people are links too. The same links stand in the sentence, so the keyboard and screen readers skip these. */}
-        {WHO.map((w) => <Link key={w} to={SHELF[w]} className={`av-front__person av-front__person--${w}`} aria-hidden="true" tabIndex={-1} {...light(w)} />)}
+        {WHO.map((w) => <Link key={w} to={SHELF[w]} className={`av-front__person av-front__person--${w}`} aria-hidden="true" tabIndex={-1} />)}
       </div>
       <div className="av-container av-front__copy">
         <h1 id="hero-title" style={letters}>

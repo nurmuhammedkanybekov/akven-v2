@@ -2,10 +2,12 @@ import { useToast } from "../components/Toast";
 import { useSaved } from "../shop/useSaved";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { getBestsellers, getDeliveryZones } from "../api/endpoints";
+import { getDeliveryZones } from "../api/endpoints";
 import { deliveryFee } from "../lib/delivery";
 import { PairMeter } from "../components/PairMeter";
-import { ProductCard } from "../components/ProductCard";
+import { FreeDelivery } from "../shop/FreeDelivery";
+import { PopularRow } from "../shop/PopularRow";
+import { RecentlyViewed } from "../shop/RecentlyViewed";
 import { useAsync } from "../hooks/useAsync";
 import { useAuth } from "../auth/AuthContext";
 import { MAX_PER_LINE, useCart, type CartLine } from "../cart/CartContext";
@@ -40,10 +42,14 @@ export function CartPage() {
 
   if (cart.lines.length === 0) {
     return (
-      <div className="av-container av-page av-empty av-empty--bag">
-        <h1>{t("cart.empty")}</h1>
-        <p className="av-lead">{t("cart.emptyS")}</p>
-        <div className="av-row"><Button to="/shop">{t("cart.browse")}</Button><Button to="/saved" variant="secondary">{t("nav.savedTitle")}</Button></div>
+      <div className="av-container av-page av-nothing">
+        <div className="av-empty av-empty--bag">
+          <h1>{t("cart.empty")}</h1>
+          <p className="av-lead">{t("cart.emptyS")}</p>
+          <div className="av-row"><Button to="/shop">{t("cart.browse")}</Button><Button to="/saved" variant="secondary">{t("nav.savedTitle")}</Button></div>
+        </div>
+        <PopularRow />
+        <RecentlyViewed />
       </div>
     );
   }
@@ -55,6 +61,9 @@ export function CartPage() {
   const activeZones = Array.isArray(zones.data) ? zones.data.filter((z) => z.active && (z.kind ?? "COURIER") === "COURIER") : [];
   const cheapest = activeZones.length ? Math.min(...activeZones.map((z) => deliveryFee(z, total))) : null;
   const deliveryNote = cheapest == null ? t("cart.deliveryS") : cheapest === 0 ? t("cart.deliveryFree") : t("cart.deliveryFrom", { fee: money(cheapest) });
+  const c = quote?.collection;
+  const toGo = c?.nextTier?.pairsToGo ?? (c?.minimumMessage ? Math.max(0, c.minimumPairs - c.totalPairs) : 0);
+  const nextPct = c?.nextTier ? Number(c.nextTier.discountPct) : 0;
   // The bag written out, for customers who would rather order by message: nothing is sent until they press send.
   const message = [t("cart.msgHello"), ...cart.lines.map((l) => `• ${l.productName} (${l.variantLabel}) × ${l.quantity}`), t("cart.msgTotal", { total: money(total) }),
     ...(gift ? [t("gb.msgLine", { box: t(`gb.box.${gift.box}` as MessageKey), ribbon: t(`gb.ribbon.${gift.ribbon}` as MessageKey) }), ...(gift.message ? [`“${gift.message}”`] : [])] : [])].join("\n");
@@ -79,6 +88,7 @@ export function CartPage() {
             <div><dt>{t("cart.delivery")}</dt><dd className="av-small">{deliveryNote}</dd></div>
             <div className="av-totals__grand"><dt>{t("cart.total")}</dt><dd className="av-price av-price--lg">{money(total)}</dd></div>
           </dl>
+          <FreeDelivery total={total} />
           {gift ? <GiftSummary gift={gift} edit onRemove={() => setGift(null)} /> : <GiftPromo />}
           {quote && !quote.canCheckout && !quote.collection?.minimumMessage && <Alert tone="danger">{t("cart.attention")}</Alert>}
           {quote?.canCheckout && !offline
@@ -100,8 +110,7 @@ export function CartPage() {
         </aside>
         {/* After the summary in the page's order: on a phone the total and "Check out" come before the suggestions. */}
         <div className="av-cart__more">
-            <FillTheBox pairsToGo={quote?.collection?.nextTier?.pairsToGo ?? (quote?.collection?.minimumMessage ? Math.max(0, quote.collection.minimumPairs - quote.collection.totalPairs) : 0)}
-                        pct={quote?.collection?.nextTier ? Number(quote.collection.nextTier.discountPct) : 0} inBag={cart.lines.map((l) => l.productSlug)} />
+          <PopularRow title={toGo > 0 && nextPct > 0 ? t("fill.title", { n: toGo, pct: nextPct }) : t("fill.titlePlain")} except={cart.lines.map((l) => l.productSlug)} />
         </div>
       </div>
     </div>
@@ -137,10 +146,15 @@ function CartRow({ line, q, loading }: { line: CartLine; q?: QuoteLine; loading:
   const { t } = useT();
   // A removed line folds away before it leaves the list.
   const [leaving, setLeaving] = useState(false);
-  const remove = () => {
+  const fold = () => {
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { cart.remove(line.sku); return; }
     setLeaving(true);
     window.setTimeout(() => cart.remove(line.sku), 320);
+  };
+  const remove = () => {
+    const index = cart.lines.findIndex((l) => l.sku === line.sku);
+    toast(t("cart.removed", { name: line.productName }), "success", { label: t("cart.undo"), run: () => cart.restore(line, index) });
+    fold();
   };
   // Not now, but not forgotten: the sock goes to the saved list (with the heart) and leaves the bag.
   const saved = useSaved();
@@ -150,7 +164,7 @@ function CartRow({ line, q, loading }: { line: CartLine; q?: QuoteLine; loading:
       saved.toggle({ slug: line.productSlug, name: line.productName, image: q?.imageUrl ?? line.imageUrl ?? null, price: q?.unitPrice ?? line.unitPrice });
     }
     toast(t("cart.savedLater", { name: line.productName }));
-    remove();
+    fold();
   };
   const problem = q && q.problem !== "NONE";
   const unitPrice = q?.unitPrice ?? line.unitPrice;
@@ -181,24 +195,5 @@ function CartRow({ line, q, loading }: { line: CartLine; q?: QuoteLine; loading:
       </div>
       <div className="av-cartline__total av-price">{q?.lineTotal != null ? money(q.lineTotal) : money(line.unitPrice * line.quantity)}</div>
     </li>
-  );
-}
-
-/**
- * Under the bag: socks to fill it up to the next price step, the ones people buy most that are not in the bag yet.
- * Each card has its quick view, so a pair goes in without leaving the bag.
- */
-function FillTheBox({ pairsToGo, pct, inBag }: { pairsToGo: number; pct: number; inBag: string[] }) {
-  const { t } = useT();
-  const best = useAsync((signal) => getBestsellers(null, 12, signal), []);
-  const items = (best.data?.items ?? []).filter((p) => !inBag.includes(p.slug)).slice(0, 4);
-  if (items.length === 0) return null;
-  return (
-    <section className="av-fillbox" aria-labelledby="fill-title">
-      <h2 id="fill-title">{pairsToGo > 0 && pct > 0 ? t("fill.title", { n: pairsToGo, pct }) : t("fill.titlePlain")}</h2>
-      <div className="av-grid-products av-rail av-fillbox__grid">
-        {items.map((p, i) => <ProductCard key={p.slug} product={p} to={`/products/${p.slug}`} tint={(i % 6) + 1} />)}
-      </div>
-    </section>
   );
 }

@@ -5,6 +5,7 @@ import type { Category, ProductSummary, SizeRow } from "../../api/types";
 import { SOCK_COLOURS as C, SockArt, type SockCut, type SockSpec } from "../../brand/SockArt";
 import { sockMarkup, sockOutline, sockTop } from "../../brand/sockDrawing";
 import { Button } from "../../components/Button";
+import { CheckIcon } from "../../components/icons";
 import { Price } from "../../components/Price";
 import { ProductImage } from "../../components/ProductImage";
 import { useT } from "../../i18n/I18n";
@@ -229,13 +230,14 @@ export function FittingRoom({ initial, start, onPick }: {
   }, []);
 
   // What can go on the leg at this height: the shop's socks we can draw (the sock a product page opened us on first,
-  // even if the list would not reach it), then the socks of this height inside the gift boxes.
+  // even if the list would not reach it), then the socks of this height inside
+  // the gift boxes, which wait for the list so that they never stand first.
   const items = useMemo<Item[]>(() => {
     if (!specs) return [];
     const list = products ?? [];
     const own = initial?.product && cut === initial.cut && !list.some((p) => p.slug === initial.slug) ? [initial.product, ...list] : list;
     const socks: Item[] = own.filter((p) => specs[p.slug]?.s).map((p) => ({ key: p.slug, product: p, colours: p.colors, spec: (hex) => specFor(specs, p.slug, hex)! }));
-    const inBoxes: Item[] = boxes.flatMap((p) => (specs[p.slug]?.b ?? []).flatMap((sp, i) => (sp.cut === cut
+    const inBoxes: Item[] = (products ? boxes : []).flatMap((p) => (specs[p.slug]?.b ?? []).flatMap((sp, i) => (sp.cut === cut
       ? [{ key: `${p.slug}#${i}`, product: p, colours: [], spec: () => sp, box: true }] : [])));
     return [...socks, ...inBoxes];
   }, [products, boxes, specs, cut, initial]);
@@ -387,7 +389,7 @@ export function FittingRoom({ initial, start, onPick }: {
                 <button type="button" aria-pressed={it.key === current?.key} onClick={() => setChosen({ key: it.key, hex: it.colours[0] ?? null })}>
                   <span className="av-fr__thumb">
                     {it.box ? <SockArt {...it.spec(null)} frame="knee-high" className="av-fr__thumbsock" /> : <ProductImage image={it.product.image ? { ...it.product.image, alt: "" } : null} />}
-                    {!it.box && closest(it).d < MATCH_DISTANCE && <span className="av-fr__matchbadge" title={t("fr.matches")}>{t("fr.matches")}</span>}
+                    {!it.box && closest(it).d < MATCH_DISTANCE && <span className="av-fr__matchbadge" title={t("fr.matches")}><CheckIcon /><span className="av-visually-hidden">{t("fr.matches")}</span></span>}
                     {it.box && <span className="av-fr__boxbadge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 3 9.5 3S12 7 12 7Zm0 0c3 0 5-4 2.5-4S12 7 12 7Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/></svg></span>}
                   </span>
                   <span className="av-fr__thumbname">{it.box ? t("fr.inBox", { box: it.product.name }) : it.product.name}</span>

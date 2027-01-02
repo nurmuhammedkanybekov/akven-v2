@@ -29,6 +29,7 @@ interface LogoProps {
 /**
  * The AK&VEN logo as inline SVG outlines: no font, no network request, colours from CSS (currentColor). The ampersand
  * takes --logo-amp when a page sets it (gold in the header and footer), otherwise the same colour as the rest. The
+ * heart is a group of its own (av-logo-heart), so CSS can let it beat without touching the letters. The
  * markup is built from the generated outlines and the mark's geometry only.
  */
 export function Logo({ variant = "full", metallic = false, height = 28, className, write = false }: LogoProps) {
@@ -38,7 +39,7 @@ export function Logo({ variant = "full", metallic = false, height = 28, classNam
   const pen = write && WRITE_THIS_VISIT && LOGO.ampLine;
   const amp = (t: string) =>
     (pen ? `<mask id="${id}-w" maskUnits="userSpaceOnUse" x="-1000" y="-400" width="3000" height="800"><path class="av-logo-pen" d="${LOGO.ampLine}" pathLength="1" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round"/></mask>` : "") +
-    `<path transform="${t}" style="fill:${metallic ? fill : "var(--logo-amp, currentColor)"}" d="${LOGO.amp}"${pen ? ` mask="url(#${id}-w)"` : ""}/>`;
+    `<g class="av-logo-heart"><path transform="${t}" style="fill:${metallic ? fill : "var(--logo-amp, currentColor)"}" d="${LOGO.amp}"${pen ? ` mask="url(#${id}-w)"` : ""}/></g>`;
   const defs = metallic
     ? `<defs><linearGradient id="${id}-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#edd79c"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#9a772b"/></linearGradient></defs>`
     : "";
@@ -60,4 +61,10 @@ export function Logo({ variant = "full", metallic = false, height = 28, classNam
     <svg role="img" aria-label="AK&VEN" viewBox={viewBox} style={style} className={className} fill="none"
       dangerouslySetInnerHTML={{ __html: defs + body }} />
   );
+}
+
+/** The heart of the logo on its own: the page's loading sign. */
+export function Heart({ className = "av-heartbeat" }: { className?: string }) {
+  const { x, w, d } = LOGO.parts.amp;
+  return <svg className={className} viewBox={`${x - 6} ${LOGO.parts.top - 6} ${w + 12} ${LOGO.parts.cap + 16}`} aria-hidden="true"><path d={d} /></svg>;
 }

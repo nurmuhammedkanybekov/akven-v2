@@ -1,4 +1,5 @@
 import { Suspense, lazy } from "react";
+import { Heart } from "./brand/Logo";
 import { RouteErrorBoundary } from "./components/ErrorBoundary";
 import { useT } from "./i18n/I18n";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
@@ -60,10 +61,10 @@ const FamilyPage = lazy(() => import("./pages/Family").then((m) => ({ default: m
 const OrdersPage = lazy(() => import("./pages/Orders").then((m) => ({ default: m.OrdersPage })));
 const StyleGuide = lazy(() => import("./pages/StyleGuide").then((m) => ({ default: m.StyleGuide })));
 
-/** While a page's code arrives: said in the visitor's language. */
+/** While a page's code arrives: the logo's heart, beating, and only when it takes longer than a moment. */
 function PageLoading() {
   const { t } = useT();
-  return <div className="av-container av-page" role="status" aria-live="polite">{t("crash.loading")}</div>;
+  return <div className="av-container av-page av-pageload" role="status" aria-live="polite"><Heart /><span>{t("crash.loading")}</span></div>;
 }
 
 export default function App() {

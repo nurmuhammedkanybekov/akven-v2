@@ -56,6 +56,22 @@ class CatalogControllerTest extends IntegrationTest {
     }
 
     @Test
+    void searchUnderstandsSeveralWordsOtherLanguagesAndSlips() throws Exception {
+        String in = "/api/products?collection=" + COLLECTION + "&q={q}";
+        for (String q : new String[]{"men black", "мужские черные", "эркек кара", "sprot men"}) {
+            mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get(in, q)).andExpect(status().isOk())
+                    .andExpect(jsonPath("$.totalItems").value(1)).andExpect(jsonPath("$.items[0].slug").value("it-men-sport-crew"));
+        }
+        // Every word has to fit the same sock, a part of another word is not a match, "socks" alone is every sock, and signs are not wildcards.
+        for (String q : new String[]{"men rose", "ack men", "%", "носки"}) {
+            mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get(in, q)).andExpect(status().isOk())
+                    .andExpect(jsonPath("$.totalItems").value(q.equals("носки") ? 3 : 0));
+        }
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/api/products/facets?collection=" + COLLECTION + "&q={q}", "подарок"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.category.BUNDLES").value(1)).andExpect(jsonPath("$.category.MEN").value(0));
+    }
+
+    @Test
     void listIsPublicAndNeverLeaksCostOrMarginFloor() throws Exception {
         String body = getJson("/api/products?collection=" + COLLECTION + "&pageSize=48", null)
                 .andExpect(status().isOk())

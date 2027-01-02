@@ -26,6 +26,7 @@ import "./styles/editorial.css";
 import "./styles/levelup.css";
 import "./styles/identity.css";
 import "./styles/front.css";
+import "./styles/polish.css";
 
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";

@@ -35,4 +35,8 @@ public record CatalogFilter(Category category, String section, String cut, Strin
     boolean hasVariantConditions() {
         return inStock || size != null || color != null || minPrice != null || maxPrice != null;
     }
+
+    CatalogFilter withQ(String corrected) {
+        return new CatalogFilter(category, section, cut, collection, corrected, inStock, size, color, minPrice, maxPrice);
+    }
 }

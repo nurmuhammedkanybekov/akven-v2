@@ -14,7 +14,6 @@ const readRecent = (): string[] => {
 const remember = (q: string) => {
   try { localStorage.setItem(RECENT, JSON.stringify([q, ...readRecent().filter((x) => x !== q)].slice(0, 5))); } catch { /* fine */ }
 };
-const QUICK = ["argyle", "wool", "no-show", "kids", "gift"];
 
 /**
  * Search as you type, the way a good shop does it: results appear after a short pause, arrow keys move through them,
@@ -91,7 +90,7 @@ export function SearchOverlay({ open, onClose }: { open: boolean; onClose: () =>
                   <div className="av-row">{recent.map((r) => <button key={r} type="button" className="av-family__chip" onClick={() => all(r)}>{r}</button>)}</div></div>
               )}
               <div><span className="av-eyebrow">{t("search.try")}</span>
-                <div className="av-row">{QUICK.map((r) => <button key={r} type="button" className="av-family__chip" onClick={() => setQ(r)}>{r}</button>)}</div></div>
+                <div className="av-row">{t("search.quick").split(",").map((w) => w.trim()).map((r) => <button key={r} type="button" className="av-family__chip" onClick={() => setQ(r)}>{r}</button>)}</div></div>
             </div>
           ) : results.length === 0 ? (
             <p className="av-search__empty">{t("search.none", { q: q.trim() })} <Link to="/finder" onClick={onClose}>{t("fd.cta")}</Link></p>

@@ -11,17 +11,23 @@ export function bySize(a: string, b: string): number {
 
 /**
  * Choosing a colour, size and pack for one product, shared by the product page and the quick view so both behave the
- * same. Starts on the first option in stock; picking one option keeps the others where possible, so changing colour
+ * same. Starts on an option in stock, in the colour of the main picture; picking one option keeps the others where possible, so changing colour
  * does not reset the size. The pictures follow the colour: the chosen colour's own pictures when it has some, the
  * product's general pictures otherwise.
  */
 export function useVariantChoice(product: ProductDetail, initialHex?: string | null) {
   const { t } = useT();
   const variants = product.variants;
-  // A link may ask for a colour (the fitting room's "see this pair"): its first option in stock, if the product has it.
+  // A link may ask for a colour (the fitting room's "see this pair"). Otherwise the page opens in the colour of the
+  // product's main picture, the one that was clicked on the shelf: the first colour that has pictures of its own.
+  // A colour without any shows the main picture itself, so there the first option in stock is right as it is.
   const [sku, setSku] = useState(() => {
-    const want = initialHex ? variants.filter((v) => v.colorHex?.toUpperCase() === initialHex.toUpperCase()) : [];
-    return (want.find((v) => v.availableQty > 0) ?? want[0] ?? variants.find((v) => v.availableQty > 0) ?? variants[0])?.sku;
+    const hex = initialHex?.toUpperCase();
+    const asked = hex ? variants.filter((v) => v.colorHex?.toUpperCase() === hex) : [];
+    const ready = (list: VariantView[]) => list.filter((v) => v.availableQty > 0).sort((a, b) => (a.packSize ?? 1) - (b.packSize ?? 1))[0];
+    const first = ready(variants) ?? variants[0];
+    const pictured = product.images.some((i) => i.color && i.color === first?.color) ? product.images.find((i) => i.color)?.color : null;
+    return (ready(asked) ?? asked[0] ?? (pictured ? ready(variants.filter((v) => v.color === pictured)) : undefined) ?? first)?.sku;
   });
   const current: VariantView | undefined = variants.find((v) => v.sku === sku);
 

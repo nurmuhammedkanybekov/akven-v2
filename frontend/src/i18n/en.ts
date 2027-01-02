@@ -28,6 +28,17 @@ const shop = {
   "nav.close": "Close menu",
   "theme.toLight": "Switch to light theme",
   "theme.toDark": "Switch to dark theme",
+  "theme.label": "Light or dark",
+  "theme.light": "Light",
+  "theme.dark": "Dark",
+  "search.quick": "argyle, wool, no-show, kids, gift",
+  "bag.toFree": "{amount} more and delivery is free: {area}",
+  "cart.removed": "{name} is out of the bag.",
+  "cart.undo": "Undo",
+  "gb.needSocks": "The box is ready. Now choose socks to put in it.",
+  "names.beat": "The heart between the names",
+  "pdp.zoom": "Look closer",
+  "pdp.zoomClose": "Close the large picture",
 
   // footer
   "foot.shop": "Shop",

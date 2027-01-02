@@ -1,0 +1,120 @@
+/* Small things that move and the places that used to be dead ends. Loaded after front.css. */
+
+/* ---------- the heart of the logo ---------- */
+
+/* It beats twice, as a heart does, and rests. In the header: after it has been written, when the pointer or the keyboard
+   is on it, and when a sock goes into the bag or onto the saved list. */
+@keyframes av-beat { 0%, 46%, 100% { transform: none; } 12% { transform: scale(1.2); } 24% { transform: scale(0.97); } 34% { transform: scale(1.13); } }
+.av-logo-heart { transform-box: fill-box; transform-origin: 50% 58%; }
+.av-header__logo svg { overflow: visible; }
+.av-header__logo:has(.av-logo-pen) .av-logo-heart { animation: av-beat 1.1s 2s var(--ease-out); }
+.av-header__logo:hover .av-logo-heart, .av-header__logo:focus-visible .av-logo-heart { animation: av-beat 1.1s var(--ease-out) infinite; }
+.av-header__logo.is-beat .av-logo-heart { animation: av-beat 1.1s var(--ease-out); }
+
+/* On Our Story: once written, the heart beats every few seconds, and the two names give way to it a little. */
+.av-names__heart { display: block; padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--radius-sm); }
+.av-names__heart > span { display: block; transform-origin: 50% 58%; }
+.av-names.is-in .av-names__heart > span { animation: av-beat-slow 4.8s 3.4s var(--ease-out) infinite; }
+.av-names .av-names__heart > span.is-beat { animation: av-beat 1.1s var(--ease-out), av-beat-slow 4.8s 3s var(--ease-out) infinite; }
+@keyframes av-beat-slow { 0%, 11%, 100% { transform: none; } 2.6% { transform: scale(1.16); } 5.4% { transform: scale(0.98); } 7.6% { transform: scale(1.1); } }
+.av-names__part .av-names__glyph { transition: transform 0.6s var(--ease-spring); }
+@media (hover: hover) {
+  .av-names__part--ak:hover .av-names__glyph { transform: translateX(6%); }
+  .av-names__part--ven:hover .av-names__glyph { transform: translateX(-4%); }
+}
+
+.av-heartbeat { display: block; width: 2.5rem; height: auto; fill: var(--accent); overflow: visible; transform-origin: 50% 58%; animation: av-beat 1.2s var(--ease-out) infinite; }
+/* Only when the wait is long enough to notice: a page that opens at once shows nothing. */
+.av-pageload { display: grid; place-content: center; justify-items: center; gap: var(--space-4); min-height: 60vh; color: var(--ink-3); font-size: var(--text-small); animation: av-late 0.25s 0.35s both; }
+@keyframes av-late { from { opacity: 0; } }
+
+/* ---------- the first screen ---------- */
+
+.av-front__veil { will-change: opacity; transition: opacity 0.4s ease; }
+/* The picture settles as the page opens: very slightly closer, then still. */
+.av-front__stage img { animation: av-settle 1.6s var(--ease-out); transform-origin: 50% 100%; }
+@keyframes av-settle { from { transform: scale(1.035); } }
+
+/* ---------- from the shelf to the sock's own page ---------- */
+
+::view-transition-group(sock-picture) { animation-duration: 0.42s; animation-timing-function: cubic-bezier(0.3, 0.1, 0.2, 1); }
+::view-transition-old(sock-picture), ::view-transition-new(sock-picture) { height: 100%; width: 100%; object-fit: cover; animation-duration: 0.28s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.24s; }
+
+/* ---------- the large picture ---------- */
+
+.av-pdp__main { position: relative; }
+/* On a computer the whole sock and the "Add to bag" button fit in the first view. */
+@media (min-width: 900px) {
+  .av-pdp__main { max-height: max(30rem, calc(100svh - 15rem)); width: 100%; }
+  .av-pdp__main img { object-fit: contain; }
+}
+.av-pdp__sharp { position: absolute; inset: 0; opacity: 0; transition: opacity 0.35s ease; }
+.av-pdp__sharp[data-ready="1"] { opacity: 1; }
+.av-pdp__open { position: absolute; inset: 0; z-index: 1; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: inherit; }
+.av-pdp__open span { position: absolute; right: var(--space-4); top: var(--space-4); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--paper); color: var(--ink); opacity: 0.9; transition: transform 0.35s var(--ease-spring); }
+.av-pdp__open svg { width: 20px; height: 20px; }
+.av-pdp__open:hover span { transform: scale(1.08); }
+.av-pdp__open:focus-visible { outline: 3px solid var(--focus); outline-offset: -4px; }
+
+.av-look { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--surface-2); color: var(--ink); overflow: hidden; }
+.av-look[open] { animation: av-pagein 0.2s ease-out; }
+.av-look__stage { position: absolute; inset: 0; overflow: auto; display: grid; place-items: center; cursor: zoom-in; overscroll-behavior: contain; scrollbar-width: none; }
+.av-look__stage.is-close { cursor: zoom-out; display: block; }
+.av-look__stage img { display: block; max-width: 100%; height: min(100dvh, 125vw); width: auto; aspect-ratio: 4 / 5; }
+.av-look__stage.is-close img { max-width: none; width: max(100vw, 1400px); height: auto; }
+.av-look__close { position: absolute; right: max(var(--space-4), env(safe-area-inset-right)); top: max(var(--space-4), env(safe-area-inset-top)); z-index: 1; background: var(--paper); border-radius: 50%; }
+.av-look__name { position: absolute; left: var(--space-5); bottom: var(--space-5); margin: 0; padding: 6px 12px; background: var(--paper); border-radius: var(--radius-sm); font-size: var(--text-small); pointer-events: none; }
+@media (max-width: 767px) { .av-look__stage.is-close img { width: 230vw; } }
+
+/* ---------- bag, saved, messages ---------- */
+
+.av-tofree { display: grid; gap: 6px; }
+.av-tofree p { margin: 0; }
+.av-tofree__bar { height: 3px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.av-tofree__bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transform-origin: 0 50%; transition: transform 0.7s var(--ease-out); }
+
+.av-nothing { padding-block: var(--page-top) 0; }
+.av-nothing .av-empty { padding-block: 0 var(--space-7); }
+.av-empty.av-nothing { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+.av-empty.av-nothing > .av-btn { justify-self: start; }
+.av-nothing .av-fillbox { margin-top: var(--space-5); }
+
+.av-toast { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); animation: av-toast-in 0.4s var(--ease-spring); }
+@keyframes av-toast-in { from { transform: translateY(18px) scale(0.97); } }
+.av-toast button { flex: none; min-height: 32px; margin: -6px -6px -6px 0; padding: 0 10px; border: 0; border-radius: var(--radius-sm); background: none; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.av-toast button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+
+/* ---------- choices that say what they are ---------- */
+
+.av-prefs__panel .av-langs { flex-wrap: nowrap; }
+.av-prefs__panel .av-langs button { white-space: nowrap; }
+
+/* ---------- the phone menu: the shelves first, the rest smaller, the language within reach ---------- */
+
+.av-drawer { gap: var(--space-5); padding-top: var(--space-4); }
+.av-drawer__links a { font-size: clamp(1.5rem, 4.1dvh, 1.9rem); padding-block: clamp(6px, 1.1dvh, 10px); }
+.av-drawer__more { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-5); }
+.av-drawer__more a { display: flex; align-items: center; min-height: 44px; color: var(--ink-2); font-size: 1rem; text-decoration: none; }
+.av-drawer__more a[aria-current="page"] { color: var(--accent-ink); }
+.av-drawer .av-mobile-nav__langs { padding-top: 0; }
+
+/* ---------- the fitting room on a phone: the leg stays in sight while the height, size and trousers are chosen ---------- */
+
+@media (max-width: 959px) {
+  .av-fr { gap: var(--space-4); }
+  .av-fr__room { display: contents; }
+  .av-fr__room > * { order: -1; }
+  .av-fr__controls { order: 1; margin-top: var(--space-4); }
+  .av-fr__stagewrap { position: sticky; top: 68px; z-index: 3; margin-inline: calc(-1 * var(--space-2)); padding: 0 var(--space-2) var(--space-2); background: var(--paper); }
+  .av-fr__stage { min-height: 0; padding-block: var(--space-3) 0; }
+  .av-fr__svg { width: auto; max-width: 100%; height: clamp(15rem, 40dvh, 24rem); margin-inline: auto; }
+  .av-frdialog .av-fr__stagewrap { top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-logo-heart, .av-names__heart > span, .av-heartbeat, .av-front__stage img, .av-toast, .av-pageload { animation: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+.av-fr__matchbadge { left: 6px; bottom: 6px; display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border-radius: 50%; background: var(--validated); color: var(--paper); }
+.av-fr__matchbadge svg { width: 14px; height: 14px; stroke-width: 2.4; }

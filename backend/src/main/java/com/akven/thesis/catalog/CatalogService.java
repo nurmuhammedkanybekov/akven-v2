@@ -61,12 +61,26 @@ public class CatalogService {
         this.entityManager = entityManager;
     }
 
-    public PageResponse<ProductSummary> list(CatalogFilter filter, int page, int size, CatalogSort sort) {
+    /** The filter with typing slips in the search put right against the words the shop itself uses. */
+    private CatalogFilter understood(CatalogFilter filter) {
+        if (filter.q() == null || SearchWords.parse(filter.q()).stream().allMatch(SearchWords.Word::known)) return filter;
+        List<String> texts = new java.util.ArrayList<>();
+        for (Object[] row : entityManager.createQuery("select p.name, p.collection, p.description from Product p where p.active = true", Object[].class)
+                .getResultList()) {
+            for (Object text : row) texts.add((String) text);
+        }
+        return filter.withQ(SearchWords.corrected(filter.q(), texts));
+    }
+
+    public PageResponse<ProductSummary> list(CatalogFilter asked, int page, int size, CatalogSort sort) {
+        CatalogFilter filter = understood(asked);
         int safeSize = size <= 0 ? DEFAULT_PAGE_SIZE : Math.min(size, MAX_PAGE_SIZE);
         // Price sorting is part of the specification itself; the other orders are plain column sorts.
         Sort order = switch (sort) {
             case NAME -> Sort.by(Sort.Order.asc("name"), Sort.Order.asc("slug"));
-            case NEWEST -> Sort.by(Sort.Order.desc("createdAt"), Sort.Order.asc("slug"));
+            // A search sorts by how well a sock fits it, inside the specification.
+            case NEWEST -> filter.q() != null && !SearchWords.parse(filter.q()).isEmpty() ? Sort.unsorted()
+                    : Sort.by(Sort.Order.desc("createdAt"), Sort.Order.asc("slug"));
             case PRICE_ASC, PRICE_DESC -> Sort.unsorted();
         };
         Page<Product> products = productRepository.findAll(ProductSpecifications.storefront(filter, sort),
@@ -141,7 +155,8 @@ public class CatalogService {
      * selection, so picking "Men" still shows how many Women's products there are to switch to.
      * Every active section and cut appears, with 0 where nothing matches, in the admin's order.
      */
-    public Facets facets(CatalogFilter filter) {
+    public Facets facets(CatalogFilter asked) {
+        CatalogFilter filter = understood(asked);
         Map<Category, Long> categories = new EnumMap<>(Category.class);
         for (Category c : Category.values()) {
             categories.put(c, 0L);
